@@ -13,191 +13,24 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blogs - MedCortico</title>
+    <title>Free Tools &amp; Guides for Doctors | MedCortico</title>
+    <link rel="canonical" href="https://www.medcortico.com/pages/blogs.html">
+    <meta property="og:url" content="https://www.medcortico.com/pages/blogs.html">
+    <meta name="description" content="Free calculators, prompt tools and short practical reads for doctors growing a clinic practice in India.">
     <!-- Favicon -->
     <link rel="shortcut icon" href="../favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
-    <link rel="manifest" href="../favicon/site.webmanifest">
-    <meta name="theme-color" content="#1e88e5">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="manifest" href="../site.webmanifest">
+    <meta name="theme-color" content="#eaf1ff">
     <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        .blogs-index-wrapper {
-            padding: 120px 0 80px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .blogs-hero {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .blogs-hero h1 {
-            font-size: 3rem;
-            color: var(--primary-dark);
-            margin-bottom: 20px;
-        }
-
-        .blogs-hero p {
-            font-size: 1.2rem;
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .index-section {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(30, 136, 229, 0.1);
-            margin-bottom: 40px;
-        }
-
-        .index-section h2 {
-            font-size: 1.8rem;
-            color: var(--primary-dark);
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .index-section h2 i {
-            color: var(--primary-color);
-        }
-
-        .blog-list {
-            list-style: none;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .published-insights {
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-        }
-
-        .blog-card {
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: inherit;
-            padding: 20px;
-            border-radius: 16px;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(30, 136, 229, 0.1);
-            background: #fdfdfd;
-            height: 100%;
-        }
-
-        .blog-card:hover {
-            background: rgba(30, 136, 229, 0.03);
-            border-color: rgba(30, 136, 229, 0.3);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-        }
-
-        .blog-card-meta {
-            margin-bottom: 15px;
-            font-size: 0.85rem;
-            color: var(--primary-color);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .blog-card h3 {
-            font-size: 1.3rem;
-            color: var(--primary-dark);
-            margin-bottom: 12px;
-            line-height: 1.4;
-        }
-
-        .tool-card {
-            background: linear-gradient(135deg, rgba(30, 136, 229, 0.05) 0%, rgba(100, 181, 246, 0.05) 100%);
-            border: 1px solid rgba(30, 136, 229, 0.2);
-        }
-
-        .tool-card:hover {
-            background: linear-gradient(135deg, rgba(30, 136, 229, 0.1) 0%, rgba(100, 181, 246, 0.05) 100%);
-            border-color: rgba(30, 136, 229, 0.4);
-        }
-
-        .tool-card .blog-card-meta {
-            background: rgba(30, 136, 229, 0.1);
-            padding: 5px 12px;
-            border-radius: 20px;
-            display: inline-block;
-            margin-bottom: 15px;
-            width: fit-content;
-            color: var(--primary-dark);
-        }
-
-        .blog-article-card {
-            border-left: 3px solid transparent;
-        }
-
-        .blog-article-card:hover {
-            border-left: 3px solid var(--primary-color);
-        }
-
-        .blog-card p {
-            color: var(--text-light);
-            font-size: 0.9rem;
-            line-height: 1.5;
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-
-        .read-more {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 600;
-            color: var(--primary-color);
-            font-size: 0.95rem;
-            margin-top: auto;
-        }
-
-        .blog-card:hover .read-more {
-            gap: 12px;
-        }
-
-        @media (max-width: 768px) {
-            .blogs-index-wrapper {
-                padding: 100px 15px 60px;
-            }
-
-            .blogs-hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .index-section {
-                padding: 25px 20px;
-                border-radius: 20px;
-            }
-
-            .blog-list,
-            .published-insights {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Blogs - MedCortico">
-    <meta property="og:description" content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
+    <meta property="og:title" content="Free Tools &amp; Guides for Doctors | MedCortico">
+    <meta property="og:description" content="Free calculators, prompt tools and short practical reads for doctors growing a clinic practice in India.">
     <meta property="og:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="1024">
@@ -205,241 +38,144 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Blogs - MedCortico">
-    <meta name="twitter:description" content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
+    <meta name="twitter:title" content="Free Tools &amp; Guides for Doctors | MedCortico">
+    <meta name="twitter:description" content="Free calculators, prompt tools and short practical reads for doctors growing a clinic practice in India.">
     <meta name="twitter:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/modern.css">
+
+    <link rel="stylesheet" href="../css/whatsapp-widget.css">
+    <script type="application/ld+json" data-seo>
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "url": "https://www.medcortico.com/pages/blogs.html",
+          "name": "Free Tools & Guides for Doctors | MedCortico",
+          "publisher": {
+            "@id": "https://www.medcortico.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
-    <!-- Decorative Elements -->
-    <div class="decorative-elements">
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-line"></div>
-    </div>
 
-    <!-- Header Section -->
-    <header class="glass-header">
-        <div class="container">
-            <div class="logo">
-                <a href="../index.html"><img src="../Photos/weblogo.png" alt="MedCortico Logo"></a>
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="products.html">Products</a></li>
-                    <li><a href="blogs.html" class="active">Resources</a></li>
-                    <li><a href="contact.html">Contact Us</a></li>
-                </ul>
-            </nav>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/company/medcortico" target="_blank"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="https://x.com/medcortico" target="_blank"><i class="fab fa-twitter"></i></a>
-                <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                    target="_blank"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="nav-pill">
+            <a href="../index.html" class="brand" aria-label="MedCortico home">
+                <img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="blogs.html" class="active">Resources</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://www.instagram.com/grow.with.mc/" class="ig-btn" target="_blank" rel="noopener" aria-label="Instagram @grow.with.mc"><i class="fab fa-instagram"></i><span>@grow.with.mc</span></a>
+                <a href="contact.html" class="btn btn-dark nav-cta">Book a demo <i
+                        class="fas fa-arrow-right"></i></a>
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobileMenu">
+                    <span class="burger"><span></span><span></span></span>
+                </button>
             </div>
         </div>
     </header>
 
-    <div class="container">
-        <div class="blogs-index-wrapper">
-            <div class="blogs-hero">
-                <h1>Resources & Tools</h1>
-                <p>Everything you need to grow your medical practice - from practical insights to specialized tools.</p>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <nav>
+            <a href="../index.html">Home <i class="fas fa-arrow-right"></i></a>
+            <a href="products.html">Products <i class="fas fa-arrow-right"></i></a>
+            <a href="blogs.html" class="active">Resources <i class="fas fa-arrow-right"></i></a>
+            <a href="contact.html">Contact Us <i class="fas fa-arrow-right"></i></a>
+        </nav>
+        <div class="menu-foot">
+            <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"
+                    style="font-size:18px"></i> Chat on WhatsApp</a>
+            <div class="socials">
+                <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener"
+                    aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                    aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://x.com/medcortico" target="_blank" rel="noopener" aria-label="X (Twitter)"><i
+                        class="fab fa-x-twitter"></i></a>
+                <a href="mailto:hello@medcortico.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
-
-            <section class="index-section" style="margin-bottom: 40px;">
-                <h2><i class="fas fa-tools"></i> Medical Tools</h2>
-                <div class="blog-list">
-                    <!-- Calculator -->
-                    <a href="clinic-calculator.html" class="blog-card tool-card">
-                        <div class="blog-card-meta"><i class="fas fa-calculator" style="margin-right: 5px;"></i>
-                            Interactive Tool</div>
-                        <h3>Clinic Setup Calculator</h3>
-                        <p>Planning to open your own clinic? Estimate the total investment required, including
-                            equipment, interiors, and buffer amount, tailored to your location and specialty.</p>
-                        <span class="read-more">Try Calculator <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Consultation Calculator -->
-                    <a href="consultation-calculator.html" class="blog-card tool-card">
-                        <div class="blog-card-meta"><i class="fas fa-file-invoice-dollar"
-                                style="margin-right: 5px;"></i>
-                            Financial Tool</div>
-                        <h3>Consultation Charge Calculator</h3>
-                        <p>Calculate exactly how much you should charge per consultation to cover your clinic's
-                            operational costs and reach your break-even point.</p>
-                        <span class="read-more">Calculate Charge <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Script Generator -->
-                    <a href="content-script-generator.html" class="blog-card tool-card">
-                        <div class="blog-card-meta"><i class="fas fa-robot" style="margin-right: 5px;"></i> AI Tool
-                        </div>
-                        <h3>Medical Context Prompt Generator</h3>
-                        <p>A specialized tool that generates the perfect AI prompt for doctors. Just select your
-                            specialty, copy the generated prompt, and paste it into ChatGPT or Claude to write
-                            high-engagement video scripts.</p>
-                        <span class="read-more">Generate Prompt <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- AI Dictionary -->
-                    <a href="ai-glossary.html" class="blog-card tool-card">
-                        <div class="blog-card-meta"><i class="fas fa-book" style="margin-right: 5px;"></i> Reference
-                            Tool
-                        </div>
-                        <h3>AI Dictionary for Doctors</h3>
-                        <p>A searchable glossary of key Artificial Intelligence terms explained specifically for
-                            clinical practice. Make sense of LLMs, Prompts, Hallucinations, and how to use them safely.
-                        </p>
-                        <span class="read-more">Open Dictionary <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Diagnostic Tool -->
-                    <a href="clinic-improvement.html" class="blog-card tool-card">
-                        <div class="blog-card-meta"><i class="fas fa-stethoscope" style="margin-right: 5px;"></i>
-                            Diagnostic Tool</div>
-                        <h3>Clinic Improvement Advisor</h3>
-                        <p>Provide some insights about your current practice operations. Our intelligent engine will
-                            analyze your inputs to generate a comprehensive, tailored action plan for maximizing
-                            efficiency and patient satisfaction.</p>
-                        <span class="read-more">Take the Audit <i class="fas fa-arrow-right"></i></span>
-                    </a>
-                </div>
-            </section>
-
-            <section class="index-section">
-                <h2><i class="fas fa-book-open"></i> Published Insights</h2>
-                <div class="blog-list published-insights">
-                    <!-- Entry 11 -->
-                    <a href="blog-doctors-teleconsultation-nmc-checklist.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Aug 31, 2026 • By Kanishk Ghonge</div>
-                        <h3>Every Doctor Should Read This Before Starting Teleconsultations</h3>
-                        <p>A practical compliance-first checklist covering solicitation, advertising, consent, age checks, prescribing and teleconsultation records.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Entry 10 -->
-                    <a href="blog-doctors-instagram-nmc-guidelines.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Aug 31, 2026 • By Kanishk Ghonge</div>
-                        <h3>Doctors Who Post on Instagram: Please Stop Breaking These NMC Guidelines</h3>
-                        <p>Simple checks for name and qualification disclosures, patient testimonials, transformation posts and “not medical advice” disclaimers.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Entry 9 -->
-                    <a href="blog-convert-reel-viewers-into-patients.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Jul
-                            6, 2026 • By Kanishk Ghonge</div>
-                        <h3>How to Convert Reel Viewers Into Paying Patients Without Breaking NMC or Meta Guidelines</h3>
-                        <p>Forced “comment PDF” engagement is not a sustainable funnel. Try four transparent,
-                            patient-friendly ways to connect useful medical content with your website and appointment flow.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Entry 8 -->
-                    <a href="blog-why-reel-watchers-not-patients.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Jun
-                            21, 2026 • By Kanishk Ghonge</div>
-                        <h3>Why Your Reel Watchers Are Not Becoming Your Patients</h3>
-                        <p>Posting reels is completely useless if you don't have a website in your bio to convert viewer attention into pre-paid clinic appointments. Learn why casual scrollers bounce and how an Online OPD solves it.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Entry 7 -->
-                    <a href="blog-ai-tools-for-doctors.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Mar
-                            19, 2026 • By Kanishk Ghonge</div>
-                        <h3>Practically Useful AI Tools for Doctors (That Actually Work Today)</h3>
-                        <p>Skip the hype. Here are the specific, actionable AI tools that save documentation time,
-                            automate front desks, and summarize medical literature without hallucinating.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Entry 6 -->
-                    <a href="blog-referral-network.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Mar
-                            18, 2026 • By Kanishk Ghonge</div>
-                        <h3>How to Build an Effective Clinic Referral Network: A Practical Checklist</h3>
-                        <p>Learn why clinical excellence isn't enough and how to systemize predictable, pre-qualified
-                            patient referrals from other healthcare providers.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Entry 5 -->
-                    <a href="blog-meaningful-marketing.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Mar
-                            18, 2026 • By Kanishk Ghonge</div>
-                        <h3>Why Most Clinic Marketing is Digital Pollution (And How to Actually Grow)</h3>
-                        <p>Stop paying agencies to post festival greetings. Learn why organic content matters first, and
-                            why you should only hire agencies that produce real results for doctors.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Entry 4 -->
-                    <a href="blog-patient-return-rate.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Mar
-                            18, 2026 • By Kanishk Ghonge</div>
-                        <h3>How to Meaningfully Increase Patient Return Rates in Indian Clinics</h3>
-                        <p>Patient retention is the byproduct of eliminating friction in the clinic visit, communicating
-                            proactively, and treating time and money with respect.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Entry 3 -->
-                    <a href="blog-google-business-profile.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Jan
-                            17, 2026 • By Kanishk Ghonge</div>
-                        <h3>A Doctor's Practical Guide to Optimising Google Business Profile</h3>
-                        <p>Learn how to rank for "best doctor near me" by understanding trust signals, choosing
-                            categories wisely, and maintaining consistency.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Entry 2 -->
-                    <a href="blog-doctor-video-workflow.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Jan
-                            14, 2026 • By Kanishk Ghonge</div>
-                        <h3>The Shortest Video Workflow for Doctors</h3>
-                        <p>Most doctors overthink video creation. Learn the simplest 20-minute workflow to start posting
-                            medical content consistently without perfection.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-
-                    <!-- Entry 1 -->
-                    <a href="blog-empty-clinic-phase.html" class="blog-card blog-article-card">
-                        <div class="blog-card-meta"><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Jan
-                            14, 2026 • By Kanishk Ghonge</div>
-                        <h3>A Practical Checklist to Reduce the "Empty Clinic" Phase</h3>
-                        <p>Most doctors lose time before they even open their doors. Learn how to build discoverability
-                            and trust before your physical clinic exists.</p>
-                        <span class="read-more">Read Entry <i class="fas fa-arrow-right"></i></span>
-                    </a>
-                </div>
-            </section>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <a href="../index.html">
-                        <img src="../Photos/weblogo.png" alt="MedCortico Logo" style="max-width: 200px; filter: brightness(0) invert(1);">
-                    </a>
-                    <p>Empowering healthcare with innovative technology solutions.</p>
+    <main>
+        <section class="pg-hero">
+            <div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="glow g1"></div></div>
+            <div class="wrap pg-hero-inner">
+                <div>
+                    <span class="pill rise"><i class="fas fa-book-open"></i> Resources</span>
+                    <h1 class="pg-title rise d1">Free tools. <span class="serif">Short reads.</span></h1>
+                    <p class="pg-sub rise d2">For doctors growing a practice.</p>
                 </div>
-                <div class="footer-links">
-                    <h3>Quick Links</h3>
+            </div>
+        </section>
+        <section class="section" style="padding-top:16px;padding-bottom:30px" id="tools">
+            <div class="wrap">
+                <h2 class="list-title">Tools</h2>
+                <div class="tools">
+                    <a href="clinic-calculator.html" class="tool reveal"><span class="s-icon"><i class="fas fa-building-circle-check"></i></span><span class="s-text"><b>Clinic setup cost</b><small>What will opening cost?</small></span><i class="fas fa-arrow-right s-go"></i></a>
+                    <a href="consultation-calculator.html" class="tool reveal"><span class="s-icon"><i class="fas fa-indian-rupee-sign"></i></span><span class="s-text"><b>Consultation fee</b><small>What should I charge?</small></span><i class="fas fa-arrow-right s-go"></i></a>
+                    <a href="clinic-improvement.html" class="tool reveal"><span class="s-icon"><i class="fas fa-stethoscope"></i></span><span class="s-text"><b>Clinic audit</b><small>Get a fix-it plan</small></span><i class="fas fa-arrow-right s-go"></i></a>
+                    <a href="content-script-generator.html" class="tool reveal"><span class="s-icon"><i class="fas fa-wand-magic-sparkles"></i></span><span class="s-text"><b>Reel prompt maker</b><small>Scripts with ChatGPT</small></span><i class="fas fa-arrow-right s-go"></i></a>
+                    <a href="ai-glossary.html" class="tool reveal"><span class="s-icon"><i class="fas fa-book-medical"></i></span><span class="s-text"><b>AI dictionary</b><small>AI words, explained</small></span><i class="fas fa-arrow-right s-go"></i></a>
+                </div>
+            </div>
+        </section>
+        <section class="section" style="padding-top:30px" id="reads">
+            <div class="wrap">
+                <h2 class="list-title">Reads</h2>
+                <div class="reads">
+                    <a href="blog-doctors-teleconsultation-nmc-checklist.html" class="read reveal"><span class="read-tag">NMC</span><b>Read this before starting teleconsultations</b><small>Aug 2026</small></a>
+                    <a href="blog-doctors-instagram-nmc-guidelines.html" class="read reveal"><span class="read-tag">NMC</span><b>Instagram rules doctors keep breaking</b><small>Aug 2026</small></a>
+                    <a href="blog-convert-reel-viewers-into-patients.html" class="read reveal"><span class="read-tag">Growth</span><b>Turn Reel viewers into paying patients</b><small>Jul 2026</small></a>
+                    <a href="blog-why-reel-watchers-not-patients.html" class="read reveal"><span class="read-tag">Growth</span><b>Why Reel watchers don&rsquo;t become patients</b><small>Jun 2026</small></a>
+                    <a href="blog-ai-tools-for-doctors.html" class="read reveal"><span class="read-tag">AI</span><b>AI tools that actually help doctors</b><small>Mar 2026</small></a>
+                    <a href="blog-referral-network.html" class="read reveal"><span class="read-tag">Clinic</span><b>Build a referral network that works</b><small>Mar 2026</small></a>
+                    <a href="blog-meaningful-marketing.html" class="read reveal"><span class="read-tag">Growth</span><b>Most clinic marketing is noise</b><small>Mar 2026</small></a>
+                    <a href="blog-patient-return-rate.html" class="read reveal"><span class="read-tag">Clinic</span><b>Get patients to come back</b><small>Mar 2026</small></a>
+                    <a href="blog-google-business-profile.html" class="read reveal"><span class="read-tag">Growth</span><b>Rank on Google Maps</b><small>Jan 2026</small></a>
+                    <a href="blog-doctor-video-workflow.html" class="read reveal"><span class="read-tag">Video</span><b>The 20-minute video workflow</b><small>Jan 2026</small></a>
+                    <a href="blog-empty-clinic-phase.html" class="read reveal"><span class="read-tag">Clinic</span><b>Skip the &ldquo;empty clinic&rdquo; phase</b><small>Jan 2026</small></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <a href="../index.html"><span class="brand foot-logo"><img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span></span></a>
+                    <div class="socials" style="margin-top:18px">
+                        <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/medcortico" target="_blank" rel="noopener"
+                            aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                            target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="foot-col">
+                    <h4>Quick links</h4>
                     <ul>
                         <li><a href="../index.html">Home</a></li>
                         <li><a href="products.html">Products</a></li>
@@ -450,37 +186,29 @@
                         <li><a href="eula.html">EULA</a></li>
                     </ul>
                 </div>
-                <div class="footer-products">
-                    <h3>Our Products</h3>
+                <div class="foot-col">
+                    <h4>Our products</h4>
                     <ul>
-                        <li><a href="website-building.html">Website Building</a></li>
                         <li><a href="online-opd.html">Online OPD</a></li>
                         <li><a href="medical-transcription.html">Transcription</a></li>
                         <li><a href="emr.html">EMR Systems</a></li>
                         <li><a href="billing-analytics.html">ReceptionMate</a></li>
                     </ul>
                 </div>
-                <div class="footer-contact">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-envelope"></i> medcortico@gmail.com</p>
-                    <p><i class="fas fa-phone"></i> +91 8527183292</p>
-                    <div class="footer-social">
-                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" aria-label="LinkedIn"><i
-                                class="fab fa-linkedin"></i></a>
-                        <a href="https://x.com/medcortico" target="_blank" aria-label="Twitter"><i
-                                class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                            target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    </div>
+                <div class="foot-col foot-contact">
+                    <h4>Contact us</h4>
+                    <a href="mailto:hello@medcortico.com"><i class="fas fa-envelope"></i> hello@medcortico.com</a>
+                    <a href="tel:+918527183292"><i class="fas fa-phone"></i> +91 8527183292</a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 MedCortico. All rights reserved.</p>
+            <div class="wordmark" aria-hidden="true">MedCortico</div>
+            <div class="foot-bottom">
+                <p>&copy; <span id="year">2025</span> MedCortico. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <script src="../js/main.js"></script>
+    <script src="../js/site.js"></script>
     <script src="../js/whatsapp-widget.js"></script>
 </body>
 

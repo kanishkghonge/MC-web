@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -13,543 +13,22 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Electronic Medical Records - MedCortico</title>
+    <title>EMR Software for Clinics in India | MedCortico</title>
+    <link rel="canonical" href="https://www.medcortico.com/pages/emr.html">
+    <meta property="og:url" content="https://www.medcortico.com/pages/emr.html">
+    <meta name="description" content="Specialty-wise EMR for Indian clinics: templates, one-click prescriptions and digital Rx sent on WhatsApp.">
     <!-- Favicon -->
     <link rel="shortcut icon" href="../favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
-    <link rel="manifest" href="../favicon/site.webmanifest">
-    <meta name="theme-color" content="#1e88e5">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
-    <link rel="stylesheet" href="../css/product-detail.css">
-    <link rel="stylesheet" href="../css/whatsapp-widget.css">
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        /* Enhanced Footer Styles */
-        footer {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, #004080 100%);
-            color: var(--white);
-            padding: 80px 0 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        footer::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
-            z-index: 0;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer-logo {
-            flex: 1;
-            min-width: 200px;
-            margin-bottom: 30px;
-        }
-
-        .footer-logo img {
-            max-width: 180px;
-            margin-bottom: 20px;
-            filter: brightness(0) invert(1);
-        }
-
-        .footer-links,
-        .footer-products,
-        .footer-contact {
-            flex: 1;
-            min-width: 200px;
-            margin-bottom: 30px;
-        }
-
-        footer h3 {
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-            display: inline-block;
-        }
-
-        footer h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 3px;
-            background: var(--primary-light);
-            border-radius: 2px;
-        }
-
-        footer ul li {
-            margin-bottom: 10px;
-        }
-
-        footer ul li a {
-            color: rgba(255, 255, 255, 0.8);
-            transition: all 0.3s ease;
-        }
-
-        footer ul li a:hover {
-            color: var(--white);
-            padding-left: 5px;
-        }
-
-        .footer-contact p {
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .footer-contact p i {
-            margin-right: 10px;
-            color: var(--primary-light);
-        }
-
-        .footer-social {
-            margin-top: 20px;
-        }
-
-        .footer-social a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            margin-right: 10px;
-            color: var(--white);
-            transition: all 0.3s ease;
-        }
-
-        .footer-social a:hover {
-            background: var(--primary-light);
-            transform: translateY(-3px);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            margin-top: 30px;
-        }
-
-        .footer-bottom p {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 992px) {
-            .footer-content>div {
-                flex: 100%;
-                margin-bottom: 40px;
-            }
-        }
-
-        /* Enhanced Feature List Styles */
-        .feature-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .feature-item {
-            display: flex;
-            flex-direction: column;
-            background: var(--white);
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            box-shadow: var(--box-shadow);
-            transition: var(--transition);
-            height: 100%;
-        }
-
-        .feature-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .feature-image {
-            position: relative;
-            width: 100%;
-            height: 250px;
-            overflow: hidden;
-        }
-
-        .feature-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .feature-item:hover .feature-image img {
-            transform: scale(1.05);
-        }
-
-        .feature-text {
-            padding: 25px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .feature-text h3 {
-            color: var(--primary-dark);
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .feature-text h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary-light), var(--primary-dark));
-            border-radius: 2px;
-        }
-
-        .feature-text p {
-            color: var(--text-light);
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        /* Mobile Optimizations */
-        @media (max-width: 768px) {
-            .feature-list {
-                grid-template-columns: 1fr;
-                gap: 20px;
-                padding: 0 15px;
-            }
-
-            .feature-item {
-                flex-direction: row;
-                align-items: center;
-                padding: 15px;
-                background: var(--white);
-                border-radius: 15px;
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            }
-
-            .feature-image {
-                width: 120px;
-                height: 120px;
-                flex-shrink: 0;
-                border-radius: 10px;
-                overflow: hidden;
-                margin-right: 15px;
-            }
-
-            .feature-text {
-                padding: 0;
-                flex: 1;
-            }
-
-            .feature-text h3 {
-                font-size: 1.2rem;
-                margin-bottom: 8px;
-                padding-bottom: 8px;
-            }
-
-            .feature-text p {
-                font-size: 0.9rem;
-                line-height: 1.4;
-                margin-bottom: 0;
-                display: -webkit-box;
-                -webkit-line-clamp: 3;
-                line-clamp: 3;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-
-            .feature-text h3::after {
-                width: 30px;
-                height: 2px;
-            }
-
-            .product-features {
-                padding: 40px 0;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-                margin-bottom: 15px;
-            }
-
-            .section-description {
-                font-size: 1rem;
-                margin-bottom: 30px;
-                padding: 0 15px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .feature-item {
-                padding: 12px;
-            }
-
-            .feature-image {
-                width: 100px;
-                height: 100px;
-            }
-
-            .feature-text h3 {
-                font-size: 1.1rem;
-            }
-
-            .feature-text p {
-                font-size: 0.85rem;
-                -webkit-line-clamp: 2;
-                line-clamp: 2;
-            }
-        }
-
-        /* Product Showcase Styles */
-        .product-showcase {
-            padding: 80px 0;
-            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
-        }
-
-        .product-showcase-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 80px;
-            gap: 50px;
-        }
-
-        .product-showcase-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .product-showcase-item.reverse {
-            flex-direction: row-reverse;
-        }
-
-        .product-showcase-content {
-            flex: 1;
-        }
-
-        .product-showcase-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-        }
-
-        .product-showcase-icon i {
-            font-size: 1.5rem;
-            color: var(--white);
-        }
-
-        .product-showcase-text h2 {
-            font-size: 2rem;
-            color: var(--primary-dark);
-            margin-bottom: 20px;
-            line-height: 1.3;
-            display: flex;
-            align-items: center;
-        }
-
-        .product-showcase-text p {
-            color: var(--text-light);
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
-
-        .product-showcase-image {
-            flex: 1;
-            position: relative;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .product-showcase-image img {
-            width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .product-showcase-image:hover img {
-            transform: translateY(-10px);
-        }
-
-        /* Mobile Optimizations */
-        @media (max-width: 992px) {
-            .product-showcase {
-                padding: 60px 0;
-            }
-
-            .product-showcase-item,
-            .product-showcase-item.reverse {
-                flex-direction: column;
-                margin-bottom: 60px;
-                gap: 0;
-            }
-
-            .product-showcase-content {
-                text-align: left;
-                padding: 0 20px;
-            }
-
-            .product-showcase-icon {
-                margin: 0 15px 0 0;
-            }
-
-            .product-showcase-text h2 {
-                font-size: 1.8rem;
-                margin-bottom: 15px;
-            }
-
-            .product-showcase-text p {
-                font-size: 1rem;
-                line-height: 1.5;
-            }
-
-            .product-showcase-image {
-                max-width: 100%;
-                padding: 0 20px;
-            }
-
-            .product-showcase-image img {
-                border-radius: 15px;
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .product-showcase {
-                padding: 40px 0;
-            }
-
-            .product-showcase-item {
-                margin-bottom: 30px;
-                background: var(--white);
-                border-radius: 15px;
-                padding: 20px;
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-                display: grid;
-                grid-template-columns: auto 1fr;
-                gap: 20px;
-                align-items: start;
-            }
-
-            .product-showcase-content {
-                padding: 0;
-                text-align: left;
-            }
-
-            .product-showcase-icon {
-                width: 45px;
-                height: 45px;
-                margin: 0 12px 0 0;
-            }
-
-            .product-showcase-icon i {
-                font-size: 1.3rem;
-            }
-
-            .product-showcase-text h2 {
-                color: var(--primary-dark);
-                font-size: 1.2rem;
-                margin-bottom: 8px;
-            }
-
-            .product-showcase-text p {
-                color: var(--text-light);
-                font-size: 0.9rem;
-                line-height: 1.4;
-                margin-bottom: 0;
-            }
-
-            .product-showcase-image {
-                grid-column: 1 / -1;
-                padding: 0;
-                margin: 0;
-                max-width: 100%;
-                height: 220px;
-            }
-
-            .product-showcase-image img {
-                border-radius: 10px;
-                box-shadow: none;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .product-showcase {
-                padding: 30px 0;
-            }
-
-            .product-showcase-item {
-                margin-bottom: 25px;
-                padding: 15px;
-                border-radius: 12px;
-            }
-
-            .product-showcase-icon {
-                width: 40px;
-                height: 40px;
-                margin: 0 10px 0 0;
-            }
-
-            .product-showcase-icon i {
-                font-size: 1.2rem;
-            }
-
-            .product-showcase-text h2 {
-                font-size: 1.1rem;
-            }
-
-            .product-showcase-text p {
-                font-size: 0.85rem;
-            }
-
-            .product-showcase-image {
-                height: 200px;
-            }
-        }
-    </style>
+    <link rel="manifest" href="../site.webmanifest">
+    <meta name="theme-color" content="#eaf1ff">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Electronic Medical Records - MedCortico">
-    <meta property="og:description" content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
+    <meta property="og:title" content="EMR Software for Clinics in India | MedCortico">
+    <meta property="og:description" content="Specialty-wise EMR for Indian clinics: templates, one-click prescriptions and digital Rx sent on WhatsApp.">
     <meta property="og:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="1024">
@@ -557,242 +36,183 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Electronic Medical Records - MedCortico">
-    <meta name="twitter:description" content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
+    <meta name="twitter:title" content="EMR Software for Clinics in India | MedCortico">
+    <meta name="twitter:description" content="Specialty-wise EMR for Indian clinics: templates, one-click prescriptions and digital Rx sent on WhatsApp.">
     <meta name="twitter:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/modern.css">
+    <link rel="stylesheet" href="../css/whatsapp-widget.css">
+    <script type="application/ld+json" data-seo>
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "MedCortico EMR",
+          "url": "https://www.medcortico.com/pages/emr.html",
+          "description": "Specialty-wise EMR for Indian clinics: templates, one-click prescriptions and digital Rx sent on WhatsApp.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, Android",
+          "publisher": {
+            "@id": "https://www.medcortico.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
-    <!-- Decorative Elements -->
-    <div class="decorative-elements">
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-line"></div>
-        <div class="decorative-line"></div>
-        <div class="decorative-line"></div>
-    </div>
 
-    <!-- Header Section -->
-    <header class="glass-header">
-        <div class="container">
-            <div class="logo">
-                <img src="../Photos/weblogo.png" alt="MedCortico Logo">
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="products.html">Products</a></li>
-                    <li><a href="blogs.html">Resources</a></li>
-                    <li><a href="contact.html">Contact Us</a></li>
-                </ul>
-            </nav>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/company/medcortico" target="_blank"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="https://x.com/medcortico" target="_blank"><i class="fab fa-twitter"></i></a>
-                <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                    target="_blank"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="nav-pill">
+            <a href="../index.html" class="brand" aria-label="MedCortico home">
+                <img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="blogs.html">Resources</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://www.instagram.com/grow.with.mc/" class="ig-btn" target="_blank" rel="noopener" aria-label="Instagram @grow.with.mc"><i class="fab fa-instagram"></i><span>@grow.with.mc</span></a>
+                <a href="contact.html" class="btn btn-dark nav-cta">Book a demo <i
+                        class="fas fa-arrow-right"></i></a>
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobileMenu">
+                    <span class="burger"><span></span><span></span></span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Product Hero Section -->
-    <section class="product-hero">
-        <div class="container">
-            <div class="product-hero-content">
-                <div class="product-hero-text">
-                    <h1>Electronic Medical Records</h1>
-                    <p>Digitalize patient records with customized formats tailored to your specialty. Simplify data
-                        entry and reduce the effort needed to navigate through the system.</p>
-                    <div class="hero-buttons">
-                        <div class="download-dropdown">
-                            <a href="#" class="btn btn-primary" data-href="coming-soon.html">Download Free 3-Month
-                                Trial</a>
-                            <div class="download-dropdown-content">
-                                <a href="coming-soon.html"><i class="fab fa-windows"></i> Windows</a>
-                                <a href="coming-soon.html"><i class="fab fa-android"></i> Android</a>
-                                <a href="coming-soon.html"><i class="fab fa-linux"></i> Linux</a>
-                            </div>
-                        </div>
-                        <a href="#learn-more" class="btn btn-secondary">Learn More</a>
-                    </div>
-                </div>
-                <div class="product-hero-image">
-                    <!-- Replace with actual image -->
-                    <img src="../Photos/emrdocin.jpeg" alt="EMR Software">
-                </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <nav>
+            <a href="../index.html">Home <i class="fas fa-arrow-right"></i></a>
+            <a href="products.html" class="active">Products <i class="fas fa-arrow-right"></i></a>
+            <a href="blogs.html">Resources <i class="fas fa-arrow-right"></i></a>
+            <a href="contact.html">Contact Us <i class="fas fa-arrow-right"></i></a>
+        </nav>
+        <div class="menu-foot">
+            <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"
+                    style="font-size:18px"></i> Chat on WhatsApp</a>
+            <div class="socials">
+                <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener"
+                    aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                    aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://x.com/medcortico" target="_blank" rel="noopener" aria-label="X (Twitter)"><i
+                        class="fab fa-x-twitter"></i></a>
+                <a href="mailto:hello@medcortico.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Features Section -->
-    <section id="learn-more" class="product-showcase">
-        <div class="container">
-            <h2 class="section-title">Key Features of Our EMR</h2>
-            <p class="section-description">Designed by doctors to make your clinical workflow smoother</p>
-
-            <div class="product-showcase-item">
-                <div class="product-showcase-content">
-                    <div class="product-showcase-icon">
-                        <i class="fas fa-file-medical-alt"></i>
-                    </div>
-                    <div class="product-showcase-text">
-                        <h2>Specialty-Specific Templates</h2>
-                        <p>Pre-built templates for various specialties that can be further customized to match your
-                            workflow. Includes customizable templates for all specialties, quick data entry options, and
-                            standardized documentation.</p>
-                    </div>
+    <main>
+        <section class="pg-hero">
+            <div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="glow g1"></div></div>
+            <div class="wrap pg-hero-inner">
+                <div>
+                    <span class="pill rise"><i class="fas fa-file-medical"></i> EMR</span>
+                    <h1 class="pg-title rise d1">Records that fit <span class="serif">your specialty.</span></h1>
+                    <p class="pg-sub rise d2">Specialty templates, one-click prescriptions, digital Rx on WhatsApp.</p>
+                    <div class="hero-ctas rise d3"><a href="#pricing" class="btn btn-primary">See plans <i class="fas fa-arrow-right"></i></a><a href="#learn-more" class="btn btn-outline">How it works</a></div>
+                    <div class="dl rise d3"><span>Free 3-month trial:</span><a href="coming-soon.html" class="soon"><i class="fab fa-windows"></i> Windows</a><a href="coming-soon.html" class="soon"><i class="fab fa-android"></i> Android</a><a href="coming-soon.html" class="soon"><i class="fab fa-linux"></i> Linux</a></div>
                 </div>
-                <div class="product-showcase-image">
-                    <img src="../Photos/EMRallspeciality.jpeg" alt="Specialty-Specific Templates">
-                </div>
-            </div>
-
-            <div class="product-showcase-item reverse">
-                <div class="product-showcase-content">
-                    <div class="product-showcase-icon">
-                        <i class="fas fa-clock"></i>
+                <div class="pviz rise d2" aria-hidden="true">
+                    <span class="pviz-label"><i class="fas fa-file-medical"></i> New visit</span>
+                    <div class="chip-row spec"><span class="chip">Gynecology</span><span class="chip">Ortho</span><span class="chip">Derm</span><span class="chip">Peds</span></div>
+                    <div class="sc-card seq">
+                        <div class="row"><span>Patient</span><b>S. Mehta, 32F</b></div>
+                        <div class="row"><span>Complaint</span><b>Irregular cycles</b></div>
+                        <div class="row"><span>Rx</span><b>3 meds &middot; 1 click</b></div>
+                        <div class="row"><span>Follow-up</span><b>2 weeks</b></div>
                     </div>
-                    <div class="product-showcase-text">
-                        <h2>More Time for Care</h2>
-                        <p>Quickly log complaints and prescribe with one-click options, giving you more time to focus on
-                            your patients. Features one-click prescription options, quick complaint logging, and an
-                            efficient workflow system.</p>
-                    </div>
-                </div>
-                <div class="product-showcase-image">
-                    <img src="../Photos/EMRptdoc.jpeg" alt="Patient History">
+                    <div class="pviz-pill wa"><i class="fab fa-whatsapp"></i> Prescription sent to patient</div>
                 </div>
             </div>
-
-            <div class="product-showcase-item">
-                <div class="product-showcase-content">
-                    <div class="product-showcase-icon">
-                        <i class="fas fa-prescription-bottle-alt"></i>
-                    </div>
-                    <div class="product-showcase-text">
-                        <h2>Instant Digital Prescriptions</h2>
-                        <p>Generate sleek, professional e-prescriptions and share them with your patients instantly-no
-                            paper, no hassle. Includes professional e-prescriptions, instant sharing options, and
-                            digital signature support.</p>
-                    </div>
-                </div>
-                <div class="product-showcase-image">
-                    <img src="../Photos/EMRptwhatsapp.jpg" alt="E-Prescriptions">
+        </section>
+        <section class="section " id="learn-more">
+            <div class="wrap">
+                <span class="kicker reveal">How it works</span>
+                <h2 class="h2 reveal d1">Less typing. <span class="serif">More patients.</span></h2>
+                <div class="feat-grid three">
+                    <div class="feat reveal"><span class="s-icon"><i class="fas fa-layer-group"></i></span><b>Specialty templates</b><p>Ready for every specialty. Tweak them to your workflow.</p></div>
+                    <div class="feat reveal d1"><span class="s-icon"><i class="fas fa-hand-pointer"></i></span><b>One-click prescribing</b><p>Log complaints and prescribe in a click.</p></div>
+                    <div class="feat reveal"><span class="s-icon"><i class="fab fa-whatsapp"></i></span><b>Digital prescriptions</b><p>Professional e-Rx, shared with patients instantly.</p></div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <div class="container">
-            <h2 class="section-title">What Doctors Say About Our EMR</h2>
-            <div class="testimonial-slider">
-                <!-- Testimonial slides will be inserted by JavaScript -->
-            </div>
-            <div class="slider-controls">
-                <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
-                <div class="slider-dots">
-                    <!-- Dots will be inserted by JavaScript -->
+        </section>
+        <section class="section reviews">
+            <div class="wrap">
+                <span class="kicker reveal">Reviews</span>
+                <h2 class="h2 reveal d1">Doctors <span class="serif">switched.</span></h2>
+                <div class="reviews-grid">
+                    <figure class="review reveal"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <blockquote>&ldquo;Most EMRs slow me down, but MedCortico is refreshingly intuitive. One-click templates and easy prescription sharing save me time.&rdquo;</blockquote>
+                        <figcaption class="who"><span class="doc-av">PM</span><span><b>Dr. Priya Menon</b><small>Gynecologist, Mumbai</small></span></figcaption></figure>
+                    <figure class="review reveal d1"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <blockquote>&ldquo;Sending digital prescriptions via WhatsApp has been a game-changer. Patients love it, and I no longer get calls about lost prescriptions.&rdquo;</blockquote>
+                        <figcaption class="who"><span class="doc-av">RV</span><span><b>Dr. Rohan Verma</b><small>Neurologist, Bangalore</small></span></figcaption></figure>
                 </div>
-                <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
             </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section class="plans">
-        <div class="container">
-            <h2 class="section-title">EMR Pricing</h2>
-            <p class="section-description">Affordable solutions for practices of all sizes</p>
-
-            <div class="plans-container">
-                <div class="plan-card">
-                    <div class="plan-header">
-                        <h3>Quarterly Subscription</h3>
+        </section>
+        <section class="section " id="pricing">
+            <div class="wrap">
+                <span class="kicker reveal">Pricing</span>
+                <h2 class="h2 reveal d1">Simple plans.</h2>
+                <div class="plans narrow">
+                    <div class="plan reveal">
+                        <span class="plan-name">Quarterly</span>
+                        <s>₹6,999</s>
+                        <span class="amt">₹4,490<small>/quarter</small></span>
+                        <ul><li><i class="fas fa-check"></i>Unlimited patient records</li><li><i class="fas fa-check"></i>Specialty templates</li><li><i class="fas fa-check"></i>Digital prescriptions</li><li><i class="fas fa-check"></i>Appointment management</li><li><i class="fas fa-check"></i>Cloud backup</li><li><i class="fas fa-check"></i>Updates and support</li></ul>
+                        <a href="https://razorpay.com/payment-link/plink_QA2PW10AbMPmai" class="btn btn-primary" target="_blank" rel="noopener">Pay now <i class="fas fa-arrow-right"></i></a>
                     </div>
-                    <div class="plan-price">
-                        <div class="original-price" style="font-size: 1.5rem;">&#8377;6,999/quarter</div>
-                        <div class="discounted-price">&#8377;4,490/quarter</div>
-                    </div>
-                    <div class="plan-features">
-                        <ul>
-                            <li><i class="fas fa-check"></i> Unlimited patient records</li>
-                            <li><i class="fas fa-check"></i> Specialty-specific templates</li>
-                            <li><i class="fas fa-check"></i> Digital prescriptions</li>
-                            <li><i class="fas fa-check"></i> Appointment management</li>
-                            <li><i class="fas fa-check"></i> Cloud backup</li>
-                            <li><i class="fas fa-check"></i> Regular updates</li>
-                            <li><i class="fas fa-check"></i> Technical support</li>
-                        </ul>
-                    </div>
-                    <div class="plan-footer">
-                        <a href="https://razorpay.com/payment-link/plink_QA2PW10AbMPmai" class="btn btn-primary">Pay
-                            Now</a>
-                    </div>
-                </div>
-
-                <div class="plan-card featured">
-                    <div class="plan-header">
-                        <h3>Yearly Subscription</h3>
-                        <span class="best-value">Best Value</span>
-                    </div>
-                    <div class="plan-price">
-                        <div class="original-price" style="font-size: 1.5rem;">&#8377;24,999/year</div>
-                        <div class="discounted-price">&#8377;17,999/year</div>
-                    </div>
-                    <div class="plan-features">
-                        <ul>
-                            <li><i class="fas fa-check"></i> Unlimited patient records</li>
-                            <li><i class="fas fa-check"></i> Specialty-specific templates</li>
-                            <li><i class="fas fa-check"></i> Digital prescriptions</li>
-                            <li><i class="fas fa-check"></i> Appointment management</li>
-                            <li><i class="fas fa-check"></i> Cloud backup</li>
-                            <li><i class="fas fa-check"></i> Regular updates</li>
-                            <li><i class="fas fa-check"></i> Technical support</li>
-                            <li><i class="fas fa-check"></i> Priority customer service</li>
-                        </ul>
-                    </div>
-                    <div class="plan-footer">
-                        <a href="https://razorpay.com/payment-link/plink_QA2PmowShqhdqk" class="btn btn-primary">Pay
-                            Now</a>
+                    <div class="plan reveal best">
+                        <span class="plan-name">Yearly<span class="tag-best">Best value</span></span>
+                        <s>₹24,999</s>
+                        <span class="amt">₹17,999<small>/year</small></span>
+                        <ul><li><i class="fas fa-check"></i>Everything in quarterly</li><li><i class="fas fa-check"></i>Priority support</li></ul>
+                        <a href="https://razorpay.com/payment-link/plink_QA2PmowShqhdqk" class="btn btn-primary" target="_blank" rel="noopener">Pay now <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
-
-            <div class="free-trial">
-                <h3>Experience Our EMR with a Free 3-Month Trial</h3>
-                <p>Try all features with no limitations. No credit card required.</p>
-                <a href="coming-soon.html" class="btn btn-primary">Download Free Trial</a>
-                <div class="os-links">
-                    <a href="coming-soon.html"><i class="fab fa-windows"></i> Windows</a>
-                    <a href="coming-soon.html"><i class="fab fa-android"></i> Android</a>
-                    <a href="coming-soon.html"><i class="fab fa-linux"></i> Linux</a>
-                </div>
+        </section>
+        <section class="wrap" style="padding: 20px 18px 20px;">
+            <div class="cta reveal">
+                <h2 class="h2">Try it free <span class="serif">for 3 months.</span></h2>
+                <div class="cta-buttons"><a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something." class="btn btn-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp" style="font-size:17px"></i> Chat with us</a><a href="contact.html" class="btn btn-outline">Contact us</a></div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <a href="../index.html">
-                        <img src="../Photos/weblogo.png" alt="MedCortico Logo" style="max-width: 200px; filter: brightness(0) invert(1);">
-                    </a>
-                    <p>Empowering healthcare with innovative technology solutions.</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <a href="../index.html"><span class="brand foot-logo"><img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span></span></a>
+                    <div class="socials" style="margin-top:18px">
+                        <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/medcortico" target="_blank" rel="noopener"
+                            aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                            target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
                 </div>
-                <div class="footer-links">
-                    <h3>Quick Links</h3>
+                <div class="foot-col">
+                    <h4>Quick links</h4>
                     <ul>
                         <li><a href="../index.html">Home</a></li>
                         <li><a href="products.html">Products</a></li>
@@ -803,39 +223,29 @@
                         <li><a href="eula.html">EULA</a></li>
                     </ul>
                 </div>
-                <div class="footer-products">
-                    <h3>Our Products</h3>
+                <div class="foot-col">
+                    <h4>Our products</h4>
                     <ul>
-                        <li><a href="website-building.html">Website Building</a></li>
                         <li><a href="online-opd.html">Online OPD</a></li>
                         <li><a href="medical-transcription.html">Transcription</a></li>
                         <li><a href="emr.html">EMR Systems</a></li>
                         <li><a href="billing-analytics.html">ReceptionMate</a></li>
                     </ul>
                 </div>
-                <div class="footer-contact">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-envelope"></i> medcortico@gmail.com</p>
-                    <p><i class="fas fa-phone"></i> +91 8527183292</p>
-                    <div class="footer-social">
-                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" aria-label="LinkedIn"><i
-                                class="fab fa-linkedin"></i></a>
-                        <a href="https://x.com/medcortico" target="_blank" aria-label="Twitter"><i
-                                class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                            target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    </div>
+                <div class="foot-col foot-contact">
+                    <h4>Contact us</h4>
+                    <a href="mailto:hello@medcortico.com"><i class="fas fa-envelope"></i> hello@medcortico.com</a>
+                    <a href="tel:+918527183292"><i class="fas fa-phone"></i> +91 8527183292</a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 MedCortico. All rights reserved.</p>
+            <div class="wordmark" aria-hidden="true">MedCortico</div>
+            <div class="foot-bottom">
+                <p>&copy; <span id="year">2025</span> MedCortico. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <script src="../js/main.js"></script>
-    <script src="../js/slider.js"></script>
-    <script src="../js/dropdown.js"></script>
+    <script src="../js/site.js"></script>
     <script src="../js/whatsapp-widget.js"></script>
 </body>
 

@@ -12,645 +12,34 @@
         gtag('config', 'G-0WPVQDVMZW');
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MedCortico - Health IT Solutions for Doctors</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Clinic Software, EMR &amp; Online OPD for Doctors | MedCortico</title>
+    <link rel="canonical" href="https://www.medcortico.com/">
+    <meta property="og:url" content="https://www.medcortico.com/">
+    <meta name="description" content="Affordable clinic software built by doctors: EMR, online OPD, medical transcription, clinic websites and a free front-desk app for Indian clinics.">
     <!-- Favicon -->
     <link rel="shortcut icon" href="favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
-    <link rel="manifest" href="favicon/site.webmanifest">
-    <meta name="theme-color" content="#1e88e5">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/product-detail.css">
-    <link rel="stylesheet" href="css/whatsapp-widget.css">
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#eaf1ff">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet">
-    <style>
-        /* Enhanced Home Page Styles */
-        .hero {
-            padding: 180px 0 120px;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #f0f7ff 0%, #e1f5fe 100%);
-        }
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: -100px;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(30, 136, 229, 0.15), rgba(100, 181, 246, 0.1));
-            z-index: 0;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -200px;
-            left: -200px;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(30, 136, 229, 0.1), rgba(100, 181, 246, 0.05));
-            z-index: 0;
-        }
-
-        .hero-image img {
-            filter: none;
-            /* Remove blur effect */
-            transition: filter 0.3s ease;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .hero-text {
-            flex: 1;
-            padding-right: 30px;
-        }
-
-        .hero-text h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 25px;
-            color: var(--primary-dark);
-            line-height: 1.2;
-            position: relative;
-        }
-
-        .hero-text h1 span {
-            color: var(--primary-color);
-            position: relative;
-            display: inline-block;
-        }
-
-        .hero-text h1 span::after {
-            content: '';
-            position: absolute;
-            bottom: 5px;
-            left: 0;
-            width: 100%;
-            height: 8px;
-            background: rgba(30, 136, 229, 0.2);
-            z-index: -1;
-            border-radius: 4px;
-        }
-
-        .hero-text p {
-            font-size: 1.2rem;
-            color: var(--text-light);
-            margin-bottom: 20px;
-            max-width: 600px;
-            line-height: 1.8;
-        }
-
-        .hero-text .tagline {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 30px;
-            display: inline-block;
-            padding: 8px 20px;
-            background: rgba(30, 136, 229, 0.1);
-            border-radius: 30px;
-        }
-
-        .hero-buttons {
-            margin-top: 40px;
-        }
-
-        .hero-buttons .btn {
-            padding: 15px 30px;
-            font-size: 1.1rem;
-            margin-right: 15px;
-            margin-bottom: 15px;
-            border-radius: 50px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .hero-image {
-            flex: 1;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-image img {
-            max-width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-            transform: none;
-            transition: transform 0.5s ease;
-        }
-
-        .hero-image:hover img {
-            transform: none;
-        }
-
-        .hero-stats {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 80px;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 0 20px;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 5px;
-        }
-
-        .stat-text {
-            font-size: 1rem;
-            color: var(--text-light);
-        }
-
-        .features {
-            padding: 120px 0;
-            position: relative;
-            background: var(--white);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .feature-card {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
-            border-radius: 20px;
-            padding: 40px 30px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(30, 136, 229, 0.1);
-        }
-
-        .feature-card:hover {
-            transform: none;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            border-color: rgba(30, 136, 229, 0.3);
-        }
-
-        .feature-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-            color: var(--white);
-            font-size: 2rem;
-            box-shadow: 0 10px 20px rgba(30, 136, 229, 0.2);
-            transform: rotate(0deg);
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover .feature-icon {
-            transform: none;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            color: var(--primary-dark);
-        }
-
-        .feature-card p {
-            color: var(--text-light);
-            margin-bottom: 20px;
-        }
-
-        .feature-card .btn-link {
-            color: var(--primary-color);
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .feature-card .btn-link i {
-            margin-left: 5px;
-            transition: transform 0.3s ease;
-        }
-
-        .feature-card:hover .btn-link i {
-            transform: none;
-        }
-
-        .testimonials {
-            padding: 120px 0;
-            background: linear-gradient(135deg, #f0f7ff 0%, #e1f5fe 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .testimonials::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: -100px;
-            width: 400px;
-            height: 400px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            z-index: 0;
-        }
-
-        .testimonial-slider {
-            max-width: 800px;
-            margin: 50px auto 0;
-            position: relative;
-        }
-
-        .testimonial-content {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            position: relative;
-            z-index: 1;
-        }
-
-        .quote-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: -70px auto 20px;
-            color: var(--white);
-            font-size: 1.5rem;
-            box-shadow: 0 10px 20px rgba(30, 136, 229, 0.2);
-        }
-
-        .testimonial-content p {
-            font-size: 1.2rem;
-            color: var(--text-color);
-            line-height: 1.8;
-            margin-bottom: 30px;
-            font-style: italic;
-        }
-
-        .testimonial-author {
-            margin-top: 20px;
-        }
-
-        .testimonial-author h4 {
-            font-size: 1.2rem;
-            color: var(--primary-dark);
-            margin-bottom: 5px;
-        }
-
-        .testimonial-author p {
-            font-size: 0.9rem;
-            color: var(--text-light);
-            margin: 0;
-            font-style: normal;
-        }
-
-        .cta-section {
-            padding: 100px 0;
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-            color: var(--white);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-section::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: -100px;
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            z-index: 0;
-        }
-
-        .cta-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .cta-content h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-
-        .cta-content p {
-            font-size: 1.2rem;
-            margin-bottom: 40px;
-            opacity: 0.9;
-        }
-
-        .cta-buttons .btn {
-            padding: 15px 30px;
-            font-size: 1.1rem;
-            margin: 0 10px;
-            border-radius: 50px;
-        }
-
-        .cta-buttons .btn-white {
-            background: var(--white);
-            color: var(--primary-dark);
-        }
-
-        .cta-buttons .btn-white:hover {
-            background: rgba(255, 255, 255, 0.9);
-            transform: translateY(-3px);
-        }
-
-        .cta-buttons .btn-outline-white {
-            background: transparent;
-            color: var(--white);
-            border: 2px solid var(--white);
-        }
-
-        .cta-buttons .btn-outline-white:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-3px);
-        }
-
-        /* Enhanced Footer Styles */
-        footer {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, #004080 100%);
-            color: var(--white);
-            padding: 80px 0 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        footer::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
-            z-index: 0;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer-logo {
-            flex: 1;
-            min-width: 200px;
-            margin-bottom: 30px;
-        }
-
-        .footer-logo img {
-            max-width: 180px;
-            margin-bottom: 20px;
-            filter: brightness(0) invert(1);
-        }
-
-        .footer-links,
-        .footer-products,
-        .footer-contact {
-            flex: 1;
-            min-width: 200px;
-            margin-bottom: 30px;
-        }
-
-        footer h3 {
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-            display: inline-block;
-        }
-
-        footer h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 3px;
-            background: var(--primary-light);
-            border-radius: 2px;
-        }
-
-        footer ul li {
-            margin-bottom: 10px;
-        }
-
-        footer ul li a {
-            color: rgba(255, 255, 255, 0.8);
-            transition: all 0.3s ease;
-        }
-
-        footer ul li a:hover {
-            color: var(--white);
-            padding-left: 5px;
-        }
-
-        .footer-contact p {
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .footer-contact p i {
-            margin-right: 10px;
-            color: var(--primary-light);
-        }
-
-        .footer-social {
-            margin-top: 20px;
-        }
-
-        .footer-social a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            margin-right: 10px;
-            color: var(--white);
-            transition: all 0.3s ease;
-        }
-
-        .footer-social a:hover {
-            background: var(--primary-light);
-            transform: translateY(-3px);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            margin-top: 30px;
-        }
-
-        .footer-bottom p {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9rem;
-        }
-
-        /* Mobile Responsiveness */
-        @media (max-width: 992px) {
-            .hero {
-                padding: 150px 0 80px;
-            }
-
-            .hero-content {
-                flex-direction: column;
-            }
-
-            .hero-text {
-                padding-right: 0;
-                text-align: center;
-                margin-bottom: 50px;
-            }
-
-            .hero-text h1 {
-                font-size: 2.8rem;
-            }
-
-            .hero-text p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-                display: flex;
-                flex-wrap: wrap;
-            }
-
-            .hero-stats {
-                flex-wrap: wrap;
-                gap: 20px;
-            }
-
-            .stat-item {
-                flex: 1;
-                min-width: 120px;
-            }
-
-            .features-grid {
-                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            }
-
-            .footer-content>div {
-                flex: 100%;
-                margin-bottom: 40px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 120px 0 60px;
-            }
-
-            .hero-text h1 {
-                font-size: 2.2rem;
-            }
-
-            .hero-text p {
-                font-size: 1rem;
-            }
-
-            .hero-text .tagline {
-                font-size: 1.1rem;
-            }
-
-            .hero-buttons .btn {
-                padding: 12px 25px;
-                font-size: 1rem;
-                margin-bottom: 10px;
-                width: 100%;
-                margin-right: 0;
-            }
-
-            .hero-stats {
-                display: none;
-                /* Hide stats on mobile */
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .testimonial-content {
-                padding: 30px 20px;
-            }
-
-            .testimonial-content p {
-                font-size: 1rem;
-            }
-
-            .cta-content h2 {
-                font-size: 2rem;
-            }
-
-            .cta-content p {
-                font-size: 1rem;
-            }
-
-            .cta-buttons .btn {
-                display: block;
-                width: 100%;
-                margin: 0 0 15px 0;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/modern.css">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MedCortico - Health IT Solutions for Doctors">
-    <meta property="og:description"
-        content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
+    <meta property="og:title" content="Clinic Software, EMR &amp; Online OPD for Doctors | MedCortico">
+    <meta property="og:description" content="Affordable clinic software built by doctors: EMR, online OPD, medical transcription, clinic websites and a free front-desk app for Indian clinics.">
     <meta property="og:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="1024">
@@ -658,219 +47,354 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MedCortico - Health IT Solutions for Doctors">
-    <meta name="twitter:description"
-        content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
+    <meta name="twitter:title" content="Clinic Software, EMR &amp; Online OPD for Doctors | MedCortico">
+    <meta name="twitter:description" content="Affordable clinic software built by doctors: EMR, online OPD, medical transcription, clinic websites and a free front-desk app for Indian clinics.">
     <meta name="twitter:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
+    <script type="application/ld+json" data-seo>
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.medcortico.com/#organization",
+          "name": "MedCortico",
+          "url": "https://www.medcortico.com/",
+          "logo": "https://www.medcortico.com/Photos/gradient%20logo.png",
+          "email": "hello@medcortico.com",
+          "telephone": "+91-8527183292",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Sector 108, Noida",
+            "addressRegion": "Uttar Pradesh",
+            "addressCountry": "IN"
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Kanishk Ghonge",
+              "jobTitle": "Co-founder"
+            },
+            {
+              "@type": "Person",
+              "name": "Tanuj Rana",
+              "jobTitle": "Co-founder"
+            }
+          ],
+          "sameAs": [
+            "https://www.instagram.com/grow.with.mc/",
+            "https://www.linkedin.com/company/medcortico",
+            "https://x.com/medcortico"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.medcortico.com/#website",
+          "url": "https://www.medcortico.com/",
+          "name": "MedCortico",
+          "publisher": {
+            "@id": "https://www.medcortico.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
-    <!-- Decorative Elements -->
-    <div class="decorative-elements">
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-line"></div>
-        <div class="decorative-line"></div>
-        <div class="decorative-line"></div>
-    </div>
 
-    <!-- Header Section -->
-    <header class="glass-header">
-        <div class="container">
-            <div class="logo">
-                <!-- Replace with your actual logo path -->
-                <img src="Photos/weblogo.png" alt="MedCortico Logo">
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="pages/products.html">Products</a></li>
-                    <li><a href="pages/blogs.html">Resources</a></li>
-                    <li><a href="pages/contact.html">Contact Us</a></li>
-                </ul>
-            </nav>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/company/medcortico" target="_blank"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="https://x.com/medcortico" target="_blank"><i class="fab fa-twitter"></i></a>
-                <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                    target="_blank"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="nav-pill">
+            <a href="index.html" class="brand" aria-label="MedCortico home">
+                <img class="brand-mark" src="Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="pages/products.html">Products</a></li>
+                <li><a href="pages/blogs.html">Resources</a></li>
+                <li><a href="pages/contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://www.instagram.com/grow.with.mc/" class="ig-btn" target="_blank" rel="noopener" aria-label="Instagram @grow.with.mc"><i class="fab fa-instagram"></i><span>@grow.with.mc</span></a>
+                <a href="pages/contact.html" class="btn btn-dark nav-cta">Book a demo <i
+                        class="fas fa-arrow-right"></i></a>
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobileMenu">
+                    <span class="burger"><span></span><span></span></span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1><span>Digitalize</span> Your Clinic<br>Grow Your Practice</h1>
-                    <p>With MedCortico's comprehensive Health IT Solutions, you can increase your online presence,
-                        digitalize patient records, and efficiently manage day-to-day operations - all in one integrated
-                        platform.</p>
-                    <p class="tagline">Built by Doctors for Doctors</p>
-                    <div class="hero-buttons">
-                        <a href="pages/products.html" class="btn btn-primary">Explore Our Solutions</a>
-                        <a href="#learn-more" class="btn btn-secondary">Learn More</a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="Photos\mainhero.jpeg" alt="MedCortico Health IT Solutions">
-                </div>
-            </div>
-
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <div class="stat-number">100+</div>
-                    <div class="stat-text">Happy Doctors</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">5+</div>
-                    <div class="stat-text">Integrated Solutions</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">24/7</div>
-                    <div class="stat-text">Customer Support</div>
-                </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <nav>
+            <a href="index.html" class="active">Home <i class="fas fa-arrow-right"></i></a>
+            <a href="pages/products.html">Products <i class="fas fa-arrow-right"></i></a>
+            <a href="pages/blogs.html">Resources <i class="fas fa-arrow-right"></i></a>
+            <a href="pages/contact.html">Contact Us <i class="fas fa-arrow-right"></i></a>
+        </nav>
+        <div class="menu-foot">
+            <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"
+                    style="font-size:18px"></i> Chat on WhatsApp</a>
+            <div class="socials">
+                <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener"
+                    aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                    aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://x.com/medcortico" target="_blank" rel="noopener" aria-label="X (Twitter)"><i
+                        class="fab fa-x-twitter"></i></a>
+                <a href="mailto:hello@medcortico.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Learn More Section -->
-    <section id="learn-more" class="features">
-        <div class="container">
-            <h2 class="section-title">Comprehensive Healthcare Solutions</h2>
-            <p class="section-description">Discover our range of specialized tools designed to streamline your medical
-                practice</p>
-
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <h3>Website Building</h3>
-                    <p>Get discovered online with a professional medical website tailored for your practice.</p>
-                    <a href="pages/website-building.html" class="btn-link">Learn More <i
-                            class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-filter"></i>
-                    </div>
-                    <h3>Online OPD</h3>
-                    <p>Convert your social media scrollers into paying patients with a prepaid booking website in bio.
-                    </p>
-                    <a href="pages/online-opd.html" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-file-medical-alt"></i>
-                    </div>
-                    <h3>Electronic Medical Records</h3>
-                    <p>Digitalize patient records with customized formats for your specialty.</p>
-                    <a href="pages/emr.html" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-microphone"></i>
-                    </div>
-                    <h3>Medical Transcription</h3>
-                    <p>Convert speech to structured medical reports with our advanced software.</p>
-                    <a href="pages/medical-transcription.html" class="btn-link">Learn More <i
-                            class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>ReceptionMate</h3>
-                    <p>Streamline your practice's financial operations with integrated billing and performance
-                        analytics.</p>
-                    <a href="pages/billing-analytics.html" class="btn-link">Learn More <i
-                            class="fas fa-arrow-right"></i></a>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-share-alt"></i>
-                    </div>
-                    <h3>Social Media Management</h3>
-                    <p>Grow your online presence with targeted social media strategies for doctors.</p>
-                    <a href="#" class="btn-link">Coming Soon <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <h3>Teleconsultation Portal</h3>
-                    <p>Connect with patients remotely through our secure teleconsultation platform.</p>
-                    <a href="#" class="btn-link">Coming Soon <i class="fas fa-arrow-right"></i></a>
-                </div>
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="grid"></div>
+                <div class="glow g1"></div>
+                <div class="glow g2"></div>
             </div>
-    </section>
+            <div class="wrap hero-inner">
+                <div class="hero-text">
+                    <div class="docs-badge rise">
+                        <span class="steth"><i class="fas fa-stethoscope"></i></span>
+                        <span class="docs-text"><b>Built by doctors</b><span>for small clinics</span></span>
+                    </div>
+                    <h1 class="rise d1">Corporate-level software.<br><span class="serif">Small-clinic price.</span></h1>
+                    <p class="hero-sub rise d2">EMR, online OPD and clinic software big hospitals run on, made for your clinic.</p>
+                    <div class="hero-ctas rise d3">
+                        <button type="button" class="ask-btn" id="askBtn" data-unlock="story">
+                            <span class="ask-text">But how is it possible? It can’t be that cheap. <span aria-hidden="true">🤔</span></span>
+                            <span class="ask-go" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
+                        </button>
+                    </div>
+                    <div class="hero-trust rise d3">
+                        <div class="avatars" aria-hidden="true">
+                            <span style="background:#c7d7ff">AR</span>
+                            <span style="background:#9ff0df">SK</span>
+                            <span style="background:#ffd9a8">MP</span>
+                            <span style="background:#f5c4d8">NJ</span>
+                        </div>
+                        <span>Trusted by <b>100+ doctors</b> across India</span>
+                    </div>
+                </div>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <div class="container">
-            <h2 class="section-title">What Doctors Say About Us</h2>
-            <div class="testimonial-slider">
-                <div class="testimonial-slide active">
-                    <div class="testimonial-content">
-                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-                        <p>"MedCortico transformed my clinical workflow. Their EMR system is intuitive and saves me
-                            hours every week. Highly recommended for any private practice!"</p>
-                        <div class="testimonial-author">
-                            <h4>Dr. Sharma</h4>
-                            <p>Cardiologist, Delhi</p>
+                <div class="hero-visual rise d2" aria-hidden="true">
+                    <div class="phone">
+                        <div class="screen">
+                            <div class="story-bars"><i></i><i></i><i></i><i></i></div>
+                            <div class="app-head">
+                                <span class="app-logo">MC</span>
+                                <span><b>Mehta Clinic</b><small>1-doctor clinic</small></span>
+                                <span class="live"><i></i>Live</span>
+                            </div>
+
+                            <!-- 1. Booking -->
+                            <div class="scene active">
+                                <span class="scene-label"><i class="fas fa-calendar-check"></i> 9:12 AM · New booking</span>
+                                <div class="sc-card">
+                                    <div class="pt"><span class="pt-av">RK</span><span><b>Riya Kapoor</b><small>Found you on Instagram</small></span></div>
+                                    <div class="row"><span>Slot</span><b>Today, 5:30 PM</b></div>
+                                    <div class="row"><span>Fee</span><b>₹500</b></div>
+                                </div>
+                                <div class="sc-note"><i class="fab fa-whatsapp"></i> Reminder goes out at 4:30 PM</div>
+                                <div class="paid"><i class="fas fa-circle-check"></i> Paid online · slot confirmed</div>
+                            </div>
+
+                            <!-- 2. Consult -->
+                            <div class="scene">
+                                <span class="scene-label"><i class="fas fa-microphone"></i> 5:34 PM · Consultation</span>
+                                <div class="sc-wave" data-wave></div>
+                                <div class="sc-card report">
+                                    <p><em>Complaint</em> Acne, 3 months</p>
+                                    <p><em>Diagnosis</em> Acne vulgaris</p>
+                                    <p><em>Rx</em> Adapalene 0.1% at night</p>
+                                </div>
+                                <div class="paid blue"><i class="fas fa-bolt"></i> Report ready in 14 sec</div>
+                            </div>
+
+                            <!-- 3. Billing -->
+                            <div class="scene">
+                                <span class="scene-label"><i class="fas fa-receipt"></i> 5:41 PM · Checkout</span>
+                                <div class="sc-card">
+                                    <div class="row"><span>Consultation</span><b>₹500</b></div>
+                                    <div class="row"><span>Follow-up kit</span><b>₹350</b></div>
+                                    <div class="row total"><span>Total</span><b>₹850</b></div>
+                                </div>
+                                <div class="sc-note"><i class="fas fa-rotate"></i> Follow-up booked · 2 weeks</div>
+                                <div class="paid wa"><i class="fab fa-whatsapp"></i> Bill sent on WhatsApp</div>
+                            </div>
+
+                            <!-- 4. Day summary -->
+                            <div class="scene">
+                                <span class="scene-label"><i class="fas fa-chart-simple"></i> 8:00 PM · Day closed</span>
+                                <div class="sc-stats">
+                                    <div><b>18</b><small>patients</small></div>
+                                    <div><b>₹12.4k</b><small>collected</small></div>
+                                </div>
+                                <div class="sc-bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:100%"></i></div>
+                                <div class="paid"><i class="fas fa-file-circle-xmark"></i> 0 pages of paperwork</div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <!-- More testimonials will be added here -->
-            </div>
-            <div class="slider-controls">
-                <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
-                <div class="slider-dots">
-                    <!-- Dots will be inserted by JavaScript -->
-                </div>
-                <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
-            </div>
-        </div>
-    </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Ready to Transform Your Practice?</h2>
-                <p>Join hundreds of doctors who have already enhanced their practice with MedCortico's solutions.</p>
-                <div class="cta-buttons">
-                    <a href="pages/products.html" class="btn btn-white">Explore Solutions</a>
-                    <a href="pages/contact.html" class="btn btn-outline-white">Contact Us</a>
+                    <div class="toast" id="storyToast">
+                        <span class="ic"><i class="fas fa-hospital"></i></span>
+                        <span><b>Small clinic</b><small>hospital-grade workflow</small></span>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- The story: a short chat with the founders -->
+        <section id="story" class="section story gate" aria-label="Why our prices are low">
+            <div class="wrap">
+                <div class="chat" data-final-label="That&rsquo;s too good to be true. Do doctors even like it?" data-final-unlock="reviews" aria-live="polite">
+                    <div class="chat-head">
+                        <span class="app-logo">MC</span>
+                        <span><b>The MedCortico founders</b><small>2 doctors &middot; replying now</small></span>
+                    </div>
+                    <div class="chat-body">
+                        <div class="msg me" data-step="0">But how is it possible? It can’t be that cheap. 🤔</div>
+                        <div class="msg" data-step="0">Honest answer? We&rsquo;re two doctors with a small tech team. Not a tech company.</div>
+                        <div class="msg" data-step="0">We&rsquo;ve worked on the provider side of Indian healthcare. We know how it feels.</div>
+                        <div class="msg" data-step="0">Management wants better numbers. Patients want more for less. The doctor is stuck in the middle.</div>
+                        <div class="msg" data-step="0">We could charge more.</div>
+                        <div class="msg" data-step="0">But why squeeze someone who&rsquo;s already being squeezed?</div>
+                        <div class="typing" hidden><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="chat-reply"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section id="reviews" class="section reviews gate">
+            <div class="wrap">
+                <h2 class="h2 love-title">Yes! Here are some <span class="serif">experiences.</span></h2>
+                <div class="love-track">
+                        <figure class="review">
+                            <div class="stars" aria-label="5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <blockquote>&ldquo;MedCortico transformed my clinical workflow. Their EMR system is intuitive and saves me hours every week. Highly recommended for any private practice!&rdquo;</blockquote>
+                            <figcaption class="who"><span class="doc-av">DS</span><span><b>Dr. Sharma</b><small>Cardiologist, Delhi</small></span></figcaption>
+                        </figure>
+                        <figure class="review">
+                            <div class="stars" aria-label="5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <blockquote>&ldquo;Most EMRs slow me down, but MedCortico is refreshingly intuitive. One-click templates and easy prescription sharing save me time.&rdquo;</blockquote>
+                            <figcaption class="who"><span class="doc-av">PM</span><span><b>Dr. Priya Menon</b><small>Gynecologist, Mumbai</small></span></figcaption>
+                        </figure>
+                        <figure class="review">
+                            <div class="stars" aria-label="5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <blockquote>&ldquo;Sending digital prescriptions via WhatsApp has been a game-changer. Patients love it, and I no longer get calls about lost prescriptions.&rdquo;</blockquote>
+                            <figcaption class="who"><span class="doc-av">RV</span><span><b>Dr. Rohan Verma</b><small>Neurologist, Bangalore</small></span></figcaption>
+                        </figure>
+                </div>
+                <button type="button" class="next-btn big" data-unlock="offer"><span>Okay. What all do you do exactly?</span> <i class="fas fa-arrow-down"></i></button>
+            </div>
+        </section>
+
+        <!-- What we do, as a chat -->
+        <section id="offer" class="section story gate" aria-label="What we do">
+            <div class="wrap">
+                <div class="chat" data-final-label="Show me everything" data-final-unlock="what-we-do,ready" aria-live="polite">
+                    <div class="chat-head">
+                        <span class="app-logo">MC</span>
+                        <span><b>The MedCortico founders</b><small>2 doctors &middot; replying now</small></span>
+                    </div>
+                    <div class="chat-body">
+                        <div class="msg me" data-step="0">Okay. What all do you do exactly?</div>
+                        <div class="msg" data-step="0" data-product="contentmate">To get you discovered online, we have <b>ContentMate</b>. It helps you script and schedule your videos.</div>
+                        <div class="msg" data-step="0">Treat it like your social media intern. 😄</div>
+                        <div class="msg me" data-step="1">Okay, but how do I turn views into patients?</div>
+                        <div class="msg" data-step="1" data-product="online-opd">For that we have <b>Online OPD</b>. All done the NMC-compliant way.</div>
+                        <div class="msg" data-step="1">It handles appointments, teleconsultations and payments. The online address for your clinic.</div>
+                        <div class="msg me" data-step="2">Nice. And what about managing my clinic and patients?</div>
+                        <div class="msg" data-step="2" data-product="receptionmate,emr">For that we&rsquo;ve got <b>ReceptionMate</b> and our <b>Electronic Medical Records</b> system.</div>
+                        <div class="msg" data-step="2">They keep track of your patients and your clinic&rsquo;s financial health.</div>
+                        <div class="typing" hidden><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="chat-reply"></div>
+                </div>
+                <div class="chat-products" aria-live="polite">
+                    <a href="pages/contentmate.html" class="prod-btn" data-product="contentmate"><i class="fas fa-clapperboard"></i> Explore ContentMate <i class="fas fa-arrow-right go"></i></a>
+                    <a href="pages/online-opd.html" class="prod-btn" data-product="online-opd"><i class="fas fa-calendar-check"></i> Explore Online OPD <i class="fas fa-arrow-right go"></i></a>
+                    <a href="pages/billing-analytics.html" class="prod-btn" data-product="receptionmate"><i class="fas fa-receipt"></i> Explore ReceptionMate <i class="fas fa-arrow-right go"></i></a>
+                    <a href="pages/emr.html" class="prod-btn" data-product="emr"><i class="fas fa-file-medical"></i> Explore EMR <i class="fas fa-arrow-right go"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product list -->
+        <section id="what-we-do" class="section services-sec gate">
+            <div class="wrap">
+                <h2 class="h2 list-title">Tap any product <span class="serif">to learn more.</span></h2>
+                <div class="services">
+                    <a href="pages/contentmate.html" class="service">
+                        <span class="s-icon"><i class="fas fa-clapperboard"></i></span>
+                        <span class="s-text"><b>ContentMate</b><small>Your social media intern</small></span>
+                        <i class="fas fa-arrow-right s-go"></i>
+                    </a>
+                    <a href="pages/online-opd.html" class="service">
+                        <span class="s-icon"><i class="fas fa-calendar-check"></i></span>
+                        <span class="s-text"><b>Online OPD</b><small>Views into paying patients</small></span>
+                        <i class="fas fa-arrow-right s-go"></i>
+                    </a>
+                    <a href="pages/billing-analytics.html" class="service">
+                        <span class="s-icon"><i class="fas fa-receipt"></i></span>
+                        <span class="s-text"><b>ReceptionMate</b><small>Billing, appointments, follow-ups</small></span>
+                        <i class="fas fa-arrow-right s-go"></i>
+                    </a>
+                    <a href="pages/emr.html" class="service">
+                        <span class="s-icon"><i class="fas fa-file-medical"></i></span>
+                        <span class="s-text"><b>Electronic Medical Records</b><small>Records for your specialty</small></span>
+                        <i class="fas fa-arrow-right s-go"></i>
+                    </a>
+                    <a href="pages/medical-transcription.html" class="service">
+                        <span class="s-icon"><i class="fas fa-microphone"></i></span>
+                        <span class="s-text"><b>MedScribe</b><small>Speak, get the report</small></span>
+                        <i class="fas fa-arrow-right s-go"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="wrap gate" id="ready" style="padding-bottom: 20px;">
+            <div class="cta reveal">
+                <h2 class="h2">Ready to digitalize <span class="serif">your clinic?</span></h2>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                        target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"
+                            style="font-size:18px"></i> Chat with us</a>
+                    <a href="pages/contact.html" class="btn btn-outline">Contact us</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <a href="index.html">
-                        <img src="Photos/weblogo.png" alt="MedCortico Logo"
-                            style="max-width: 200px; filter: brightness(0) invert(1);">
-                    </a>
-                    <p>Empowering healthcare with innovative technology solutions.</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <a href="index.html"><span class="brand foot-logo"><img class="brand-mark" src="Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span></span></a>
+                    <div class="socials" style="margin-top:18px">
+                        <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/medcortico" target="_blank" rel="noopener"
+                            aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                            target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
                 </div>
-                <div class="footer-links">
-                    <h3>Quick Links</h3>
+                <div class="foot-col">
+                    <h4>Quick links</h4>
                     <ul>
                         <li><a href="index.html">Home</a></li>
                         <li><a href="pages/products.html">Products</a></li>
@@ -881,39 +405,29 @@
                         <li><a href="pages/eula.html">EULA</a></li>
                     </ul>
                 </div>
-                <div class="footer-products">
-                    <h3>Our Products</h3>
+                <div class="foot-col">
+                    <h4>Our products</h4>
                     <ul>
-                        <li><a href="pages/website-building.html">Website Building</a></li>
                         <li><a href="pages/online-opd.html">Online OPD</a></li>
                         <li><a href="pages/medical-transcription.html">Transcription</a></li>
                         <li><a href="pages/emr.html">EMR Systems</a></li>
                         <li><a href="pages/billing-analytics.html">ReceptionMate</a></li>
                     </ul>
                 </div>
-                <div class="footer-contact">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-envelope"></i> medcortico@gmail.com</p>
-                    <p><i class="fas fa-phone"></i> +91 8527183292</p>
-                    <div class="footer-social">
-                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" aria-label="LinkedIn"><i
-                                class="fab fa-linkedin"></i></a>
-                        <a href="https://x.com/medcortico" target="_blank" aria-label="Twitter"><i
-                                class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                            target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    </div>
+                <div class="foot-col foot-contact">
+                    <h4>Contact us</h4>
+                    <a href="mailto:hello@medcortico.com"><i class="fas fa-envelope"></i> hello@medcortico.com</a>
+                    <a href="tel:+918527183292"><i class="fas fa-phone"></i> +91 8527183292</a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 MedCortico. All rights reserved.</p>
+            <div class="wordmark" aria-hidden="true">MedCortico</div>
+            <div class="foot-bottom">
+                <p>&copy; <span id="year">2025</span> MedCortico. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
-    <script src="js/slider.js"></script>
-    <script src="js/whatsapp-widget.js"></script>
+    <script src="js/site.js"></script>
 </body>
 
 </html>

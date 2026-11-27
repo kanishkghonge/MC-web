@@ -1,87 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>iOS Coming Soon - ReceptionMate</title>
+    <meta name="robots" content="noindex, follow">
     <!-- Favicon -->
     <link rel="shortcut icon" href="../favicon/favicon.ico">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        .coming-soon-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
-            padding: 40px 20px;
-        }
-        .coming-soon-content {
-            background: white;
-            padding: 50px;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            max-width: 600px;
-        }
-        .apple-icon {
-            font-size: 60px;
-            color: #333;
-            margin-bottom: 20px;
-        }
-        h1 {
-            font-size: 2.5rem;
-            color: #004080;
-            margin-bottom: 15px;
-        }
-        p {
-            font-size: 1.1rem;
-            color: #555;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-        .alternative-options {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-        .btn-alt {
-            padding: 12px 25px;
-            border-radius: 50px;
-            font-weight: 500;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .btn-android {
-            background: #3ddc84;
-            color: white;
-            border: none;
-        }
-        .btn-android:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(61, 220, 132, 0.3);
-            color: white;
-        }
-        .btn-web {
-            background: #1e88e5;
-            color: white;
-            border: none;
-        }
-        .btn-web:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(30, 136, 229, 0.3);
-            color: white;
-        }
-    </style>
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -97,24 +23,131 @@
     <meta name="twitter:title" content="iOS Coming Soon - ReceptionMate">
     <meta name="twitter:description" content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
     <meta name="twitter:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/modern.css">
+    <link rel="stylesheet" href="../css/whatsapp-widget.css">
 </head>
+
 <body>
-    <div class="coming-soon-container">
-        <div class="coming-soon-content">
-            <i class="fab fa-apple apple-icon"></i>
-            <h1>We're working on it!</h1>
-            <p>Our ReceptionMate App for iOS is currently under development to bring you the best experience.<br><br>In the meantime, you can try it on your Android device or directly on your Browser/PC!</p>
-            <div class="alternative-options">
-                <a href="https://play.google.com/store/apps/details?id=com.medcortico.receptionmate&pcampaignid=web_share" class="btn-alt btn-android" target="_blank">
-                    <i class="fab fa-android"></i> Get on Android
-                </a>
-                <a href="https://medcortico-pvt-ltd.github.io/Billing-web/" class="btn-alt btn-web" target="_blank">
-                    <i class="fas fa-globe"></i> Try on Browser/PC
-                </a>
+
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="nav-pill">
+            <a href="../index.html" class="brand" aria-label="MedCortico home">
+                <img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="blogs.html">Resources</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://www.instagram.com/grow.with.mc/" class="ig-btn" target="_blank" rel="noopener" aria-label="Instagram @grow.with.mc"><i class="fab fa-instagram"></i><span>@grow.with.mc</span></a>
+                <a href="contact.html" class="btn btn-dark nav-cta">Book a demo <i
+                        class="fas fa-arrow-right"></i></a>
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobileMenu">
+                    <span class="burger"><span></span><span></span></span>
+                </button>
             </div>
-            <br>
-            <a href="products.html" style="display: inline-block; margin-top: 20px; color: #1e88e5; text-decoration: none;">&larr; Back to Products</a>
+        </div>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <nav>
+            <a href="../index.html">Home <i class="fas fa-arrow-right"></i></a>
+            <a href="products.html" class="active">Products <i class="fas fa-arrow-right"></i></a>
+            <a href="blogs.html">Resources <i class="fas fa-arrow-right"></i></a>
+            <a href="contact.html">Contact Us <i class="fas fa-arrow-right"></i></a>
+        </nav>
+        <div class="menu-foot">
+            <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"
+                    style="font-size:18px"></i> Chat on WhatsApp</a>
+            <div class="socials">
+                <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener"
+                    aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                    aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://x.com/medcortico" target="_blank" rel="noopener" aria-label="X (Twitter)"><i
+                        class="fab fa-x-twitter"></i></a>
+                <a href="mailto:hello@medcortico.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
         </div>
     </div>
+
+    <main>
+        <section class="pg-hero" style="min-height:82vh;display:grid;align-items:center">
+            <div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="glow g1"></div></div>
+            <div class="wrap">
+                <div class="center-card rise">
+                    <span class="pill"><img src="../Photos/receptionmateappiconbgremoved.png" alt=""> ReceptionMate</span>
+                    <h1 class="pg-title">iOS is <span class="serif">on its way.</span></h1>
+                    <p class="pg-sub">Use it on Android or in your browser meanwhile.</p>
+                    <div class="hero-ctas"><a href="https://play.google.com/store/apps/details?id=com.medcortico.receptionmate&pcampaignid=web_share" class="btn btn-primary" target="_blank" rel="noopener"><i class="fab fa-google-play" style="font-size:17px"></i> Get on Android</a><a href="https://medcortico-pvt-ltd.github.io/Billing-web/" class="btn btn-outline" target="_blank" rel="noopener">Try in browser</a></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <a href="../index.html"><span class="brand foot-logo"><img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span></span></a>
+                    <div class="socials" style="margin-top:18px">
+                        <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/medcortico" target="_blank" rel="noopener"
+                            aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                            target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="foot-col">
+                    <h4>Quick links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="blogs.html">Resources</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="data-deletion.html">Data Deletion</a></li>
+                        <li><a href="eula.html">EULA</a></li>
+                    </ul>
+                </div>
+                <div class="foot-col">
+                    <h4>Our products</h4>
+                    <ul>
+                        <li><a href="online-opd.html">Online OPD</a></li>
+                        <li><a href="medical-transcription.html">Transcription</a></li>
+                        <li><a href="emr.html">EMR Systems</a></li>
+                        <li><a href="billing-analytics.html">ReceptionMate</a></li>
+                    </ul>
+                </div>
+                <div class="foot-col foot-contact">
+                    <h4>Contact us</h4>
+                    <a href="mailto:hello@medcortico.com"><i class="fas fa-envelope"></i> hello@medcortico.com</a>
+                    <a href="tel:+918527183292"><i class="fas fa-phone"></i> +91 8527183292</a>
+                </div>
+            </div>
+            <div class="wordmark" aria-hidden="true">MedCortico</div>
+            <div class="foot-bottom">
+                <p>&copy; <span id="year">2025</span> MedCortico. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/site.js"></script>
+    <script src="../js/whatsapp-widget.js"></script>
 </body>
+
 </html>

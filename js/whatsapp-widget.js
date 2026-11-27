@@ -3,7 +3,8 @@
     'use strict';
     
     const PHONE_NUMBER = '918527183292';
-    const PRESET_MESSAGE = 'Hello i would like to learn more about your solutions';
+    // A page can set its own opening message: <body data-wa-msg="...">
+    const PRESET_MESSAGE = document.body.getAttribute('data-wa-msg') || 'Hello i would like to learn more about your solutions';
     
     // Detect if we're in a subfolder
     function getLogoPath() {
@@ -14,10 +15,32 @@
         return 'Photos/weblogo.png';
     }
     
+    // Optional hint bubble above the button: <body data-wa-hint="..." data-wa-hint-delay="10000">
+    function hintHTML() {
+        const hint = document.body.getAttribute('data-wa-hint');
+        if (!hint || sessionStorage.getItem('waHintClosed:' + location.pathname)) return '';
+        return `<div class="wa-hint" id="wa-hint" hidden>
+                    <a href="https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(PRESET_MESSAGE)}" target="_blank" rel="noopener">${hint}</a>
+                    <button type="button" class="wa-hint-x" id="wa-hint-x" aria-label="Close">&times;</button>
+                </div>`;
+    }
+    function setupHint() {
+        const h = document.getElementById('wa-hint');
+        if (!h) return;
+        const delay = parseInt(document.body.getAttribute('data-wa-hint-delay'), 10) || 0;
+        setTimeout(function () { if (document.getElementById('wa-hint')) h.hidden = false; }, delay);
+        document.getElementById('wa-hint-x').addEventListener('click', function (e) {
+            e.stopPropagation();
+            h.remove();
+            sessionStorage.setItem('waHintClosed:' + location.pathname, '1');
+        });
+    }
+
     // Create widget HTML
     function createWidget() {
         const widgetHTML = `
             <div class="whatsapp-widget">
+                ${hintHTML()}
                 <button class="whatsapp-button" id="whatsapp-toggle" aria-label="Open WhatsApp Chat">
                     <i class="fab fa-whatsapp"></i>
                 </button>
@@ -84,6 +107,7 @@
     // Initialize widget
     function init() {
         createWidget();
+        setupHint();
         
         const toggleButton = document.getElementById('whatsapp-toggle');
         const chatBox = document.getElementById('whatsapp-chat');
@@ -93,6 +117,8 @@
         // Toggle chat box
         toggleButton.addEventListener('click', function() {
             chatBox.classList.toggle('active');
+            const h = document.getElementById('wa-hint');
+            if (h) h.remove();
         });
         
         // Close chat box

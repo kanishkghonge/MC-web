@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -13,192 +13,22 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Building - MedCortico</title>
+    <title>Clinic Website Design for Doctors | MedCortico</title>
+    <link rel="canonical" href="https://www.medcortico.com/pages/website-building.html">
+    <meta property="og:url" content="https://www.medcortico.com/pages/website-building.html">
+    <meta name="description" content="A clinic website that gets you found on Google. Designed, hosted and maintained for you by MedCortico.">
     <!-- Favicon -->
     <link rel="shortcut icon" href="../favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
-    <link rel="manifest" href="../favicon/site.webmanifest">
-    <meta name="theme-color" content="#1e88e5">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
-    <link rel="stylesheet" href="../css/product-detail.css">
-    <link rel="stylesheet" href="../css/whatsapp-widget.css">
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        /* Enhanced Footer Styles */
-        footer {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, #004080 100%);
-            color: var(--white);
-            padding: 80px 0 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        footer::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
-            z-index: 0;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer-logo {
-            flex: 1;
-            min-width: 200px;
-            margin-bottom: 30px;
-        }
-
-        .footer-logo img {
-            max-width: 180px;
-            margin-bottom: 20px;
-            filter: brightness(0) invert(1);
-        }
-
-        .footer-links,
-        .footer-products,
-        .footer-contact {
-            flex: 1;
-            min-width: 200px;
-            margin-bottom: 30px;
-        }
-
-        footer h3 {
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-            display: inline-block;
-        }
-
-        footer h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 3px;
-            background: var(--primary-light);
-            border-radius: 2px;
-        }
-
-        footer ul li {
-            margin-bottom: 10px;
-        }
-
-        footer ul li a {
-            color: rgba(255, 255, 255, 0.8);
-            transition: all 0.3s ease;
-        }
-
-        footer ul li a:hover {
-            color: var(--white);
-            padding-left: 5px;
-        }
-
-        .footer-contact p {
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .footer-contact p i {
-            margin-right: 10px;
-            color: var(--primary-light);
-        }
-
-        .footer-social {
-            margin-top: 20px;
-        }
-
-        .footer-social a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            margin-right: 10px;
-            color: var(--white);
-            transition: all 0.3s ease;
-        }
-
-        .footer-social a:hover {
-            background: var(--primary-light);
-            transform: translateY(-3px);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            margin-top: 30px;
-        }
-
-        .footer-bottom p {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 992px) {
-            .footer-content>div {
-                flex: 100%;
-                margin-bottom: 40px;
-            }
-        }
-
-        /* Google Form Styling */
-        .contact-form-container {
-            background-color: var(--white);
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
-            padding: 40px;
-            margin-top: 50px;
-            text-align: center;
-        }
-
-        .google-form-container {
-            transition: all 0.3s ease;
-        }
-
-        @media (max-width: 768px) {
-            .google-form-container {
-                box-shadow: none !important;
-            }
-
-            .google-form-container iframe {
-                height: 1200px !important;
-            }
-
-            .contact-form-container {
-                padding: 30px 15px;
-            }
-        }
-    </style>
+    <link rel="manifest" href="../site.webmanifest">
+    <meta name="theme-color" content="#eaf1ff">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Website Building - MedCortico">
-    <meta property="og:description" content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
+    <meta property="og:title" content="Clinic Website Design for Doctors | MedCortico">
+    <meta property="og:description" content="A clinic website that gets you found on Google. Designed, hosted and maintained for you by MedCortico.">
     <meta property="og:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="1024">
@@ -206,271 +36,181 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Website Building - MedCortico">
-    <meta name="twitter:description" content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
+    <meta name="twitter:title" content="Clinic Website Design for Doctors | MedCortico">
+    <meta name="twitter:description" content="A clinic website that gets you found on Google. Designed, hosted and maintained for you by MedCortico.">
     <meta name="twitter:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/modern.css">
+    <link rel="stylesheet" href="../css/whatsapp-widget.css">
+    <script type="application/ld+json" data-seo>
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "name": "Clinic website design",
+          "url": "https://www.medcortico.com/pages/website-building.html",
+          "description": "A clinic website that gets you found on Google. Designed, hosted and maintained for you by MedCortico.",
+          "provider": {
+            "@id": "https://www.medcortico.com/#organization"
+          },
+          "areaServed": "IN"
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
-    <!-- Decorative Elements -->
-    <div class="decorative-elements">
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-line"></div>
-        <div class="decorative-line"></div>
-        <div class="decorative-line"></div>
-    </div>
 
-    <!-- Header Section -->
-    <header class="glass-header">
-        <div class="container">
-            <div class="logo">
-                <img src="../Photos/weblogo.png" alt="MedCortico Logo">
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="products.html">Products</a></li>
-                    <li><a href="blogs.html">Resources</a></li>
-                    <li><a href="contact.html">Contact Us</a></li>
-                </ul>
-            </nav>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/company/medcortico" target="_blank"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="https://x.com/medcortico" target="_blank"><i class="fab fa-twitter"></i></a>
-                <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                    target="_blank"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="nav-pill">
+            <a href="../index.html" class="brand" aria-label="MedCortico home">
+                <img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="blogs.html">Resources</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://www.instagram.com/grow.with.mc/" class="ig-btn" target="_blank" rel="noopener" aria-label="Instagram @grow.with.mc"><i class="fab fa-instagram"></i><span>@grow.with.mc</span></a>
+                <a href="contact.html" class="btn btn-dark nav-cta">Book a demo <i
+                        class="fas fa-arrow-right"></i></a>
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobileMenu">
+                    <span class="burger"><span></span><span></span></span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Product Hero Section -->
-    <section class="product-hero">
-        <div class="container">
-            <div class="product-hero-content">
-                <div class="product-hero-text">
-                    <h1>Professional Websites for Medical Practices</h1>
-                    <p>Establish your online presence with a custom-designed website that attracts new patients and
-                        showcases your expertise.</p>
-                    <div class="hero-buttons">
-                        <a href="#get-website" class="btn btn-primary">Get Your Own Website Today</a>
-                        <a href="#pricing" class="btn btn-secondary">Check Plans</a>
-                    </div>
-                </div>
-                <div class="product-hero-image">
-                    <!-- Replace with actual image -->
-                    <img src="../Photos/webbuildin.jpeg" alt="Medical Website Example">
-                </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <nav>
+            <a href="../index.html">Home <i class="fas fa-arrow-right"></i></a>
+            <a href="products.html" class="active">Products <i class="fas fa-arrow-right"></i></a>
+            <a href="blogs.html">Resources <i class="fas fa-arrow-right"></i></a>
+            <a href="contact.html">Contact Us <i class="fas fa-arrow-right"></i></a>
+        </nav>
+        <div class="menu-foot">
+            <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"
+                    style="font-size:18px"></i> Chat on WhatsApp</a>
+            <div class="socials">
+                <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener"
+                    aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                    aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://x.com/medcortico" target="_blank" rel="noopener" aria-label="X (Twitter)"><i
+                        class="fab fa-x-twitter"></i></a>
+                <a href="mailto:hello@medcortico.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Website Portfolio Slider -->
-    <section class="website-portfolio">
-        <div class="container">
-            <h2 class="section-title">Our Website Portfolio</h2>
-            <p class="section-description">Take a look at some of the websites we've created for medical professionals
-            </p>
-
-            <div class="portfolio-slider">
-                <div class="portfolio-slide active">
-                    <!-- Replace with actual portfolio images -->
-                    <img src="../Photos/cico.jpg" alt="Doctor Website Example 1">
-                    <div class="portfolio-caption">
-                        <h3>Dr. Sharma's Cardiology Clinic</h3>
-                        <p>A modern website with online appointment booking</p>
-                    </div>
+    <main>
+        <section class="pg-hero">
+            <div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="glow g1"></div></div>
+            <div class="wrap pg-hero-inner">
+                <div>
+                    <span class="pill rise"><i class="fas fa-globe"></i> Clinic websites</span>
+                    <h1 class="pg-title rise d1">A clinic website <span class="serif">that gets you found.</span></h1>
+                    <p class="pg-sub rise d2">Designed, hosted and maintained for you.</p>
+                    <div class="hero-ctas rise d3"><a href="#get-website" class="btn btn-primary">Get a free sample <i class="fas fa-arrow-right"></i></a><a href="#pricing" class="btn btn-outline">See plans</a></div>
                 </div>
-
-                <div class="portfolio-slide">
-                    <img src="../Photos/evidence.jpg" alt="Doctor Website Example 2">
-                    <div class="portfolio-caption">
-                        <h3>City Dental Care</h3>
-                        <p>A comprehensive dental practice website with patient resources</p>
-                    </div>
-                </div>
-
-                <div class="portfolio-slide">
-                    <img src="../Photos/fmrc.jpg" alt="Doctor Website Example 3">
-                    <div class="portfolio-caption">
-                        <h3>Family Medicine Associates</h3>
-                        <p>Multi-doctor practice with integrated appointment system</p>
-                    </div>
-                </div>
-                <!-- More portfolio slides will be added by JavaScript -->
-            </div>
-
-            <div class="slider-controls">
-                <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
-                <div class="slider-dots">
-                    <!-- Dots will be inserted by JavaScript -->
-                </div>
-                <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why You Need a Website Section -->
-    <section class="why-website">
-        <div class="container">
-            <h2 class="section-title">Why Your Medical Practice Needs a Website</h2>
-
-            <div class="benefits-grid">
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <h3>Be Found Online</h3>
-                    <p>80% of patients search online before choosing a doctor. Without a website, you're missing
-                        potential patients.</p>
-                </div>
-
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-calendar-check"></i>
-                    </div>
-                    <h3>Online Appointments</h3>
-                    <p>Allow patients to book appointments 24/7, reducing phone calls and administrative work.</p>
-                </div>
-
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-user-md"></i>
-                    </div>
-                    <h3>Showcase Expertise</h3>
-                    <p>Share your qualifications, specialties, and patient testimonials to build trust.</p>
-                </div>
-
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <i class="fas fa-info-circle"></i>
-                    </div>
-                    <h3>Patient Information</h3>
-                    <p>Provide forms, directions, insurance information, and FAQs to save time.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="website-testimonials">
-        <div class="container">
-            <h2 class="section-title">What Our Clients Say</h2>
-            <div class="testimonial-slider">
-                <!-- Testimonial slides will be inserted by JavaScript -->
-            </div>
-            <div class="slider-controls">
-                <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
-                <div class="slider-dots">
-                    <!-- Dots will be inserted by JavaScript -->
-                </div>
-                <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Get Started Section -->
-    <section id="get-website" class="get-started">
-        <div class="container">
-            <h2 class="section-title">How It Works</h2>
-            <div class="process-steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h3>Fill Out the Form</h3>
-                    <p>Tell us about your practice and what you're looking for in a website.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h3>Get a Sample Website</h3>
-                    <p>We'll create a sample website for your clinic to give you an idea of what it could look like.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h3>Customize to Your Needs</h3>
-                    <p>We'll work with you to make any changes needed to match your vision perfectly.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <h3>Launch Your Website</h3>
-                    <p>Once you're satisfied, we'll launch your website and handle all the technical details.</p>
-                </div>
-            </div>
-
-            <div class="contact-form-container">
-                <h3>Request Your Sample Website</h3>
-                <p>Fill out this form and we'll get back to you with a sample website for your clinic.</p>
-                <div class="google-form-container"
-                    style="width: 100%; display: flex; justify-content: center; margin: 30px 0; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
-                    <iframe
-                        src="https://docs.google.com/forms/d/e/1FAIpQLSew9ibZf33AOmKqdRyComVOmjgwW8nE-Pd0ckKFwHgkd9z3DQ/viewform?embedded=true"
-                        width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0"
-                        style="border: none;">Loading...</iframe>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing">
-        <div class="container">
-            <h2 class="section-title">Affordable Website Solutions</h2>
-            <p class="section-description">One-time payment includes all maintenance work and updates you need. Pay once
-                and forget about worrying about your website.</p>
-
-            <div class="pricing-card simplified">
-                <div class="pricing-options">
-                    <div class="monthly-option">
-                        <h3>Monthly Plan</h3>
-                        <div class="price">
-                            <div class="original-price" style="font-size: 1.5rem;">&#8377;1,899/month</div>
-                            <div class="discounted-price">&#8377;999/month</div>
+                <div class="pviz rise d2" aria-hidden="true">
+                    <div class="browser">
+                        <div class="browser-bar"><i></i><i></i><i></i><span>drmehtaclinic.com</span></div>
+                        <div class="browser-body seq">
+                            <div class="sk h"></div>
+                            <div class="sk w80"></div>
+                            <div class="sk w60"></div>
+                            <span class="book-btn"><i class="fas fa-calendar-check"></i> Book appointment</span>
                         </div>
-                        <a href="https://razorpay.com/payment-link/plink_QA2HwtfPY0TQ0M"
-                            class="btn btn-primary btn-sm">Pay Now</a>
                     </div>
-
-                    <div class="yearly-option">
-                        <span class="best-value">Best Value</span>
-                        <h3>Yearly Plan</h3>
-                        <div class="price">
-                            <div class="original-price" style="font-size: 1.5rem;">&#8377;21,999/year</div>
-                            <div class="discounted-price">&#8377;9,800/year</div>
-                        </div>
-                        <p class="savings">Save &#8377;2,188 with yearly plan!</p>
-                        <a href="https://razorpay.com/payment-link/plink_QA2K4vm6LnCTtI"
-                            class="btn btn-primary btn-sm">Pay Now</a>
-                    </div>
-                </div>
-
-                <div class="pricing-cta">
-                    <p>All plans include custom design, mobile-responsive layout, appointment booking, SEO optimization,
-                        hosting, and maintenance.</p>
-                    <a href="#get-website" class="btn btn-primary btn-block">Get Your Sample Website Today</a>
+                    <div class="pviz-pill"><i class="fab fa-google"></i> Found on Google &middot; 3 bookings today</div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+        <section class="section ">
+            <div class="wrap">
+                <span class="kicker reveal">Our work</span>
+                <h2 class="h2 reveal d1">Sites we&rsquo;ve <span class="serif">built.</span></h2>
+                <div class="feat-grid three">
+                    <div class="feat reveal"><span class="s-icon"><i class="fas fa-heart-pulse"></i></span><b>Dr. Sharma&rsquo;s Cardiology Clinic</b><p>Online appointment booking.</p><img src="../Photos/cico.jpg" alt="Cardiology clinic website" loading="lazy"></div>
+                    <div class="feat reveal d1"><span class="s-icon"><i class="fas fa-tooth"></i></span><b>City Dental Care</b><p>Patient resources built in.</p><img src="../Photos/evidence.jpg" alt="Dental clinic website" loading="lazy"></div>
+                    <div class="feat reveal"><span class="s-icon"><i class="fas fa-user-doctor"></i></span><b>Family Medicine Associates</b><p>Multi-doctor booking.</p><img src="../Photos/fmrc.jpg" alt="Family medicine website" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+        <section class="section " id="get-website">
+            <div class="wrap">
+                <span class="kicker reveal">How it works</span>
+                <h2 class="h2 reveal d1">Live in <span class="serif">four steps.</span></h2>
+                <ol class="steps">
+                    <li class="reveal"><div><b>Fill the form</b><span>Tell us about your clinic.</span></div></li>
+                    <li class="reveal d1"><div><b>Get a free sample</b><span>See your site before you pay.</span></div></li>
+                    <li class="reveal d2"><div><b>We customise it</b><span>Changes until it feels right.</span></div></li>
+                    <li class="reveal d3"><div><b>We launch it</b><span>We handle the tech.</span></div></li>
+                </ol>
+                <div class="embed form reveal"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSew9ibZf33AOmKqdRyComVOmjgwW8nE-Pd0ckKFwHgkd9z3DQ/viewform?embedded=true" title="Request a sample website" loading="lazy">Loading…</iframe></div>
+            </div>
+        </section>
+        <section class="section " id="pricing">
+            <div class="wrap">
+                <span class="kicker reveal">Pricing</span>
+                <h2 class="h2 reveal d1">Pay once. <span class="serif">Forget about it.</span></h2><p class="lede reveal d2" style="margin-top:6px">Design, mobile layout, booking, SEO, hosting and maintenance included.</p>
+                <div class="plans narrow">
+                    <div class="plan reveal">
+                        <span class="plan-name">Monthly</span>
+                        <s>₹1,899</s>
+                        <span class="amt">₹999<small>/month</small></span>
+                        <ul></ul>
+                        <a href="https://razorpay.com/payment-link/plink_QA2HwtfPY0TQ0M" class="btn btn-primary" target="_blank" rel="noopener">Pay now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="plan reveal best">
+                        <span class="plan-name">Yearly<span class="tag-best">Best value</span></span>
+                        <s>₹21,999</s>
+                        <span class="amt">₹9,800<small>/year</small></span>
+                        <ul></ul><p class="plan-note">Save ₹2,188 vs monthly</p>
+                        <a href="https://razorpay.com/payment-link/plink_QA2K4vm6LnCTtI" class="btn btn-primary" target="_blank" rel="noopener">Pay now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="wrap" style="padding: 20px 18px 20px;">
+            <div class="cta reveal">
+                <h2 class="h2">Get your <span class="serif">free sample.</span></h2>
+                <div class="cta-buttons"><a href="#get-website" class="btn btn-primary">Request sample <i class="fas fa-arrow-right"></i></a><a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something." class="btn btn-outline" target="_blank" rel="noopener"><i class="fab fa-whatsapp" style="font-size:17px"></i> Chat with us</a></div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <a href="../index.html">
-                        <img src="../Photos/weblogo.png" alt="MedCortico Logo" style="max-width: 200px; filter: brightness(0) invert(1);">
-                    </a>
-                    <p>Empowering healthcare with innovative technology solutions.</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <a href="../index.html"><span class="brand foot-logo"><img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span></span></a>
+                    <div class="socials" style="margin-top:18px">
+                        <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/medcortico" target="_blank" rel="noopener"
+                            aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                            target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
                 </div>
-                <div class="footer-links">
-                    <h3>Quick Links</h3>
+                <div class="foot-col">
+                    <h4>Quick links</h4>
                     <ul>
                         <li><a href="../index.html">Home</a></li>
                         <li><a href="products.html">Products</a></li>
@@ -481,38 +221,29 @@
                         <li><a href="eula.html">EULA</a></li>
                     </ul>
                 </div>
-                <div class="footer-products">
-                    <h3>Our Products</h3>
+                <div class="foot-col">
+                    <h4>Our products</h4>
                     <ul>
-                        <li><a href="website-building.html">Website Building</a></li>
                         <li><a href="online-opd.html">Online OPD</a></li>
                         <li><a href="medical-transcription.html">Transcription</a></li>
                         <li><a href="emr.html">EMR Systems</a></li>
                         <li><a href="billing-analytics.html">ReceptionMate</a></li>
                     </ul>
                 </div>
-                <div class="footer-contact">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-envelope"></i> medcortico@gmail.com</p>
-                    <p><i class="fas fa-phone"></i> +91 8527183292</p>
-                    <div class="footer-social">
-                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" aria-label="LinkedIn"><i
-                                class="fab fa-linkedin"></i></a>
-                        <a href="https://x.com/medcortico" target="_blank" aria-label="Twitter"><i
-                                class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                            target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    </div>
+                <div class="foot-col foot-contact">
+                    <h4>Contact us</h4>
+                    <a href="mailto:hello@medcortico.com"><i class="fas fa-envelope"></i> hello@medcortico.com</a>
+                    <a href="tel:+918527183292"><i class="fas fa-phone"></i> +91 8527183292</a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 MedCortico. All rights reserved.</p>
+            <div class="wordmark" aria-hidden="true">MedCortico</div>
+            <div class="foot-bottom">
+                <p>&copy; <span id="year">2025</span> MedCortico. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <script src="../js/main.js"></script>
-    <script src="../js/portfolio-slider.js"></script>
+    <script src="../js/site.js"></script>
     <script src="../js/whatsapp-widget.js"></script>
 </body>
 

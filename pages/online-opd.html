@@ -13,854 +13,22 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online OPD & Website-in-Bio - MedCortico</title>
+    <title>Online OPD: Bookings &amp; Teleconsults | MedCortico</title>
+    <link rel="canonical" href="https://www.medcortico.com/pages/online-opd.html">
+    <meta property="og:url" content="https://www.medcortico.com/pages/online-opd.html">
     <!-- Favicon -->
     <link rel="shortcut icon" href="../favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
-    <link rel="manifest" href="../favicon/site.webmanifest">
-    <meta name="theme-color" content="#1e88e5">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
-    <link rel="stylesheet" href="../css/product-detail.css">
-    <link rel="stylesheet" href="../css/whatsapp-widget.css">
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        .quote-hero {
-            padding: 150px 0 80px;
-            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #ecfdf5 100%);
-        }
-
-        .quote-hero-grid,
-        .quote-builder-grid {
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .quote-builder-grid {
-            grid-template-columns: minmax(0, 1fr) 380px;
-            align-items: flex-start;
-        }
-
-        .quote-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: 999px;
-            background: #dff2ff;
-            color: #075985;
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        .quote-hero h1,
-        .quote-section-heading h2,
-        .workflow-section h2 {
-            color: #0f172a;
-            font-weight: 700;
-            line-height: 1.15;
-        }
-
-        .quote-hero h1 {
-            margin-top: 24px;
-            font-size: clamp(2.1rem, 5vw, 3.4rem);
-        }
-
-        .quote-hero-lead,
-        .quote-section-heading p,
-        .workflow-section .section-lead {
-            color: #475569;
-            font-size: 1.05rem;
-            line-height: 1.8;
-        }
-
-        .quote-hero-lead {
-            max-width: 680px;
-            margin-top: 20px;
-        }
-
-        .quote-mini-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 32px;
-        }
-
-        .quote-mini-card,
-        .quote-hero-card,
-        .quote-option,
-        .quote-summary,
-        .workflow-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            background: #ffffff;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-        }
-
-        .quote-mini-card {
-            padding: 16px;
-        }
-
-        .quote-mini-card i {
-            color: var(--primary-color);
-            font-size: 1.25rem;
-        }
-
-        .quote-mini-card p {
-            margin-top: 12px;
-            color: #0f172a;
-            font-size: 0.9rem;
-            font-weight: 700;
-            line-height: 1.45;
-        }
-
-        .quote-hero-card {
-            padding: 20px;
-        }
-
-        .quote-hero-card-inner {
-            padding: 24px;
-            border-radius: 8px;
-            background: #0f172a;
-            color: #ffffff;
-        }
-
-        .quote-hero-card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .quote-hero-card-top p {
-            color: #bfdbfe;
-            font-size: 0.9rem;
-            margin-bottom: 5px;
-        }
-
-        .quote-hero-card-top h2 {
-            color: #ffffff;
-            font-size: 1.45rem;
-            line-height: 1.35;
-        }
-
-        .quote-hero-card-top i {
-            color: #86efac;
-            font-size: 2rem;
-        }
-
-        .quote-price-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .quote-price-tile {
-            padding: 16px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .quote-price-tile span {
-            display: block;
-            color: #cbd5e1;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .quote-price-tile strong {
-            display: block;
-            margin-top: 4px;
-            color: #ffffff;
-            font-size: 1.55rem;
-        }
-
-        .quote-card-note {
-            margin-top: 18px;
-            color: #475569;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .quote-builder {
-            padding: 80px 0;
-            background: #f8fafc;
-        }
-
-        .quote-section-heading,
-        .workflow-section .section-head {
-            max-width: 760px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .quote-section-heading h2,
-        .workflow-section h2 {
-            font-size: clamp(2rem, 4vw, 2.7rem);
-        }
-
-        .quote-section-heading p,
-        .workflow-section .section-lead {
-            margin-top: 16px;
-        }
-
-        .quote-options {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .quote-builder-grid {
-            margin-top: 48px;
-        }
-
-        .quote-option {
-            display: block;
-            padding: 24px;
-            cursor: pointer;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .quote-option:hover {
-            border-color: #93c5fd;
-            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.09);
-        }
-
-        .quote-option-content {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .quote-option-main {
-            display: flex;
-            gap: 16px;
-        }
-
-        .quote-icon-box {
-            width: 48px;
-            height: 48px;
-            flex: 0 0 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            background: #e0f2fe;
-            color: #0369a1;
-        }
-
-        .quote-icon-box.green {
-            background: #dcfce7;
-            color: #15803d;
-        }
-
-        .quote-icon-box.indigo {
-            background: #e0e7ff;
-            color: #4338ca;
-        }
-
-        .quote-icon-box.amber {
-            background: #fef3c7;
-            color: #b45309;
-        }
-
-        .quote-icon-box.rose {
-            background: #ffe4e6;
-            color: #be123c;
-        }
-
-        .quote-option h3 {
-            color: #0f172a;
-            font-size: 1.15rem;
-            margin-bottom: 8px;
-        }
-
-        .quote-option p {
-            color: #475569;
-            font-size: 0.92rem;
-            line-height: 1.65;
-        }
-
-        .quote-option-price {
-            margin-top: 12px;
-            color: #0f172a !important;
-            font-weight: 700;
-        }
-
-        .quote-base-price {
-            min-width: 130px;
-            text-align: right;
-        }
-
-        .quote-base-price strong {
-            color: #0f172a;
-            font-size: 1.65rem;
-        }
-
-        .quote-base-price span {
-            display: block;
-            color: #047857;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-
-        .wa-btn {
-            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-            color: var(--white) !important;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .wa-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-            color: var(--white) !important;
-        }
-
-        .quote-summary {
-            position: sticky;
-            top: 112px;
-            padding: 24px;
-        }
-
-        .bundle-badge {
-            display: none;
-            margin-bottom: 20px;
-            padding: 16px;
-            border: 1px solid #bbf7d0;
-            border-radius: 8px;
-            background: #ecfdf5;
-        }
-
-        .bundle-badge.active {
-            display: block;
-        }
-
-        .bundle-badge-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .bundle-badge-pill {
-            padding: 5px 10px;
-            border-radius: 999px;
-            background: #16a34a;
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-
-        .bundle-badge strong {
-            color: #064e3b;
-            font-size: 0.9rem;
-        }
-
-        .bundle-badge p {
-            margin-top: 10px;
-            color: #047857;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .quote-summary h3 {
-            color: #0f172a;
-            font-size: 1.3rem;
-        }
-
-        .quote-summary-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #e2e8f0;
-            margin-top: 18px;
-        }
-
-        .quote-summary-label {
-            color: #64748b;
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        .quote-summary-value {
-            margin-top: 4px;
-            color: #0f172a;
-            font-weight: 800;
-        }
-
-        .quote-selected-box,
-        .quote-total-box {
-            margin-top: 14px;
-            padding: 16px;
-            border-radius: 8px;
-            background: #f8fafc;
-        }
-
-        .quote-selected-box p {
-            color: #0f172a;
-            font-size: 0.92rem;
-            line-height: 1.6;
-        }
-
-        .quote-total-box {
-            border: 1px solid #e2e8f0;
-            background: #ffffff;
-        }
-
-        .quote-total-box strong {
-            display: block;
-            margin-top: 6px;
-            color: #0f172a;
-            font-size: 2rem;
-            line-height: 1.1;
-        }
-
-        #quote-whatsapp {
-            width: 100%;
-            justify-content: center;
-            margin-top: 22px;
-            margin-right: 0;
-            padding: 15px 18px;
-            border-radius: 8px;
-            font-weight: 800;
-        }
-
-        .quote-summary-note {
-            margin-top: 12px;
-            color: #64748b;
-            font-size: 0.78rem;
-            line-height: 1.55;
-        }
-
-        .quote-toggle input:checked + span {
-            border-color: #059669;
-            background: #059669;
-            color: #ffffff;
-        }
-
-        .quote-website:checked + .quote-switch-track {
-            border-color: #059669;
-            background: #059669;
-            color: #ffffff;
-        }
-
-        .quote-switch-track {
-            display: inline-flex;
-            width: 42px;
-            height: 42px;
-            flex: 0 0 42px;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #cbd5e1;
-            border-radius: 50%;
-            background: #ffffff;
-            color: #475569;
-            transition: all 0.2s ease;
-        }
-
-        .quote-switch-track .fa-check,
-        .quote-toggle input:checked + .quote-switch-track .fa-plus { display: none; }
-        .quote-toggle input:checked + .quote-switch-track .fa-check { display: inline-block; }
-
-        [data-option-card] { position: relative; overflow: hidden; }
-        [data-option-card].is-selected {
-            border-color: #34d399 !important;
-            background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
-            box-shadow: 0 14px 35px rgba(5, 150, 105, 0.12);
-        }
-        [data-option-card].is-selected::before {
-            content: '';
-            position: absolute;
-            inset: 0 auto 0 0;
-            width: 4px;
-            background: #10b981;
-        }
-        .option-action-label {
-            display: block;
-            margin-top: 6px;
-            color: #64748b;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-align: center;
-        }
-        [data-option-card].is-selected .option-action-label { color: #047857; }
-
-        .journey-strip {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            margin-top: 28px;
-            overflow: hidden;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            background: #e2e8f0;
-        }
-        .journey-step { padding: 18px; background: #ffffff; }
-        .journey-step span {
-            color: #0284c7;
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-        }
-        .journey-step strong {
-            display: block;
-            margin-top: 5px;
-            color: #0f172a;
-            font-size: 0.9rem;
-        }
-        .recommended-pill {
-            display: inline-flex;
-            margin-left: 8px;
-            padding: 3px 8px;
-            border-radius: 999px;
-            background: #dcfce7;
-            color: #047857;
-            font-size: 0.65rem;
-            font-weight: 800;
-            vertical-align: middle;
-            text-transform: uppercase;
-        }
-        .sales-proof {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-top: 18px;
-            padding: 14px;
-            border-radius: 8px;
-            background: #f0fdf4;
-            color: #166534;
-            font-size: 0.82rem;
-            line-height: 1.5;
-        }
-        .selected-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            margin: 4px 4px 0 0;
-            padding: 5px 8px;
-            border-radius: 999px;
-            background: #e0f2fe;
-            color: #075985;
-            font-size: 0.75rem;
-            font-weight: 700;
-        }
-
-        .quote-toggle input {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-        }
-
-        .quote-toggle input:focus-visible + .quote-switch-track {
-            outline: 3px solid rgba(14, 165, 233, 0.3);
-            outline-offset: 3px;
-        }
-
-        .final-cta {
-            padding: 72px 0;
-            background: #f8fafc;
-        }
-
-        .final-cta-card {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 32px;
-            align-items: center;
-            padding: 40px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 100%);
-            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
-        }
-
-        .final-cta-card h2 { color: #ffffff; font-size: clamp(1.8rem, 4vw, 2.5rem); }
-        .final-cta-card p { max-width: 680px; margin-top: 12px; color: #cbd5e1; line-height: 1.7; }
-        .final-cta-card .wa-btn { white-space: nowrap; padding: 15px 22px; border-radius: 8px; }
-
-        /* Local Tailwind-style fallback for this page. */
-        .tw-block { display: block; }
-        .tw-flex { display: flex; }
-        .tw-inline-flex { display: inline-flex; }
-        .tw-grid { display: grid; }
-        .tw-hidden { display: none !important; }
-        .tw-sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border-width: 0;
-        }
-        .tw-sticky { position: sticky; }
-        .tw-relative { position: relative; }
-        .tw-top-28 { top: 112px; }
-        .tw-mx-auto { margin-left: auto; margin-right: auto; }
-        .tw-mb-5 { margin-bottom: 20px; }
-        .tw-mt-1 { margin-top: 4px; }
-        .tw-mt-2 { margin-top: 8px; }
-        .tw-mt-3 { margin-top: 12px; }
-        .tw-mt-4 { margin-top: 16px; }
-        .tw-mt-5 { margin-top: 20px; }
-        .tw-mt-6 { margin-top: 24px; }
-        .tw-mt-8 { margin-top: 32px; }
-        .tw-mt-12 { margin-top: 48px; }
-        .tw-p-4 { padding: 16px; }
-        .tw-p-5 { padding: 20px; }
-        .tw-p-6 { padding: 24px; }
-        .tw-px-3 { padding-left: 12px; padding-right: 12px; }
-        .tw-px-4 { padding-left: 16px; padding-right: 16px; }
-        .tw-px-5 { padding-left: 20px; padding-right: 20px; }
-        .tw-py-1 { padding-top: 4px; padding-bottom: 4px; }
-        .tw-py-2 { padding-top: 8px; padding-bottom: 8px; }
-        .tw-py-4 { padding-top: 16px; padding-bottom: 16px; }
-        .tw-py-20 { padding-top: 80px; padding-bottom: 80px; }
-        .tw-pt-36 { padding-top: 144px; }
-        .tw-pb-4 { padding-bottom: 16px; }
-        .tw-pb-20 { padding-bottom: 80px; }
-        .tw-w-11 { width: 44px; }
-        .tw-w-12 { width: 48px; }
-        .tw-w-\[54px\] { width: 54px; }
-        .tw-w-full { width: 100%; }
-        .tw-h-11 { height: 44px; }
-        .tw-h-12 { height: 48px; }
-        .tw-h-\[30px\] { height: 30px; }
-        .tw-max-w-2xl { max-width: 672px; }
-        .tw-max-w-3xl { max-width: 768px; }
-        .tw-shrink-0 { flex-shrink: 0; }
-        .tw-flex-col { flex-direction: column; }
-        .tw-items-center { align-items: center; }
-        .tw-items-start { align-items: flex-start; }
-        .tw-justify-center { justify-content: center; }
-        .tw-justify-between { justify-content: space-between; }
-        .tw-gap-2 { gap: 8px; }
-        .tw-gap-3 { gap: 12px; }
-        .tw-gap-4 { gap: 16px; }
-        .tw-gap-5 { gap: 20px; }
-        .tw-gap-8 { gap: 32px; }
-        .tw-gap-10 { gap: 40px; }
-        .tw-space-y-4 > * + * { margin-top: 16px; }
-        .tw-space-y-5 > * + * { margin-top: 20px; }
-        .tw-grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
-        .tw-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .tw-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .tw-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        .tw-rounded-lg { border-radius: 8px; }
-        .tw-rounded-full { border-radius: 999px; }
-        .tw-border { border: 1px solid #e2e8f0; }
-        .tw-border-b { border-bottom: 1px solid #e2e8f0; }
-        .tw-border-slate-100 { border-color: #f1f5f9; }
-        .tw-border-slate-200 { border-color: #e2e8f0; }
-        .tw-border-sky-100 { border-color: #e0f2fe; }
-        .tw-border-sky-200 { border-color: #bae6fd; }
-        .tw-border-emerald-100 { border-color: #d1fae5; }
-        .tw-border-emerald-200 { border-color: #a7f3d0; }
-        .tw-border-indigo-100 { border-color: #e0e7ff; }
-        .tw-bg-white { background-color: #ffffff; }
-        .tw-bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
-        .tw-bg-slate-50 { background-color: #f8fafc; }
-        .tw-bg-slate-300 { background-color: #cbd5e1; }
-        .tw-bg-slate-950 { background-color: #020617; }
-        .tw-bg-sky-100 { background-color: #e0f2fe; }
-        .tw-bg-sky-600 { background-color: #0284c7; }
-        .tw-bg-emerald-50 { background-color: #ecfdf5; }
-        .tw-bg-emerald-100 { background-color: #d1fae5; }
-        .tw-bg-emerald-600 { background-color: #059669; }
-        .tw-bg-indigo-100 { background-color: #e0e7ff; }
-        .tw-bg-indigo-600 { background-color: #4f46e5; }
-        .tw-bg-amber-100 { background-color: #fef3c7; }
-        .tw-bg-amber-600 { background-color: #d97706; }
-        .tw-bg-rose-100 { background-color: #ffe4e6; }
-        .tw-bg-gradient-to-br { background-image: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #ecfdf5 100%); }
-        .tw-shadow-sm { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
-        .tw-shadow-md { box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
-        .tw-shadow-xl { box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12); }
-        .tw-text-left { text-align: left; }
-        .tw-text-center { text-align: center; }
-        .tw-text-right { text-align: right; }
-        .tw-text-xs { font-size: 0.75rem; }
-        .tw-text-sm { font-size: 0.875rem; }
-        .tw-text-base { font-size: 1rem; }
-        .tw-text-lg { font-size: 1.125rem; }
-        .tw-text-xl { font-size: 1.25rem; }
-        .tw-text-2xl { font-size: 1.5rem; }
-        .tw-text-3xl { font-size: 1.875rem; }
-        .tw-text-4xl { font-size: 2.25rem; }
-        .tw-font-semibold { font-weight: 600; }
-        .tw-font-bold { font-weight: 700; }
-        .tw-leading-5 { line-height: 1.25rem; }
-        .tw-leading-6 { line-height: 1.5rem; }
-        .tw-leading-8 { line-height: 2rem; }
-        .tw-leading-tight { line-height: 1.15; }
-        .tw-tracking-wide { letter-spacing: 0.025em; }
-        .tw-uppercase { text-transform: uppercase; }
-        .tw-text-white { color: #ffffff; }
-        .tw-text-slate-300 { color: #cbd5e1; }
-        .tw-text-slate-500 { color: #64748b; }
-        .tw-text-slate-600 { color: #475569; }
-        .tw-text-slate-900 { color: #0f172a; }
-        .tw-text-slate-950 { color: #020617; }
-        .tw-text-sky-200 { color: #bae6fd; }
-        .tw-text-sky-600 { color: #0284c7; }
-        .tw-text-sky-700 { color: #0369a1; }
-        .tw-text-sky-800 { color: #075985; }
-        .tw-text-emerald-300 { color: #6ee7b7; }
-        .tw-text-emerald-600 { color: #059669; }
-        .tw-text-emerald-700 { color: #047857; }
-        .tw-text-emerald-800 { color: #065f46; }
-        .tw-text-emerald-900 { color: #064e3b; }
-        .tw-text-indigo-600 { color: #4f46e5; }
-        .tw-text-indigo-700 { color: #4338ca; }
-        .tw-text-amber-700 { color: #b45309; }
-        .tw-text-rose-700 { color: #be123c; }
-        .tw-cursor-pointer { cursor: pointer; }
-        .tw-transition { transition: all 0.2s ease; }
-
-        @media (min-width: 640px) {
-            .sm\:tw-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .sm\:tw-flex-row { flex-direction: row; }
-            .sm\:tw-items-center { align-items: center; }
-            .sm\:tw-justify-between { justify-content: space-between; }
-            .sm\:tw-text-right { text-align: right; }
-        }
-
-        @media (min-width: 768px) {
-            .md\:tw-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-            .md\:tw-text-4xl { font-size: 2.25rem; }
-            .md\:tw-text-5xl { font-size: 3rem; }
-        }
-
-        @media (min-width: 1024px) {
-            .lg\:tw-grid-cols-\[1\.05fr_0\.95fr\] { grid-template-columns: 1.05fr 0.95fr; }
-            .lg\:tw-grid-cols-\[1fr_380px\] { grid-template-columns: minmax(0, 1fr) 380px; }
-        }
-
-        @media (max-width: 1023px) {
-            .tw-sticky { position: static; }
-        }
-
-        .workflow-section {
-            padding: 80px 0;
-            background: #ffffff;
-        }
-
-        .workflow-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-top: 48px;
-        }
-
-        .workflow-card {
-            padding: 24px;
-            background: #f8fafc;
-        }
-
-        .workflow-number {
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            background: var(--primary-color);
-            color: #ffffff;
-            font-weight: 800;
-        }
-
-        .workflow-card:nth-child(2) .workflow-number {
-            background: #4f46e5;
-        }
-
-        .workflow-card:nth-child(3) .workflow-number {
-            background: #059669;
-        }
-
-        .workflow-card:nth-child(4) .workflow-number {
-            background: #d97706;
-        }
-
-        .workflow-card h3 {
-            margin-top: 20px;
-            color: #0f172a;
-            font-size: 1.05rem;
-        }
-
-        .workflow-card p {
-            margin-top: 12px;
-            color: #475569;
-            font-size: 0.9rem;
-            line-height: 1.65;
-        }
-
-        @media (max-width: 992px) {
-            .quote-hero-grid,
-            .quote-builder-grid,
-            .workflow-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .quote-summary {
-                position: static;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .quote-hero {
-                padding: 120px 0 60px;
-            }
-
-            .quote-mini-grid,
-            .quote-price-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .quote-option-content,
-            .quote-option-main {
-                gap: 14px;
-            }
-
-            .quote-option-content {
-                align-items: flex-start;
-            }
-
-            .quote-base-price {
-                min-width: 0;
-                text-align: left;
-            }
-
-            .journey-strip { grid-template-columns: 1fr; }
-            .quote-switch-track { width: 38px; height: 38px; flex-basis: 38px; }
-            .final-cta-card { grid-template-columns: 1fr; padding: 28px 22px; }
-            .final-cta-card .wa-btn { white-space: normal; }
-        }
-    </style>
+    <link rel="manifest" href="../site.webmanifest">
+    <meta name="description" content="Turn Instagram and YouTube viewers into prepaid bookings and teleconsults, all done the NMC-compliant way.">
+    <meta name="theme-color" content="#eaf1ff">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Online OPD & Website-in-Bio - MedCortico">
-    <meta property="og:description" content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
+    <meta property="og:title" content="Online OPD: Bookings &amp; Teleconsults | MedCortico">
+    <meta property="og:description" content="Turn Instagram and YouTube viewers into prepaid bookings and teleconsults, all done the NMC-compliant way.">
     <meta property="og:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="1024">
@@ -868,322 +36,192 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Online OPD & Website-in-Bio - MedCortico">
-    <meta name="twitter:description" content="With MedCortico's comprehensive Health IT Solutions, you can increase your online presence, digitalize patient records, and efficiently manage day-to-day operations.">
+    <meta name="twitter:title" content="Online OPD: Bookings &amp; Teleconsults | MedCortico">
+    <meta name="twitter:description" content="Turn Instagram and YouTube viewers into prepaid bookings and teleconsults, all done the NMC-compliant way.">
     <meta name="twitter:image" content="https://www.medcortico.com/Photos/gradient%20logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/modern.css">
+    <link rel="stylesheet" href="../css/whatsapp-widget.css">
+    <script type="application/ld+json" data-seo>
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "MedCortico Online OPD",
+          "url": "https://www.medcortico.com/pages/online-opd.html",
+          "description": "Turn Instagram and YouTube viewers into prepaid bookings and teleconsults, all done the NMC-compliant way.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, Android",
+          "publisher": {
+            "@id": "https://www.medcortico.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
-    <!-- Decorative Elements -->
-    <div class="decorative-elements">
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-circle"></div>
-        <div class="decorative-line"></div>
-        <div class="decorative-line"></div>
-        <div class="decorative-line"></div>
-    </div>
 
-    <!-- Header Section -->
-    <header class="glass-header">
-        <div class="container">
-            <div class="logo">
-                <img src="../Photos/weblogo.png" alt="MedCortico Logo">
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="products.html" class="active">Products</a></li>
-                    <li><a href="blogs.html">Resources</a></li>
-                    <li><a href="contact.html">Contact Us</a></li>
-                </ul>
-            </nav>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/company/medcortico" target="_blank"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="https://x.com/medcortico" target="_blank"><i class="fab fa-twitter"></i></a>
-                <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                    target="_blank"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="nav-pill">
+            <a href="../index.html" class="brand" aria-label="MedCortico home">
+                <img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="blogs.html">Resources</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://www.instagram.com/grow.with.mc/" class="ig-btn" target="_blank" rel="noopener" aria-label="Instagram @grow.with.mc"><i class="fab fa-instagram"></i><span>@grow.with.mc</span></a>
+                <a href="contact.html" class="btn btn-dark nav-cta">Book a demo <i
+                        class="fas fa-arrow-right"></i></a>
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobileMenu">
+                    <span class="burger"><span></span><span></span></span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Quote Builder Hero -->
-    <section class="tw-bg-gradient-to-br tw-from-sky-50 tw-via-white tw-to-emerald-50 tw-pt-36 tw-pb-20">
-        <div class="container">
-            <div class="tw-grid tw-grid-cols-1 lg:tw-grid-cols-[1.05fr_0.95fr] tw-gap-10 tw-items-center">
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <nav>
+            <a href="../index.html">Home <i class="fas fa-arrow-right"></i></a>
+            <a href="products.html" class="active">Products <i class="fas fa-arrow-right"></i></a>
+            <a href="blogs.html">Resources <i class="fas fa-arrow-right"></i></a>
+            <a href="contact.html">Contact Us <i class="fas fa-arrow-right"></i></a>
+        </nav>
+        <div class="menu-foot">
+            <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"
+                    style="font-size:18px"></i> Chat on WhatsApp</a>
+            <div class="socials">
+                <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener"
+                    aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                    aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://x.com/medcortico" target="_blank" rel="noopener" aria-label="X (Twitter)"><i
+                        class="fab fa-x-twitter"></i></a>
+                <a href="mailto:hello@medcortico.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="pg-hero">
+            <div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="glow g1"></div></div>
+            <div class="wrap pg-hero-inner">
                 <div>
-                    <span class="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-full tw-bg-sky-100 tw-px-4 tw-py-2 tw-text-sm tw-font-semibold tw-text-sky-800">
-                        <i class="fas fa-stethoscope"></i>
-                        Your clinic, open online
-                    </span>
-                    <h1 class="tw-mt-6 tw-text-4xl md:tw-text-5xl tw-font-bold tw-leading-tight tw-text-slate-950">
-                        Turn patient interest into confirmed appointments—not endless DMs.
-                    </h1>
-                    <p class="tw-mt-5 tw-max-w-2xl tw-text-lg tw-leading-8 tw-text-slate-600">
-                        We build one clear online journey where patients understand your expertise, choose how to consult,
-                        pay if required, and arrive ready for care. Your staff gets fewer casual enquiries and more serious bookings.
-                    </p>
-                    <div class="journey-strip" aria-label="Patient booking journey">
-                        <div class="journey-step">
-                            <span>01 · Discover</span>
-                            <strong>Patient finds and trusts you</strong>
-                        </div>
-                        <div class="journey-step">
-                            <span>02 · Choose</span>
-                            <strong>They select the right consultation</strong>
-                        </div>
-                        <div class="journey-step">
-                            <span>03 · Confirm</span>
-                            <strong>You receive a ready patient</strong>
-                        </div>
-                    </div>
-                    <div class="tw-mt-8 tw-flex tw-flex-col sm:tw-flex-row tw-gap-3">
-                        <a href="build-online-opd.html" class="btn btn-primary">Build My Online OPD <i class="fas fa-arrow-right"></i></a>
-                        <a href="https://wa.me/918527183292?text=Hi%2C%20I%20want%20to%20set%20up%20an%20Online%20OPD%20for%20my%20practice.%20Please%20help%20me%20choose%20the%20right%20setup." target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Talk to an Expert</a>
-                    </div>
+                    <span class="pill rise"><i class="fas fa-calendar-check"></i> Online OPD</span>
+                    <h1 class="pg-title rise d1">Turn viewers into <span class="serif">booked patients.</span></h1>
+                    <p class="pg-sub rise d2">Bookings, payments and teleconsults. All done the NMC-compliant way.</p>
+                    <div class="hero-ctas rise d3"><a href="build-online-opd.html" class="btn btn-primary">Build my Online OPD <i class="fas fa-arrow-right"></i></a><a href="#price" class="btn btn-outline">See pricing</a></div>
                 </div>
-
-                <div class="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-p-5 tw-shadow-xl">
-                    <div class="tw-rounded-lg tw-bg-slate-950 tw-p-5 tw-text-white">
-                        <div class="tw-flex tw-items-center tw-justify-between tw-gap-4">
-                            <div>
-                                <p class="tw-text-sm tw-text-sky-200">A complete patient pathway</p>
-                                <h2 class="tw-mt-1 tw-text-2xl tw-font-bold">Your new digital front desk can be simpler than this.</h2>
-                            </div>
-                            <i class="fas fa-calculator tw-text-3xl tw-text-emerald-300"></i>
-                        </div>
-                        <div class="tw-mt-6 tw-grid tw-grid-cols-2 tw-gap-3">
-                            <div class="tw-rounded-lg tw-bg-white/10 tw-p-4">
-                                <p class="tw-text-xs tw-uppercase tw-tracking-wide tw-text-slate-300">Setup from</p>
-                                <p class="tw-mt-1 tw-text-2xl tw-font-bold">₹5,874</p>
-                            </div>
-                            <div class="tw-rounded-lg tw-bg-white/10 tw-p-4">
-                                <p class="tw-text-xs tw-uppercase tw-tracking-wide tw-text-slate-300">Maintenance</p>
-                                <p class="tw-mt-1 tw-text-2xl tw-font-bold">₹963/mo</p>
-                            </div>
-                        </div>
+                <div class="pviz blue rise d2" aria-hidden="true">
+                    <span class="pviz-label"><i class="fab fa-instagram"></i> This month</span>
+                    <div class="funnel seq">
+                        <div class="node"><small>Views</small><b>48k</b></div>
+                        <span class="arrow"><i class="fas fa-chevron-right"></i></span>
+                        <div class="node"><small>Clicks</small><b>1.2k</b></div>
+                        <span class="arrow"><i class="fas fa-chevron-right"></i></span>
+                        <div class="node hot"><small>Paid OPD</small><b>86</b></div>
                     </div>
-                    <p class="tw-mt-5 tw-text-sm tw-leading-6 tw-text-slate-600">
-                        Start with your clinic website, then choose only the capabilities that fit your practice. We will confirm the details with you before any work begins.
-                    </p>
+                    <div class="sc-card seq" style="color:var(--text)">
+                        <div class="row"><span>Riya K. &middot; Teleconsult</span><b>5:30 PM</b></div>
+                        <div class="row"><span>Paid online</span><b>&#8377;500</b></div>
+                    </div>
+                    <div class="pviz-pill"><i class="fas fa-circle-check"></i> Slot confirmed. No DMs.</div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Quote Builder Section -->
-    <section id="quote-builder" class="tw-bg-slate-50 tw-py-20">
-        <div class="container">
-            <div class="tw-mx-auto tw-max-w-3xl tw-text-center">
-                <h2 class="tw-text-3xl md:tw-text-4xl tw-font-bold tw-text-slate-950">Shape a right-fit Online OPD</h2>
-                <p class="tw-mt-4 tw-text-lg tw-leading-8 tw-text-slate-600">
-                    Use this as a starting estimate. Add only the capabilities that genuinely help your practice; a <strong>✓</strong> means it is included in your estimate.
-                </p>
-            </div>
-
-            <div class="tw-mt-12 tw-grid tw-grid-cols-1 lg:tw-grid-cols-[1fr_380px] tw-gap-8 tw-items-start">
-                <div class="tw-space-y-5">
-                    <div class="tw-rounded-lg tw-border tw-border-sky-200 tw-bg-white tw-p-6 tw-shadow-sm">
-                        <div class="tw-flex tw-flex-col sm:tw-flex-row sm:tw-items-center sm:tw-justify-between tw-gap-4">
-                            <div class="tw-flex tw-gap-4">
-                                <div class="tw-flex tw-h-12 tw-w-12 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-lg tw-bg-sky-100 tw-text-sky-700">
-                                    <i class="fas fa-globe"></i>
-                                </div>
-                                <div>
-                                    <h3 class="tw-text-xl tw-font-bold tw-text-slate-950">Choose your clinic website</h3>
-                                    <p class="tw-mt-2 tw-text-sm tw-leading-6 tw-text-slate-600">
-                                        Every Online OPD starts with a clinic website. Pick the foundation that fits your practice.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="tw-flex tw-gap-3 tw-text-left">
-                                <label class="tw-cursor-pointer"><input class="quote-website tw-sr-only" type="radio" name="website-type" value="Template Website" data-price="5874" checked><span class="quote-switch-track"><i class="fas fa-check"></i></span><small class="tw-mt-1 tw-block tw-text-xs tw-font-bold tw-text-slate-700">Template<br>₹5,874</small></label>
-                                <label class="tw-cursor-pointer"><input class="quote-website tw-sr-only" type="radio" name="website-type" value="Custom Website" data-price="6962"><span class="quote-switch-track"><i class="fas fa-check"></i></span><small class="tw-mt-1 tw-block tw-text-xs tw-font-bold tw-text-slate-700">Custom<br>₹6,962</small></label>
-                            </div>
-                        </div>
+        <section class="chat-sec" id="explain" aria-label="How Online OPD works">
+            <div class="wrap">
+                <div class="chat" data-final-auto="#price" aria-live="polite">
+                    <div class="chat-head">
+                        <span class="app-logo">MC</span>
+                        <span><b>The MedCortico founders</b><small>2 doctors &middot; replying now</small></span>
                     </div>
-
-                    <label class="tw-block tw-cursor-pointer tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-p-6 tw-shadow-sm tw-transition hover:tw-border-sky-300 hover:tw-shadow-md" data-option-card="appointment">
-                        <div class="tw-flex tw-items-start tw-justify-between tw-gap-5">
-                            <div class="tw-flex tw-gap-4">
-                                <div class="tw-flex tw-h-12 tw-w-12 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-lg tw-bg-emerald-100 tw-text-emerald-700">
-                                    <i class="fas fa-calendar-check"></i>
-                                </div>
-                                <div>
-                                    <h3 class="tw-text-lg tw-font-bold tw-text-slate-950">Appointment Booking + Paywall <span class="recommended-pill">Recommended</span></h3>
-                                    <p class="tw-mt-2 tw-text-sm tw-leading-6 tw-text-slate-600">
-                                        Let patients choose a structured appointment slot and pay before it is confirmed.
-                                    </p>
-                                    <p class="tw-mt-3 tw-text-sm tw-font-bold tw-text-slate-900">₹5,924 setup</p>
-                                </div>
-                            </div>
-                            <span class="quote-toggle tw-relative tw-inline-flex tw-flex-col tw-shrink-0">
-                                <input class="tw-sr-only quote-addon" type="checkbox" value="Appointment Booking + Paywall" data-key="appointment" data-price="5924">
-                                <span class="quote-switch-track"><i class="fas fa-plus"></i><i class="fas fa-check"></i></span>
-                                <small class="option-action-label">Add</small>
-                            </span>
-                        </div>
-                    </label>
-
-                    <label class="tw-block tw-cursor-pointer tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-p-6 tw-shadow-sm tw-transition hover:tw-border-sky-300 hover:tw-shadow-md" data-option-card="teleconsultation">
-                        <div class="tw-flex tw-items-start tw-justify-between tw-gap-5">
-                            <div class="tw-flex tw-gap-4">
-                                <div class="tw-flex tw-h-12 tw-w-12 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-lg tw-bg-indigo-100 tw-text-indigo-700">
-                                    <i class="fas fa-video"></i>
-                                </div>
-                                <div>
-                                    <h3 class="tw-text-lg tw-font-bold tw-text-slate-950">Teleconsultation</h3>
-                                    <p class="tw-mt-2 tw-text-sm tw-leading-6 tw-text-slate-600">
-                                        Offer remote consults with a cleaner patient path from education to payment to video visit.
-                                    </p>
-                                    <p class="tw-mt-3 tw-text-sm tw-font-bold tw-text-slate-900">₹2,962 setup</p>
-                                </div>
-                            </div>
-                            <span class="quote-toggle tw-relative tw-inline-flex tw-flex-col tw-shrink-0">
-                                <input class="tw-sr-only quote-addon" type="checkbox" value="Teleconsultation" data-key="teleconsultation" data-price="2962">
-                                <span class="quote-switch-track"><i class="fas fa-plus"></i><i class="fas fa-check"></i></span>
-                                <small class="option-action-label">Add</small>
-                            </span>
-                        </div>
-                    </label>
-
-                    <label class="tw-block tw-cursor-pointer tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-p-6 tw-shadow-sm tw-transition hover:tw-border-emerald-300 hover:tw-shadow-md" data-option-card="blogs">
-                        <div class="tw-flex tw-items-start tw-justify-between tw-gap-5">
-                            <div class="tw-flex tw-gap-4">
-                                <div class="tw-flex tw-h-12 tw-w-12 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-lg tw-bg-rose-100 tw-text-rose-700">
-                                    <i class="fas fa-pen-nib"></i>
-                                </div>
-                                <div>
-                                    <h3 class="tw-text-lg tw-font-bold tw-text-slate-950">Patient Education &amp; SEO</h3>
-                                    <p class="tw-mt-2 tw-text-sm tw-leading-6 tw-text-slate-600">
-                                        We turn your videos and common patient questions into useful weekly articles that build trust before booking.
-                                    </p>
-                                    <p class="tw-mt-3 tw-text-sm tw-font-bold tw-text-slate-900">₹1,962 / month</p>
-                                </div>
-                            </div>
-                            <span class="quote-toggle tw-relative tw-inline-flex tw-flex-col tw-shrink-0">
-                                <input id="blog-option" class="tw-sr-only" type="checkbox" value="Patient Education &amp; SEO">
-                                <span class="quote-switch-track"><i class="fas fa-plus"></i><i class="fas fa-check"></i></span>
-                                <small class="option-action-label">Add</small>
-                            </span>
-                        </div>
-                    </label>
-                </div>
-
-                <aside class="tw-sticky tw-top-28 tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-p-6 tw-shadow-xl">
-                    <div id="bundle-badge" class="tw-mb-5 tw-hidden tw-rounded-lg tw-border tw-border-emerald-200 tw-bg-emerald-50 tw-p-4">
-                        <div class="tw-flex tw-items-center tw-gap-3">
-                            <span class="tw-rounded-full tw-bg-emerald-600 tw-px-3 tw-py-1 tw-text-xs tw-font-bold tw-uppercase tw-text-white">Best Value</span>
-                            <p class="tw-text-sm tw-font-semibold tw-text-emerald-900">Digital Clinic Bundle active</p>
-                        </div>
-                        <p class="tw-mt-2 tw-text-sm tw-text-emerald-800">You save 10% on one-time setup and monthly services.</p>
+                    <div class="chat-body">
+                        <div class="msg me" data-step="0">What is an Online OPD?</div>
+                        <div class="msg" data-step="0">An online address for your clinic.</div>
+                        <div class="msg" data-step="0">Patients come back to it again and again to book, pay and meet you over teleconsults.</div>
+                        <div class="msg me" data-step="1">Why do I need this? I can do it over WhatsApp.</div>
+                        <div class="msg" data-step="1">You can. But it won&rsquo;t be NMC-compliant. With Online OPD, we make sure it is.</div>
+                        <div class="msg" data-step="1">And no back and forth. No &ldquo;Is 5 PM ok?&rdquo; No &ldquo;Have you paid?&rdquo; 🙅</div>
+                        <div class="msg" data-step="1">Only paid bookings get notified on your WhatsApp. Simple. ✅</div>
+                        <div class="msg me" data-step="2">Seems expensive. How much does it cost?</div>
+                        <div class="msg" data-step="2">On average, about the same as a coffee and a cheesecake a month. ☕🍰</div>
+                        <div class="msg me" data-step="3">Can I get an exact estimate?</div>
+                        <div class="msg" data-step="3">Here you go. 👇</div>
+                        <div class="typing" hidden><i></i><i></i><i></i></div>
                     </div>
+                    <div class="chat-reply"></div>
+                </div>
+            </div>
+        </section>
 
-                    <h3 class="tw-text-xl tw-font-bold tw-text-slate-950">Your Online OPD</h3>
-                    <p class="tw-mt-2 tw-text-sm tw-leading-6 tw-text-slate-600">An estimate only—no checkout and no commitment. We’ll call you to discuss exactly what will benefit your practice.</p>
-                    <div class="tw-mt-5 tw-space-y-4">
-                        <div class="tw-flex tw-items-center tw-justify-between tw-gap-4 tw-border-b tw-border-slate-100 tw-pb-4">
-                            <div>
-                                <p class="tw-text-sm tw-font-semibold tw-text-slate-600">Package</p>
-                                <p id="package-name" class="tw-mt-1 tw-text-base tw-font-bold tw-text-slate-950">Template Website</p>
-                            </div>
-                            <i class="fas fa-layer-group tw-text-sky-600"></i>
+        <section class="section" id="price" style="padding-top:30px">
+            <div class="wrap">
+                <h2 class="h2 sec-title">Build your <span class="serif">estimate.</span></h2>
+                <div class="est">
+                    <div style="display:grid;gap:10px">
+                        <div class="seg">
+                        <label class="opt"><input type="radio" name="site" class="q-site" value="Template website" data-price="5874" data-was="8399" checked><span class="opt-text"><b>Template site</b><small><s>&#8377;8,399</s> <span class="now">&#8377;5,874</span></small><span class="opt-more">Great place to start.</span></span><span class="opt-tick"><i class="fas fa-check"></i></span></label>
+                        <label class="opt"><input type="radio" name="site" class="q-site" value="Custom website" data-price="6962" data-was="9949"><span class="opt-text"><b>Custom site</b><small><s>&#8377;9,949</s> <span class="now">&#8377;6,962</span></small><span class="opt-more">Designed just for you.</span></span><span class="opt-tick"><i class="fas fa-check"></i></span></label>
                         </div>
-
-                        <div class="tw-rounded-lg tw-bg-slate-50 tw-p-4">
-                            <p class="tw-text-sm tw-font-semibold tw-text-slate-600">Your selected capabilities</p>
-                            <div id="selected-addons" class="tw-mt-2 tw-text-sm tw-leading-6 tw-text-slate-900">Template Website foundation</div>
-                        </div>
-
-                        <div class="tw-grid tw-grid-cols-1 tw-gap-3">
-                            <div class="tw-rounded-lg tw-border tw-border-slate-200 tw-p-4">
-                                <p class="tw-text-sm tw-font-semibold tw-text-slate-600">Estimated one-time setup</p>
-                                <p id="setup-total" class="tw-mt-2 tw-text-3xl tw-font-bold tw-text-slate-950">₹5,874</p>
-                            </div>
-                            <div class="tw-rounded-lg tw-border tw-border-slate-200 tw-p-4">
-                                <p class="tw-text-sm tw-font-semibold tw-text-slate-600">Estimated monthly maintenance</p>
-                                <p id="monthly-total" class="tw-mt-2 tw-text-3xl tw-font-bold tw-text-slate-950">₹963</p>
-                            </div>
-                        </div>
+                        <label class="opt"><input type="checkbox" class="q-add" value="Booking + payments" data-price="5924" data-was="8449"><span class="s-icon"><i class="fas fa-calendar-check"></i></span><span class="opt-text"><b>Booking + payments <span class="tag-rec">Popular</span></b><small>+ <s>&#8377;8,449</s> <span class="now">&#8377;5,924</span> setup</small><span class="opt-more">A slot is booked only once it&rsquo;s paid.</span></span><span class="opt-tick"><i class="fas fa-check"></i></span></label>
+                        <label class="opt"><input type="checkbox" class="q-add" value="Teleconsultation" data-price="2962" data-was="4249"><span class="s-icon"><i class="fas fa-video"></i></span><span class="opt-text"><b>Teleconsultation</b><small>+ <s>&#8377;4,249</s> <span class="now">&#8377;2,962</span> setup</small><span class="opt-more">Video consults, the NMC-compliant way.</span></span><span class="opt-tick"><i class="fas fa-check"></i></span></label>
+                        <label class="opt"><input type="checkbox" class="q-add" value="Weekly articles + SEO" data-monthly="1962" data-was="2799"><span class="s-icon"><i class="fas fa-pen-nib"></i></span><span class="opt-text"><b>Weekly articles + SEO</b><small>+ <s>&#8377;2,799</s> <span class="now">&#8377;1,962</span> / month</small><span class="opt-more">Your videos become articles Google can find.</span></span><span class="opt-tick"><i class="fas fa-check"></i></span></label>
                     </div>
+                    <aside class="est-total" id="estTotal">
+                        <div class="timer" id="q-timer"><i class="fas fa-bolt"></i> <span id="q-timer-label">Launch price ends in</span> <b id="q-clock">--:--</b></div>
+                        <div class="est-nums">
+                            <div><small>One-time</small><s id="q-setup-was"></s><b id="q-setup">&#8377;5,874</b></div>
+                            <div><small>Monthly</small><s id="q-month-was"></s><b id="q-month">&#8377;692</b></div>
+                        </div>
+                        <span class="bundle"><i class="fas fa-gift"></i> All-in bundle: extra 10% off</span>
+                        <a id="q-wa" href="#" target="_blank" rel="noopener" class="btn"><i class="fab fa-whatsapp" style="font-size:18px"></i> <span id="q-wa-label">Lock this price on WhatsApp</span></a>
+                    </aside>
+                </div>
+            </div>
+        </section>
 
-                    <a id="quote-whatsapp" href="#" target="_blank" rel="noopener" class="btn wa-btn tw-mt-6 tw-w-full tw-justify-center tw-rounded-lg tw-px-5 tw-py-4 tw-text-center tw-text-base tw-font-bold">
-                        <i class="fab fa-whatsapp"></i>
-                        Discuss this estimate on WhatsApp
-                    </a>
-                    <div class="sales-proof"><i class="fas fa-shield-heart"></i><span>We don’t believe in overselling. Our team will call soon, review your workflow, and recommend only what you will benefit from.</span></div>
-                </aside>
+        <section class="wrap" style="padding: 20px 18px 20px;">
+            <div class="cta reveal">
+                <h2 class="h2">Not sure what <span class="serif">fits?</span></h2>
+                <div class="cta-buttons"><a href="https://wa.me/918527183292?text=Hi%2C%20I%20want%20to%20set%20up%20an%20Online%20OPD%20for%20my%20practice." class="btn btn-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp" style="font-size:17px"></i> Text us</a><a href="build-online-opd.html" class="btn btn-outline">Build my Online OPD</a></div>
             </div>
-        </div>
-    </section>
-
-    <!-- Workflow Section -->
-    <section id="how-it-works" class="tw-bg-white tw-py-20">
-        <div class="container">
-            <div class="tw-mx-auto tw-max-w-3xl tw-text-center">
-                <h2 class="tw-text-3xl md:tw-text-4xl tw-font-bold tw-text-slate-950">From “I saw your video” to a confirmed patient</h2>
-                <p class="tw-mt-4 tw-text-lg tw-leading-8 tw-text-slate-600">
-                    A good Online OPD answers the patient’s next question at every step, without adding more work for your staff.
-                </p>
-            </div>
-            <div class="tw-mt-12 tw-grid tw-grid-cols-1 md:tw-grid-cols-4 tw-gap-5">
-                <div class="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-slate-50 tw-p-6">
-                    <div class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-lg tw-bg-sky-600 tw-font-bold tw-text-white">1</div>
-                    <h3 class="tw-mt-5 tw-text-lg tw-font-bold tw-text-slate-950">They discover your expertise</h3>
-                    <p class="tw-mt-3 tw-text-sm tw-leading-6 tw-text-slate-600">A video, Google search, or shared article brings the patient to a trusted clinic page—not a confusing inbox.</p>
-                </div>
-                <div class="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-slate-50 tw-p-6">
-                    <div class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-lg tw-bg-indigo-600 tw-font-bold tw-text-white">2</div>
-                    <h3 class="tw-mt-5 tw-text-lg tw-font-bold tw-text-slate-950">They understand their options</h3>
-                    <p class="tw-mt-3 tw-text-sm tw-leading-6 tw-text-slate-600">Your services, consultation modes, fees, timings, and next steps are explained clearly in one place.</p>
-                </div>
-                <div class="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-slate-50 tw-p-6">
-                    <div class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-lg tw-bg-emerald-600 tw-font-bold tw-text-white">3</div>
-                    <h3 class="tw-mt-5 tw-text-lg tw-font-bold tw-text-slate-950">They choose and confirm</h3>
-                    <p class="tw-mt-3 tw-text-sm tw-leading-6 tw-text-slate-600">The patient selects a clinic visit or teleconsultation, picks a slot, and pays when required.</p>
-                </div>
-                <div class="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-slate-50 tw-p-6">
-                    <div class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-lg tw-bg-amber-600 tw-font-bold tw-text-white">4</div>
-                    <h3 class="tw-mt-5 tw-text-lg tw-font-bold tw-text-slate-950">Your team receives the booking</h3>
-                    <p class="tw-mt-3 tw-text-sm tw-leading-6 tw-text-slate-600">Staff gets the details needed to follow up, while casual enquiries are filtered before they consume clinic time.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="final-cta" aria-labelledby="final-cta-title">
-        <div class="container">
-            <div class="final-cta-card">
-                <div>
-                    <h2 id="final-cta-title">Not sure which setup fits your clinic?</h2>
-                    <p>Tell us how patients currently find and book you. We’ll recommend the simplest Online OPD setup that removes friction without adding unnecessary tools.</p>
-                </div>
-                <a href="https://wa.me/918527183292?text=Hi%2C%20I%20want%20a%20simpler%20way%20for%20patients%20to%20find%20and%20book%20my%20clinic.%20Can%20you%20recommend%20the%20right%20Online%20OPD%20setup%3F" target="_blank" rel="noopener" class="btn wa-btn">
-                    <i class="fab fa-whatsapp"></i> Plan My Online OPD
-                </a>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <a href="../index.html">
-                        <img src="../Photos/weblogo.png" alt="MedCortico Logo" style="max-width: 200px; filter: brightness(0) invert(1);">
-                    </a>
-                    <p>Empowering healthcare with innovative technology solutions.</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <a href="../index.html"><span class="brand foot-logo"><img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span></span></a>
+                    <div class="socials" style="margin-top:18px">
+                        <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/medcortico" target="_blank" rel="noopener"
+                            aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
+                            target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
                 </div>
-                <div class="footer-links">
-                    <h3>Quick Links</h3>
+                <div class="foot-col">
+                    <h4>Quick links</h4>
                     <ul>
                         <li><a href="../index.html">Home</a></li>
                         <li><a href="products.html">Products</a></li>
@@ -1194,114 +232,93 @@
                         <li><a href="eula.html">EULA</a></li>
                     </ul>
                 </div>
-                <div class="footer-products">
-                    <h3>Our Products</h3>
+                <div class="foot-col">
+                    <h4>Our products</h4>
                     <ul>
-                        <li><a href="website-building.html">Website Building</a></li>
                         <li><a href="online-opd.html">Online OPD</a></li>
                         <li><a href="medical-transcription.html">Transcription</a></li>
                         <li><a href="emr.html">EMR Systems</a></li>
                         <li><a href="billing-analytics.html">ReceptionMate</a></li>
                     </ul>
                 </div>
-                <div class="footer-contact">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-envelope"></i> medcortico@gmail.com</p>
-                    <p><i class="fas fa-phone"></i> +91 8527183292</p>
-                    <div class="footer-social">
-                        <a href="https://www.linkedin.com/company/medcortico" target="_blank" aria-label="LinkedIn"><i
-                                class="fab fa-linkedin"></i></a>
-                        <a href="https://x.com/medcortico" target="_blank" aria-label="Twitter"><i
-                                class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                            target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    </div>
+                <div class="foot-col foot-contact">
+                    <h4>Contact us</h4>
+                    <a href="mailto:hello@medcortico.com"><i class="fas fa-envelope"></i> hello@medcortico.com</a>
+                    <a href="tel:+918527183292"><i class="fas fa-phone"></i> +91 8527183292</a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 MedCortico. All rights reserved.</p>
+            <div class="wordmark" aria-hidden="true">MedCortico</div>
+            <div class="foot-bottom">
+                <p>&copy; <span id="year">2025</span> MedCortico. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const PRICING = {
-                baseMonthly: 963,
-                weeklyBlogsMonthly: 1962
-            };
-            const WHATSAPP_PHONE = '918527183292';
+        (function () {
+            // Shown prices are the launch prices; data-was holds the full price (struck through)
+            var BASE_MONTHLY = 692, BASE_MONTHLY_WAS = 999;
+            var sites = [].slice.call(document.querySelectorAll('.q-site'));
+            var adds = [].slice.call(document.querySelectorAll('.q-add'));
+            var total = document.getElementById('estTotal');
+            var $ = function (id) { return document.getElementById(id); };
+            function inr(n) { return '₹' + new Intl.NumberFormat('en-IN').format(n); }
 
-            const addonInputs = Array.from(document.querySelectorAll('.quote-addon'));
-            const websiteInputs = Array.from(document.querySelectorAll('.quote-website'));
-            const blogInput = document.getElementById('blog-option');
-            const bundleBadge = document.getElementById('bundle-badge');
-            const packageName = document.getElementById('package-name');
-            const selectedAddons = document.getElementById('selected-addons');
-            const setupTotal = document.getElementById('setup-total');
-            const monthlyTotal = document.getElementById('monthly-total');
-            const quoteWhatsapp = document.getElementById('quote-whatsapp');
-
-            function formatINR(amount) {
-                return '\u20B9' + new Intl.NumberFormat('en-IN', {
-                    maximumFractionDigits: 0
-                }).format(amount);
+            // Launch-price countdown: random 9-15 min per visit, kept for the browser session
+            var end = +sessionStorage.getItem('opdOfferEnd');
+            if (!end) {
+                end = Date.now() + (9 * 60 + Math.floor(Math.random() * 360)) * 1000;
+                sessionStorage.setItem('opdOfferEnd', end);
             }
+            function expired() { return Date.now() >= end; }
 
-            function updateQuote() {
-                const selected = addonInputs.filter((input) => input.checked).map((input) => input.value);
-                const selectedSetup = addonInputs.filter((input) => input.checked).reduce((total, input) => total + Number(input.dataset.price), 0);
-                const selectedWebsite = websiteInputs.find((input) => input.checked);
-                const websiteName = selectedWebsite.value;
-                const websiteSetup = Number(selectedWebsite.dataset.price);
-                const selectedCapabilities = blogInput.checked
-                    ? [...selected, blogInput.value]
-                    : selected;
-                const isBundle = selected.length === addonInputs.length && blogInput.checked;
-                const setupBeforeDiscount = websiteSetup + selectedSetup;
-                const monthlyBeforeDiscount = PRICING.baseMonthly + (blogInput.checked ? PRICING.weeklyBlogsMonthly : 0);
-                const setup = isBundle ? Math.round(setupBeforeDiscount * 0.9) : setupBeforeDiscount;
-                const monthly = isBundle ? Math.round(monthlyBeforeDiscount * 0.9) : monthlyBeforeDiscount;
-                const packageLabel = isBundle ? 'Complete Patient Acquisition Funnel' : websiteName;
-                const capabilitiesLabel = selectedCapabilities.length
-                    ? `${websiteName}, ${selectedCapabilities.join(', ')}`
-                    : `${websiteName} foundation`;
-
-                packageName.textContent = packageLabel;
-                selectedAddons.innerHTML = selectedCapabilities.length
-                    ? selectedCapabilities.map((name) => `<span class="selected-chip"><i class="fas fa-check"></i>${name}</span>`).join('')
-                    : `${websiteName} foundation`;
-                setupTotal.textContent = formatINR(setup);
-                monthlyTotal.textContent = formatINR(monthly);
-                bundleBadge.classList.toggle('tw-hidden', !isBundle);
-
-                document.querySelectorAll('[data-option-card]').forEach((card) => {
-                    const input = card.querySelector('input[type="checkbox"]');
-                    const actionLabel = card.querySelector('.option-action-label');
-                    card.classList.toggle('is-selected', input.checked);
-                    if (actionLabel) actionLabel.textContent = input.checked ? 'Added' : 'Add';
+            function update() {
+                var site = sites.filter(function (i) { return i.checked; })[0];
+                var on = adds.filter(function (i) { return i.checked; });
+                var setup = +site.dataset.price, setupWas = +site.dataset.was;
+                var month = BASE_MONTHLY, monthWas = BASE_MONTHLY_WAS;
+                on.forEach(function (i) {
+                    if (i.dataset.monthly) { month += +i.dataset.monthly; monthWas += +i.dataset.was; }
+                    else { setup += +i.dataset.price; setupWas += +i.dataset.was; }
                 });
-
-                const message = `Hello! I just created an Online OPD estimate on your website. Here are my selected requirements:
-
-*Package:* ${packageLabel}
-*Selected capabilities:* ${capabilitiesLabel}
-
-*Estimated One-Time Setup:* ${formatINR(setup)}
-*Estimated Monthly Subscription:* ${formatINR(monthly)}
-
-I understand this is an estimate. I would like to discuss what will genuinely benefit my clinic—please let me know the next steps!`;
-
-                quoteWhatsapp.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+                var bundle = on.length === adds.length;
+                if (bundle) { setup = Math.round(setup * 0.9); month = Math.round(month * 0.9); }
+                var over = expired();
+                if (over) { setup = setupWas; month = monthWas; }
+                $('q-setup').textContent = inr(setup);
+                $('q-month').textContent = inr(month);
+                $('q-setup-was').textContent = over ? '' : inr(setupWas);
+                $('q-month-was').textContent = over ? '' : inr(monthWas);
+                total.classList.toggle('is-bundle', bundle && !over);
+                total.classList.toggle('is-over', over);
+                total.parentNode.classList.toggle('is-over', over);
+                $('q-wa-label').textContent = over ? 'Send this on WhatsApp' : 'Lock this price on WhatsApp';
+                var items = [site.value].concat(on.map(function (i) { return i.value; }));
+                var msg = 'Hi! I made an Online OPD estimate on your website.\n\n*Selected:* ' + items.join(', ') +
+                    '\n*One-time:* ' + inr(setup) + '\n*Monthly:* ' + inr(month) +
+                    (over ? '' : '\n\nI would like to lock this launch price.') +
+                    '\n\nCan we discuss what fits my clinic?';
+                $('q-wa').href = 'https://wa.me/918527183292?text=' + encodeURIComponent(msg);
             }
-
-            addonInputs.forEach((input) => input.addEventListener('change', updateQuote));
-            websiteInputs.forEach((input) => input.addEventListener('change', updateQuote));
-            blogInput.addEventListener('change', updateQuote);
-            updateQuote();
-        });
+            var timer;
+            function tick() {
+                var left = Math.max(0, end - Date.now());
+                var m = Math.floor(left / 60000), sec = Math.floor(left / 1000) % 60;
+                $('q-clock').textContent = (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+                if (!left) {
+                    $('q-timer-label').textContent = 'Launch price ended';
+                    $('q-clock').textContent = '';
+                    clearInterval(timer);
+                    update();
+                }
+            }
+            sites.concat(adds).forEach(function (i) { i.addEventListener('change', update); });
+            update();
+            tick();
+            if (!expired()) timer = setInterval(tick, 1000);
+        })();
     </script>
-    <script src="../js/main.js"></script>
+    <script src="../js/site.js"></script>
     <script src="../js/whatsapp-widget.js"></script>
 </body>
 
