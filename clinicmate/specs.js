@@ -67,7 +67,7 @@ const PANELS = {
 /* ---------------- specialities ---------------- */
 const SPECS = {
 general: {
-  label: 'General', icon: '🩺', desc: 'Works for every OPD',
+  label: 'General', desc: 'Works for every OPD',
   vitals: ['bp', 'pulse', 'temp', 'spo2', 'wt', 'ht'],
   panels: ['gen', 'sys'],
   complaints: ['Fever', 'Cough', 'Cold / runny nose', 'Sore throat', 'Headache', 'Body ache', 'Weakness', 'Fatigue', 'Giddiness',
@@ -108,7 +108,7 @@ general: {
 },
 
 obg: {
-  label: 'Obstetrics & Gynaecology', short: 'Obs & Gynae', icon: '🤰', desc: 'Menstrual, obstetric, ANC, P/S, P/V',
+  label: 'Obstetrics & Gynaecology', short: 'Obs & Gynae', desc: 'Menstrual, obstetric, ANC, P/S, P/V',
   vitals: ['bp', 'pulse', 'wt', 'ht', 'temp', 'spo2'],
   panels: ['menstrual', 'obstetric', 'anc', 'gynexam'],
   complaints: ['Irregular periods', 'Heavy menstrual bleeding', 'Painful periods', 'Scanty periods', 'Delayed periods', 'Missed period', 'Amenorrhoea',
@@ -170,7 +170,7 @@ obg: {
 },
 
 surgery: {
-  label: 'General Surgery', short: 'Surgery', icon: '🔪', desc: 'Local exam, wound, procedures',
+  label: 'General Surgery', short: 'Surgery', desc: 'Local exam, wound, procedures',
   vitals: ['bp', 'pulse', 'temp', 'spo2', 'wt'],
   panels: ['gen', 'local', 'wound'],
   complaints: ['Swelling', 'Lump', 'Swelling in groin', 'Swelling at umbilicus', 'Pain abdomen', 'Pain in right lower abdomen', 'Pain in right upper abdomen',
@@ -210,7 +210,7 @@ surgery: {
 },
 
 medicine: {
-  label: 'Internal Medicine', short: 'Medicine', icon: '❤️', desc: 'Full vitals, systemic exam, chronic care',
+  label: 'Internal Medicine', short: 'Medicine', desc: 'Full vitals, systemic exam, chronic care',
   vitals: ['bp', 'pulse', 'temp', 'spo2', 'rr', 'wt', 'ht', 'rbs'],
   panels: ['gen', 'sys'],
   complaints: ['Fever', 'Fever with chills', 'Cough', 'Breathlessness', 'Chest pain', 'Palpitations', 'Giddiness', 'Headache', 'Weakness', 'Fatigue',
@@ -252,7 +252,7 @@ medicine: {
 },
 
 ortho: {
-  label: 'Orthopaedics', short: 'Ortho', icon: '🦴', desc: 'Joint exam, ROM, special tests, plaster',
+  label: 'Orthopaedics', short: 'Ortho', desc: 'Joint exam, ROM, special tests, plaster',
   vitals: ['bp', 'pulse', 'wt', 'ht'],
   panels: ['msk', 'immob'],
   complaints: ['Knee pain', 'Back pain', 'Low back pain radiating to leg', 'Neck pain', 'Shoulder pain', 'Elbow pain', 'Wrist pain', 'Hip pain', 'Ankle pain',
@@ -294,7 +294,7 @@ ortho: {
 },
 
 ent: {
-  label: 'ENT', short: 'ENT', icon: '👂', desc: 'Ear, nose, throat exam, tuning fork',
+  label: 'ENT', short: 'ENT', desc: 'Ear, nose, throat exam, tuning fork',
   vitals: ['bp', 'pulse', 'temp', 'spo2'],
   panels: ['entexam'],
   complaints: ['Ear pain', 'Ear discharge', 'Decreased hearing', 'Ringing in ear (tinnitus)', 'Blocked ear', 'Itching in ear', 'Giddiness / vertigo',
@@ -336,7 +336,7 @@ ent: {
 },
 
 ophtha: {
-  label: 'Ophthalmology', short: 'Eye', icon: '👁', desc: 'Vision, IOP, slit lamp, glasses Rx',
+  label: 'Ophthalmology', short: 'Eye', desc: 'Vision, IOP, slit lamp, glasses Rx',
   vitals: ['bp', 'rbs'],
   panels: ['vision', 'eyeexam', 'glasses'],
   complaints: ['Diminished vision – distance', 'Diminished vision – near', 'Blurring of vision', 'Redness of eye', 'Watering of eye', 'Itching in eyes',
@@ -378,7 +378,7 @@ ophtha: {
 },
 
 psych: {
-  label: 'Psychiatry', short: 'Psychiatry', icon: '🧠', desc: 'MSE, psych meds and therapies',
+  label: 'Psychiatry', short: 'Psychiatry', desc: 'MSE, psych meds and therapies',
   vitals: ['bp', 'pulse', 'wt', 'ht'],
   panels: ['mse'],
   complaints: P.complaints || [],
@@ -397,7 +397,7 @@ psych: {
 },
 
 derm: {
-  label: 'Dermatology', short: 'Derm', icon: '🧴', desc: 'Lesion site, morphology, skin procedures',
+  label: 'Dermatology', short: 'Derm', desc: 'Lesion site, morphology, skin procedures',
   vitals: ['wt'],
   panels: ['skin'],
   complaints: ['Itching', 'Rash', 'Red patches', 'Scaly patches', 'Ring-like lesions', 'White patches', 'Dark patches', 'Pimples / acne', 'Acne scars',
@@ -439,7 +439,7 @@ derm: {
 },
 
 resp: {
-  label: 'Respiratory Medicine', short: 'Chest', icon: '🫁', desc: 'SpO₂, PEFR, chest exam, inhalers',
+  label: 'Respiratory Medicine', short: 'Chest', desc: 'SpO₂, PEFR, chest exam, inhalers',
   vitals: ['bp', 'pulse', 'temp', 'spo2', 'rr', 'pefr', 'wt'],
   panels: ['chest'],
   complaints: ['Cough', 'Dry cough', 'Cough with sputum', 'Blood in sputum', 'Breathlessness', 'Breathlessness on exertion', 'Wheezing', 'Chest tightness',
@@ -476,7 +476,7 @@ resp: {
 },
 
 dental: {
-  label: 'Dentistry', short: 'Dental', icon: '🦷', desc: 'Tooth chart, oral exam, treatment plan',
+  label: 'Dentistry', short: 'Dental', desc: 'Tooth chart, oral exam, treatment plan',
   vitals: ['bp', 'pulse', 'rbs'],
   panels: ['teeth', 'oral'],
   complaints: ['Toothache', 'Sensitivity to cold / hot', 'Bleeding gums', 'Swollen gums', 'Bad breath', 'Food lodgement', 'Decayed tooth', 'Broken tooth',
@@ -656,7 +656,21 @@ const TEETH = {
 };
 
 const ORDER = ['general', 'obg', 'surgery', 'medicine', 'ortho', 'ent', 'ophtha', 'psych', 'derm', 'resp', 'dental'];
-for (const [id, s] of Object.entries(SPECS)) s.id = id;
+/* Line icons (24×24, stroke = currentColor). Shapes adapted from Lucide (ISC) and Tabler Icons (MIT). */
+const ICONS = {
+  general: '<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+  obg: '<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
+  surgery: '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+  medicine: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+  ortho: '<path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>',
+  ent: '<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
+  ophtha: '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
+  psych: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.6 6.5a3 3 0 0 0 .4-1.375"/><path d="M6 5.125A3 3 0 0 0 6.4 6.5"/>',
+  derm: '<path d="M3 9.5c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0"/><path d="M3 15h18"/><path d="M3 20h18"/><path d="M11 15c0-3.5.6-7.2 3-11"/><path d="M9.5 15a1.5 1.5 0 0 0 3 0"/>',
+  resp: '<path d="M6.08 20C7.69 20 9 18.67 9 17.02V7.26C9 6.56 8.45 6 7.77 6c-.2 0-.4.05-.58.15l-.13.08C5.6 7.3 4.63 8.88 3.66 12.06c-.42 1.37-.64 2.96-.65 4.77-.01 1.68 1.26 3.05 2.88 3.16Z"/><path d="M17.92 20C16.31 20 15 18.67 15 17.02V7.26c0-.7.55-1.26 1.23-1.26.2 0 .4.05.58.15l.13.08c1.46 1.06 2.43 2.65 3.4 5.83.42 1.37.64 2.96.65 4.77.01 1.68-1.26 3.05-2.88 3.16Z"/><path d="M9 12a3 3 0 0 0 3-3 3 3 0 0 0 3 3"/><path d="M12 4v5"/>',
+  dental: '<path d="M12 5.5C10.93 4.91 9.42 4 8 4c-2.1 0-4 1.25-4 5 0 4.9 1.06 8.41 2.67 10.54.57.76 1.97.52 2.57-.24.4-.5.82-1.44 1.26-2.8.29-.77.89-1.5 1.5-1.5.6 0 1.21.74 1.5 1.5.44 1.36.86 2.3 1.26 2.8.6.76 2 .99 2.57.24C18.94 17.41 20 13.9 20 9c0-3.74-1.91-5-4-5-1.42 0-2.92.91-4 1.5Z"/><path d="m12 5.5 3 1.5"/>'
+};
+for (const [id, s] of Object.entries(SPECS)) { s.id = id; s.icon = ICONS[id] || ICONS.general; }
 
 const api = { SPECS, PANELS, VITALS, BASE, TEETH, ORDER, merge };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SPECS = api;

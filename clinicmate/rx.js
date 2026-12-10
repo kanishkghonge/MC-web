@@ -115,6 +115,7 @@ const SETTINGS_DEFAULT = {
 let settings = { ...SETTINGS_DEFAULT };
 const saveSettings = debounce(() => DB.kvSet('settings', settings), 300);
 const specOf = id => SP.SPECS[id] || SP.SPECS.general;
+const specIcon = id => `<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${specOf(id).icon}</svg>`;
 
 /* ---------------- Learned terms ---------------- */
 const learned = new Map();
@@ -327,7 +328,7 @@ $$('#scr-settings [data-s]').forEach(i => i.addEventListener(i.type === 'checkbo
 // Speciality picker (settings + first run on home)
 function renderSpecGrid(box, compact) {
   box.innerHTML = SP.ORDER.map(id => { const s = SP.SPECS[id]; return `<button type="button" class="spec-btn${settings.mode === id && settings.modeChosen ? ' on' : ''}" data-id="${id}">
-    <span class="spec-ico" aria-hidden="true">${s.icon}</span><span class="spec-txt"><b>${esc(s.label)}</b>${compact ? '' : `<small>${esc(s.desc)}</small>`}</span></button>`; }).join('');
+    <span class="spec-ico">${specIcon(id)}</span><span class="spec-txt"><b>${esc(s.label)}</b>${compact ? '' : `<small>${esc(s.desc)}</small>`}</span></button>`; }).join('');
 }
 async function setMode(id) {
   const prev = specOf(settings.mode);
@@ -436,20 +437,31 @@ $('#btn-import').onchange = async e => {
   finally { e.target.value = ''; }
 };
 
-$('#btn-mock').onclick = async () => {
-  if (!confirm('Add 11 sample patients (one per speciality)? Your own data is not touched; samples are marked and can be removed together.')) return;
+async function loadSamples() {
   const S = window.RXSAMPLES();
   await DB.putMany('patients', S.patients); await DB.putMany('rx', S.rx);
   await rebuildSummaries(); renderStats();
+  return S;
+}
+async function removeSamples() {
+  const pts = (await DB.all('patients')).filter(p => p.mock), rxs = (await DB.all('rx')).filter(r => r.mock);
+  for (const r of rxs) await DB.del('rx', r.id);
+  for (const p of pts) await DB.del('patients', p.id);
+  if (S.mock) S = blank();
+  await loadPatients(); renderStats();
+  window.CMTOUR?.samplesChanged();
+  return pts.length;
+}
+$('#btn-mock').onclick = async () => {
+  if (!confirm('Add 11 sample patients (one per speciality)? Your own data is not touched; samples are marked and can be removed together.')) return;
+  const S = await loadSamples();
   toast(`Added ${S.patients.length} sample patients`);
 };
 $('#btn-unmock').onclick = async () => {
-  const pts = (await DB.all('patients')).filter(p => p.mock), rxs = (await DB.all('rx')).filter(r => r.mock);
-  if (!pts.length && !rxs.length) { toast('No sample data on this device'); return; }
-  if (!confirm(`Remove ${pts.length} sample patients and their prescriptions? Real records are not touched.`)) return;
-  for (const r of rxs) await DB.del('rx', r.id);
-  for (const p of pts) await DB.del('patients', p.id);
-  await loadPatients(); renderStats(); toast('Sample data removed');
+  const n = patients.filter(p => p.mock).length;
+  if (!n) { toast('No sample data on this device'); return; }
+  if (!confirm(`Remove ${n} sample patients and their prescriptions? Real records are not touched.`)) return;
+  await removeSamples(); toast('Sample data removed');
 };
 
 $('#btn-wipe').onclick = async () => {
@@ -702,7 +714,7 @@ async function renderPatient(p) {
   $('#pt-history').innerHTML = list.length ? list.map(r => {
     const cc = r.cc.map(c => c.t + (c.d ? ` (${c.d})` : '')).join(', '), sp = specOf(r.spec || 'general');
     return `<button class="rx-item" type="button" data-id="${r.id}">
-      <div class="rx-item-top"><b>${fmtDate(r.patient.date)}</b><span class="badge sp">${sp.icon} ${esc(sp.short || sp.label)}</span>${r.status === 'draft' ? '<span class="badge draft">Draft</span>' : `<span class="badge">${esc(r.patient.visit || '')}</span>`}</div>
+      <div class="rx-item-top"><b>${fmtDate(r.patient.date)}</b><span class="badge sp">${specIcon(sp.id)}${esc(sp.short || sp.label)}</span>${r.status === 'draft' ? '<span class="badge draft">Draft</span>' : `<span class="badge">${esc(r.patient.visit || '')}</span>`}</div>
       ${cc ? `<div class="rx-line"><span>CC</span>${esc(cc)}</div>` : ''}
       ${r.dx.length ? `<div class="rx-line"><span>Dx</span>${esc(r.dx.join('; '))}</div>` : ''}
       ${r.meds.length ? `<div class="rx-line"><span>℞</span><div>${r.meds.map(m => `<div>${esc(m.name)}${m.freq ? ` <b>${esc(m.freq)}</b>` : ''}${m.dur ? ` · ${esc(m.dur)} ${esc(m.unit)}` : ''}</div>`).join('')}</div></div>` : ''}
@@ -779,7 +791,7 @@ const pf = { age: '#p-age', sex: '#p-sex', date: '#p-date' };
 for (const [k, s] of Object.entries(pf)) $(s).addEventListener('input', e => { S.patient[k] = e.target.value; changed(); });
 $('#p-visit').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.patient.visit = b.dataset.v; renderVisit(); changed(); });
 function renderVisit() { [...$('#p-visit').children].forEach(b => b.classList.toggle('on', b.dataset.v === S.patient.visit)); }
-$('#p-spec').innerHTML = SP.ORDER.map(id => `<option value="${id}">${SP.SPECS[id].icon} ${esc(SP.SPECS[id].label)}</option>`).join('');
+$('#p-spec').innerHTML = SP.ORDER.map(id => `<option value="${id}">${esc(SP.SPECS[id].label)}</option>`).join('');
 $('#p-spec').addEventListener('change', e => { S.spec = e.target.value; changed(); renderVitals(); renderExam(); renderAdvQuick(); renderProcQuick(); renderFuQuick(); renderPhraseChipsAll(); });
 
 /* Allergies in the editor (kept on the patient too) */
@@ -1469,7 +1481,7 @@ async function render() {
   if (my !== renderSeq) return;
   switch (route.name) {
     case 'home': { const sp = specOf(settings.mode);
-      show('scr-home', 'ClinicMate', [settings.name, settings.modeChosen ? `${sp.icon} ${sp.short || sp.label}` : ''].filter(Boolean).join(' · ')); renderHome(); renderBackupNag(); renderInstallBox(); break; }
+      show('scr-home', 'ClinicMate', [settings.name, settings.modeChosen ? (sp.short || sp.label) : ''].filter(Boolean).join(' · ')); renderHome(); renderBackupNag(); renderInstallBox(); break; }
     case 'new':
       show('scr-ptform', 'New patient'); openPtForm(null, route.q.get('q') || ''); break;
     case 'ptedit': {
@@ -1584,11 +1596,19 @@ async function loadAll() {
   history.replaceState({ d: 0 }, '', location.pathname + (location.hash || '#/'));
   await render();
   window.__rxStarted = true;
-  // First open in a browser (not yet installed): show how to add it to the home screen / desktop.
-  try { if (!isStandalone() && !(await DB.kvGet('guideSeen', false))) setTimeout(openGuide, 600); } catch {}
+  // First open: onboarding, sample-data tour, then the install nudge (tour.js).
+  try { await window.CMTOUR?.boot(); } catch (e) { console.error('Onboarding failed', e); }
   const bf = document.getElementById('boot-fail'); if (bf) bf.style.display = 'none';
   try { if (FM && (await DB.kvGet('fhirV', '')) !== FHIR_V + ':' + INST) await DB.rebuildFhir(); } catch (e) { console.error('FHIR rebuild failed', e); }
 })();
+// Small surface for tour.js (onboarding, demo tour, install nudge).
+window.CMAPP = {
+  DB, SP, specOf, specIcon, toast, esc, setMode, loadSamples, removeSamples, isStandalone, openGuide,
+  get settings() { return settings; }, saveSettings: () => saveSettings.flush(),
+  get route() { return route; }, get patients() { return patients; },
+  nav: path => { history.replaceState({ d: 0 }, '', '#' + path); depth = 0; return render(); },
+  install: () => (installPrompt ? promptInstall() : openGuide()), canInstall: () => !!installPrompt
+};
 window.addEventListener('pagehide', () => { persist.flush(); saveSettings.flush(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { persist.flush(); saveSettings.flush(); } });
 window.addEventListener('resize', debounce(() => { if (route.name === 'view') $('#paper').classList.toggle('compact', innerWidth < 640); }, 150));

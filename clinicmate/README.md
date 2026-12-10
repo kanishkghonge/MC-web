@@ -51,8 +51,12 @@ Public test servers (hapi.fhir.org and similar) only ever receive records tagged
 Check against HAPI: `node clinicmate/tools/fhir-check.mjs [server] [--post]` – sample patients for all 11 modes, `$validate` on every resource and the bundle, then (with `--post`) a real transaction and `$everything` read-back.
 Last run (10 Dec 2026, hapi.fhir.org R4): 209 resources, **0 errors**; warnings are the public server not having LOINC/ICD-10 loaded. 209/209 stored, re-send → 209 × 200 OK.
 
-## Install guide
-On first open in a browser, `install.js` detects iPhone/iPad, Android or computer (and the browser) and shows illustrated steps to add ClinicMate to the home screen or desktop. Chrome/Edge on Android and desktop get a one-tap **Install** button. It shows once; Settings → *Use as an app* reopens it. Never shown when already installed.
+## First open (`tour.js`)
+1. **Onboarding**: doctor's name, mobile, email, then speciality (sets the mode). Skipped for devices that already have real patients.
+2. **Details to MedCortico**: saved on the device (kv `lead`) and posted to OpnForms. Fill in `OPNFORM` at the top of `tour.js` (form slug + the field id of name / phone / email / spec); until then nothing is sent, and stored details go out on the first open after it is set.
+3. **Tour**: loads the sample patients (`samples.js`) and walks through the doctor's own speciality's sample visit with a spotlight. *Skip tour* any time (or Esc) jumps to the last card.
+4. **Clear samples**: after the tour a button in the header deletes the sample data. It disappears once the samples are gone (also when removed from Settings). Settings → *Replay the tour* brings both back.
+5. **Install nudge**: ~15 s of free use after the tour, a sheet offers to install the app (one-tap Install where the browser allows it, otherwise the illustrated guide from `install.js`). Asked once; Settings → *Use as an app* reopens the guide; never shown when installed.
 
 ## Release
 Bump `?v=` on `rx.css` and every script in `index.html` together (GitHub Pages caches JS for hours). Offline: `sw.js` caches the app and medicine files; diagnosis/procedure files cache as used.

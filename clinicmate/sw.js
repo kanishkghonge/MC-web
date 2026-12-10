@@ -10,7 +10,7 @@ const APP_V = params.get('v') || 'dev';
 const DATA_V = params.get('d') || 'd1';
 const APP_CACHE = `clinicmate-app-${APP_V}`;
 const DATA_CACHE = `clinicmate-data-${DATA_V}`;
-const CORE = ['./', ...['rx.css', 'rx.js', 'psych-data.js', 'specs.js', 'fhir.js', 'samples.js', 'install.js'].map(f => `${f}?v=${APP_V}`),
+const CORE = ['./', ...['rx.css', 'rx.js', 'psych-data.js', 'specs.js', 'fhir.js', 'samples.js', 'install.js', 'tour.js'].map(f => `${f}?v=${APP_V}`),
   'manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const DATA_CORE = ['data/complaints.json', 'data/investigations.json', 'data/advice.json'];
 const EXTERNAL = [
