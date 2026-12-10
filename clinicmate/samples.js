@@ -4,7 +4,7 @@
 'use strict';
 function samples(seed) {
   const s = seed || Math.random().toString(36).slice(2, 7);
-  const day = n => { const d = new Date(Date.now() - n * 864e5); return d.toISOString().slice(0, 10); };
+  const day = n => { const d = new Date(Date.now() - n * 864e5); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }; // local date, not UTC
   const ms = n => Date.now() - n * 864e5;
   const med = (name, freq, timing, dur, unit = 'days', instr = '', comp = '') => ({ name, comp, freq, timing, dur: String(dur), unit, instr });
   const P = [

@@ -60,6 +60,7 @@ const DB = {
       const stores = mode === 'readwrite' && FM && fhirOf[store] ? [store, 'fhir'] : store;
       const tx = this.db.transaction(stores, mode); const r = fn(tx.objectStore(store), tx);
       tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error);
+      tx.onabort = () => rej(tx.error || new Error('Storage full or unavailable'));
     });
   },
   mirror(tx, s, v) {
@@ -373,8 +374,14 @@ function processImage(file, { max = 600, clearWhite = false } = {}) {
     img.src = url;
   });
 }
-$('#logo-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; settings.logo = await processImage(f, { max: 400 }); saveSettings(); renderLhPreview(); e.target.value = ''; toast('Logo updated'); };
-$('#sig-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; settings.signature = await processImage(f, { max: 500, clearWhite: true }); saveSettings(); renderLhPreview(); e.target.value = ''; toast('Signature updated'); };
+const imgUpload = (key, opts, done) => async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { settings[key] = await processImage(f, opts); saveSettings(); renderLhPreview(); toast(done); }
+  catch { toast('Could not read that image – try a JPG or PNG'); }
+  finally { e.target.value = ''; }
+};
+$('#logo-file').onchange = imgUpload('logo', { max: 400 }, 'Logo updated');
+$('#sig-file').onchange = imgUpload('signature', { max: 500, clearWhite: true }, 'Signature updated');
 $('#logo-del').onclick = () => { settings.logo = ''; saveSettings(); renderLhPreview(); };
 $('#sig-del').onclick = () => { settings.signature = ''; saveSettings(); renderLhPreview(); };
 
@@ -426,9 +433,22 @@ $('#btn-import').onchange = async e => {
     if (!['clinicmate', 'mcrxpad', 'altrx'].includes(d.app)) throw new Error('Not a prescription backup');
     if (!confirm(`Import ${d.patients?.length || 0} patients and ${d.rx?.length || 0} prescriptions? They are merged with the data on this device.`)) return;
     if (d.app === 'altrx') d.rx = (d.rx || []).map(normRx);
+    // Device-only keys never come from a backup; the Rx number never goes backwards (no duplicate Rx numbers).
+    const DEVICE_KV = ['inst', 'fhirV', 'fhirSync', 'onboarded', 'tourDone', 'demoBtn', 'installAsked', 'installDismissed', 'guideSeen', 'lead', 'medsOffline'];
+    const seqHere = await DB.kvGet('rxSeq', 0);
+    const configured = !!(settings.name || settings.clinic);
     for (const s of STORES) if (Array.isArray(d[s])) {
-      const list = s === 'kv' ? d[s].filter(x => !['inst', 'fhirV', 'fhirSync'].includes(x.k)) : d[s];
-      if (s === 'kv') { const st = list.find(x => x.k === 'settings'); if (st) st.v = { ...settings, ...st.v, ...(d.app === 'altrx' ? { mode: 'psych', modeChosen: true } : {}) }; }
+      let list = s === 'kv' ? d[s].filter(x => x && !DEVICE_KV.includes(x.k)) : d[s];
+      if (s === 'kv') {
+        const seq = list.find(x => x.k === 'rxSeq'); if (seq) seq.v = Math.max(+seq.v || 0, seqHere);
+        const st = list.find(x => x.k === 'settings');
+        if (st) {
+          const theirs = st.v?.name || st.v?.clinic;
+          const takeTheirs = !configured || !theirs || confirm(`Also use the backup's doctor & clinic details (${theirs}) on this device?\n\nCancel keeps this device's settings (${settings.name || settings.clinic}).`);
+          if (takeTheirs) st.v = { ...settings, ...st.v, ...(d.app === 'altrx' ? { mode: 'psych', modeChosen: true } : {}) };
+          else list = list.filter(x => x !== st);
+        }
+      }
       await DB.putMany(s, list);
     }
     await loadAll(); await rebuildSummaries(); fillSettingsForm(); renderLearned(); renderStats();
@@ -483,7 +503,8 @@ async function renderStats() {
   $('#db-stats').textContent = `${nPts} patients · ${nRx} prescriptions · ${n} learned terms · ${nF} FHIR resources. Last backup: ${lb ? new Date(lb).toLocaleString() : 'never'}`;
 }
 async function renderBackupNag() {
-  const mc = await DB.kvGet('lastSentMC', 0);
+  // Any backup counts: shared to WhatsApp or downloaded.
+  const mc = Math.max(await DB.kvGet('lastSentMC', 0), await DB.kvGet('lastBackup', 0));
   const box = $('#backup-nag');
   if (!patients.some(p => !p.mock) || (mc && Date.now() - mc < 7 * 864e5)) { box.hidden = true; return; }
   box.innerHTML = `<span style="flex:1">Your data lives only on this device.${mc ? ` Last backup ${Math.floor((Date.now() - mc) / 864e5)} days ago.` : ''}</span><button class="btn wa sm" type="button">Back up now</button>`;
@@ -581,9 +602,9 @@ async function autoSync(rx) {
   if (!settings.fhirAuto || !u || !navigator.onLine) return;
   if (FM.isPublicTest(u) && !rx.mock) { toast('Not sent: public test servers take sample data only'); return; }
   try {
-    const recs = await DB.all('fhir');
-    const pick = g => recs.filter(r => r.grp === g).map(r => r.resource);
-    const n = await fhirSendGroups(u, [FM.isPublicTest(u) ? sampleDoctor() : pick('settings'), pick('pt:' + rx.patientId), pick('rx:' + rx.id)]);
+    // Only this visit's resources (index lookup): reading the whole FHIR store took seconds on a busy clinic's device.
+    const pick = async g => (await DB.byIndex('fhir', 'grp', g)).map(r => r.resource);
+    const n = await fhirSendGroups(u, [FM.isPublicTest(u) ? sampleDoctor() : await pick('settings'), await pick('pt:' + rx.patientId), await pick('rx:' + rx.id)]);
     await DB.kvSet('fhirSync', { t: Date.now(), n, host: new URL(u).host });
     toast('Sent to FHIR server ✓');
   } catch (e) { toast('FHIR send failed: ' + e.message, 4000); }
@@ -700,6 +721,7 @@ $('#pf-save').onclick = async () => {
     age: $('#pf-age').value.trim(), sex: $('#pf-sex').value, uhid: $('#pf-uhid').value.trim(), allergies: [...pfAlg] };
   await DB.put('patients', p); await loadPatients();
   if (editingPt) { toast('Saved'); back(); return; }
+  $('#home-search').value = ''; // the typed name/number has done its job; a stale filter invites duplicate patients
   history.replaceState({ ...(history.state || {}), d: depth }, '', '#/p/' + p.id);
   route = parse(); curPatient = p;
   await startNewRx(p);
@@ -768,6 +790,8 @@ async function startNewRx(p) {
   const hist = await rxOf(p.id);
   const emptyDraft = hist.find(r => r.status === 'draft' && isEmptyRx(normRx(r)));
   if (emptyDraft) { go('/rx/' + emptyDraft.id); return; }
+  const draft = hist.find(r => r.status === 'draft');
+  if (draft && confirm(`${p.name} has an unfinished prescription from ${fmtDate(draft.patient?.date)}.\n\nOK – continue it\nCancel – start a new one`)) { go('/rx/' + draft.id); return; }
   const last = hist.find(isFinal);
   const r = blank();
   Object.assign(r, { id: uid(), patientId: p.id, created: Date.now(), updated: Date.now(), spec: settings.mode || 'general', allergies: [...(p.allergies || [])] });
@@ -788,7 +812,10 @@ async function leaveEditor() {
 
 /* Patient strip */
 const pf = { age: '#p-age', sex: '#p-sex', date: '#p-date' };
-for (const [k, s] of Object.entries(pf)) $(s).addEventListener('input', e => { S.patient[k] = e.target.value; changed(); });
+for (const [k, s] of Object.entries(pf)) $(s).addEventListener('input', e => {
+  S.patient[k] = e.target.value; changed();
+  if (k === 'date') document.querySelectorAll('.ob-calc').forEach(b => renderObCalc(b.id.replace('ob-calc-', ''))); // GA is counted to the visit date
+});
 $('#p-visit').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.patient.visit = b.dataset.v; renderVisit(); changed(); });
 function renderVisit() { [...$('#p-visit').children].forEach(b => b.classList.toggle('on', b.dataset.v === S.patient.visit)); }
 $('#p-spec').innerHTML = SP.ORDER.map(id => `<option value="${id}">${esc(SP.SPECS[id].label)}</option>`).join('');
@@ -1004,6 +1031,8 @@ function renderObCalc(pid) {
 
 /* Dental chart */
 let toothKid = false;
+// "Caries, Tender → RCT, Crown"
+const toothText = t => [(t.f || []).join(', '), (t.p || []).length ? '→ ' + t.p.join(', ') : ''].filter(Boolean).join(' ');
 function teethEl(key) {
   const box = el('div', { class: 'teeth' });
   const T = SP.TEETH, data = S.exam[key] || {};
@@ -1014,7 +1043,7 @@ function teethEl(key) {
   const up = toothKid ? T.upperKid : T.upper, lo = toothKid ? T.lowerKid : T.lower, h = up.length / 2;
   box.innerHTML = `<div class="seg mini" role="tablist"><button type="button" data-k="0" class="${toothKid ? '' : 'on'}">Permanent</button><button type="button" data-k="1" class="${toothKid ? 'on' : ''}">Primary</button></div>
     <div class="arch">${quad(up.slice(0, h), 'ur')}${quad(up.slice(h), 'ul')}${quad(lo.slice(0, h), 'lr')}${quad(lo.slice(h), 'll')}</div>
-    <div class="teeth-sum">${Object.entries(data).filter(([, t]) => (t.f || []).length || (t.p || []).length).map(([n, t]) => `<div><b>${n}</b> ${esc([...(t.f || []), ...(t.p || []).map(x => '→ ' + x)].join(', '))}</div>`).join('') || '<span class="muted small">Tap a tooth to chart it</span>'}</div>`;
+    <div class="teeth-sum">${Object.entries(data).filter(([, t]) => (t.f || []).length || (t.p || []).length).map(([n, t]) => `<div><b>${n}</b> ${esc(toothText(t))}</div>`).join('') || '<span class="muted small">Tap a tooth to chart it</span>'}</div>`;
   box.querySelector('.seg').onclick = e => { const b = e.target.closest('button'); if (!b) return; toothKid = b.dataset.k === '1'; box.replaceWith(teethEl(key)); };
   box.querySelector('.arch').onclick = e => { const b = e.target.closest('.tooth'); if (b) openTooth(key, b.dataset.n, () => box.replaceWith(teethEl(key))); };
   return box;
@@ -1230,7 +1259,8 @@ function perDay(freq) {
 }
 function qty(m) {
   const pd = perDay(m.freq), d = parseInt(m.dur); if (!pd || !d) return '';
-  if (!/^(tab|cap)/i.test(m.name)) return '';
+  // "Tab. X" / "Cap. X", and database brand names such as "Augmentin 625 Duo Tablet"
+  if (!/^(tab|cap)|\b(tablets?|capsules?|tabs?|caps?)\b/i.test(m.name)) return '';
   return String(Math.ceil(pd * d * ({ days: 1, weeks: 7, months: 30 }[m.unit] || 1)));
 }
 function freqWords(f) {
@@ -1291,7 +1321,11 @@ $('#btn-finish').onclick = async () => {
   await finish();
   replace('/view/' + S.id + '?send=1');
 };
-$('#btn-preview').onclick = async () => { await persist.flush(); go('/view/' + S.id + '?preview=1'); };
+$('#btn-preview').onclick = async () => {
+  // An empty draft is deleted on leaving the editor, so previewing it used to drop the doctor on the home screen.
+  if (S.status === 'draft' && isEmptyRx(S)) { toast('Nothing to preview yet'); return; }
+  await persist.flush(); go('/view/' + S.id + '?preview=1');
+};
 
 /* ================================================================
    VIEW / PRINT / SEND
@@ -1309,7 +1343,7 @@ function examHTML(R) {
     const p = SP.PANELS[id]; const lines = []; let extra = '';
     for (const f of p.fields) {
       const v = R.exam[exKey(id, f.id)]; if (!hasVal(v)) continue;
-      if (f.type === 'teeth') { for (const [n, t] of Object.entries(v)) lines.push([`Tooth ${n}`, [...(t.f || []), ...(t.p || []).map(x => '→ ' + x)].join(', ')]); continue; }
+      if (f.type === 'teeth') { for (const [n, t] of Object.entries(v)) lines.push([`Tooth ${n}`, toothText(t)]); continue; }
       if (f.type === 'refraction') {
         const cell = (s, c) => esc(v[s]?.[c] || '');
         extra = `<table class="rxt refr-p"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th>VA</th></tr></thead><tbody>

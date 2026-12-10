@@ -61,7 +61,8 @@ $('#onb-1').addEventListener('submit', e => {
   e.preventDefault();
   const name = $('#ob-name').value.trim(), phone = digits($('#ob-phone').value), email = $('#ob-email').value.trim();
   if (name.replace(/^dr\.?\s*/i, '').length < 2) return onbError('Enter your name', $('#ob-name'));
-  if (phone.length < 10 || phone.length > 13) return onbError('Enter a valid mobile number', $('#ob-phone'));
+  const ph = phone.replace(/^0+/, '');
+  if (ph.length < 10 || ph.length > 13) return onbError('Enter a valid mobile number', $('#ob-phone'));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return onbError('Enter a valid email', $('#ob-email'));
   onbPane(2);
 });
@@ -77,7 +78,8 @@ $('#ob-go').onclick = async () => {
   const app = A(), { DB, settings } = app;
   $('#ob-go').disabled = true; $('#ob-go').textContent = 'Setting up…';
   const raw = $('#ob-name').value.trim(), name = /^dr\b/i.test(raw) ? raw.replace(/^dr\.?\s*/i, 'Dr. ') : 'Dr. ' + raw;
-  const d = digits($('#ob-phone').value), phone = d.length === 10 ? '+91' + d : '+' + d;
+  // 98765 43210 / 098765 43210 / +91 98765 43210 → +919876543210; other country codes kept as typed
+  const d = digits($('#ob-phone').value).replace(/^0+/, ''), phone = d.length === 10 ? '+91' + d : '+' + d;
   const lead = { name, phone, email: $('#ob-email').value.trim().toLowerCase(), spec: app.specOf(pickedSpec).label, at: new Date().toISOString(), sent: false };
   await DB.kvSet('lead', lead);
   flushLead();
@@ -258,7 +260,8 @@ async function scheduleNudge(ms = NUDGE_AFTER) {
   if (isStandalone() || await DB.kvGet('installAsked', false)) return;
   clearTimeout(nudgeT); nudgeT = setTimeout(tryNudge, ms);
 }
-const busy = () => document.hidden || T.on || !$('#onb').hidden || [...document.querySelectorAll('.modal')].some(m => !m.hidden)
+// Only on the home screen: never in the middle of a prescription or while sending one.
+const busy = () => document.hidden || T.on || A().route.name !== 'home' || !$('#onb').hidden || [...document.querySelectorAll('.modal')].some(m => !m.hidden)
   || document.activeElement?.matches?.('input, textarea, select, [contenteditable]');
 function tryNudge() {
   if (busy()) { nudgeT = setTimeout(tryNudge, 4000); return; }
