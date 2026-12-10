@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rx Pad">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Rx Pad · MedCortico</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Release: bump ?v= on rx.css and every script below together -->
+<link rel="stylesheet" href="rx.css?v=1">
+</head>
+<body>
+
+<header class="topbar no-print">
+  <button class="icon-btn" id="btn-back" aria-label="Back" hidden>←</button>
+  <div class="topbar-title">
+    <strong id="top-title">Rx Pad</strong>
+    <span id="top-sub"></span>
+  </div>
+  <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">⚙</button>
+</header>
+
+<!-- ============ HOME ============ -->
+<section id="scr-home" class="screen no-print">
+  <div class="wrap">
+    <div class="card" id="home-spec-card" hidden>
+      <h2>Pick your speciality</h2>
+      <p class="muted small" style="margin:-6px 0 10px">Change it any time in Settings.</p>
+      <div class="spec-grid compact" id="home-spec"></div>
+    </div>
+    <div class="search-box">
+      <span class="search-ico" aria-hidden="true">⌕</span>
+      <input id="home-search" type="search" autocomplete="off" placeholder="Search name, mobile or ID" enterkeyhint="search" aria-label="Search patients">
+    </div>
+    <div id="install-box" class="hint-box install" hidden></div>
+    <div id="backup-nag" class="hint-box" hidden></div>
+    <h3 class="list-title" id="home-list-title">Recent patients</h3>
+    <div id="home-results" class="pt-grid"></div>
+    <div class="spacer"></div>
+  </div>
+  <nav class="bottombar"><button class="btn primary block" id="btn-add-patient">＋ New patient</button></nav>
+</section>
+
+<!-- ============ NEW / EDIT PATIENT ============ -->
+<section id="scr-ptform" class="screen no-print">
+  <div class="wrap narrow">
+    <div class="card">
+      <h2 id="ptform-title">New patient</h2>
+      <div class="field"><label for="pf-name">Name *</label><input id="pf-name" autocapitalize="words" autocomplete="off"></div>
+      <div class="field"><label for="pf-phone">Mobile</label><input id="pf-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="10 digits"></div>
+      <div id="pf-same-phone" class="muted small" hidden></div>
+      <div class="row3b">
+        <div class="field"><label for="pf-age">Age</label><input id="pf-age" inputmode="numeric" placeholder="yrs"></div>
+        <div class="field"><label for="pf-sex">Sex</label>
+          <select id="pf-sex"><option value="">–</option><option>F</option><option>M</option><option>Other</option></select></div>
+        <div class="field"><label for="pf-uhid">Clinic ID</label><input id="pf-uhid" autocomplete="off" placeholder="optional"></div>
+      </div>
+      <div class="field"><label for="pf-alg">Allergies</label>
+        <div id="pf-alg-chips" class="chips"></div>
+        <div class="ac"><input id="pf-alg" autocomplete="off" placeholder="Drug or other allergy" enterkeyhint="done"></div></div>
+      <button class="btn primary block" id="pf-save">Save &amp; start prescription</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATIENT ============ -->
+<section id="scr-patient" class="screen no-print">
+  <div class="wrap">
+    <div class="card pt-head">
+      <div class="pt-avatar" id="pt-avatar"></div>
+      <div class="pt-info"><b id="pt-name"></b><span id="pt-meta"></span><span id="pt-alg"></span></div>
+      <button class="btn ghost sm" id="pt-edit">Edit</button>
+    </div>
+    <h3 class="list-title">Visits</h3>
+    <div id="pt-history" class="rx-grid"></div>
+    <div class="spacer"></div>
+  </div>
+  <nav class="bottombar"><button class="btn primary block" id="btn-new-rx">＋ New prescription</button></nav>
+</section>
+
+<!-- ============ PRESCRIPTION EDITOR ============ -->
+<section id="scr-rx" class="screen no-print">
+ <nav class="jump" id="jump" aria-label="Jump to section">
+   <button type="button" data-t="#c-cc">Complaints</button><button type="button" data-t="#c-hopi">History</button><button type="button" data-t="#c-vit">Vitals</button>
+   <button type="button" data-t="#exam">Exam</button><button type="button" data-t="#c-dx">Diagnosis</button><button type="button" data-t="#med-card">℞</button>
+   <button type="button" data-t="#c-proc">Procedures</button><button type="button" data-t="#c-ix">Tests</button><button type="button" data-t="#c-adv">Advice</button><button type="button" data-t="#c-fu">Follow-up</button>
+ </nav>
+ <main class="rx-main">
+  <div class="col">
+   <section class="card">
+     <div class="rx-pt"><b id="rx-pt-name"></b><span id="rx-pt-phone" class="muted"></span>
+       <select id="p-spec" class="spec-sel" aria-label="Speciality for this visit"></select></div>
+     <div class="row3">
+       <div class="field"><label for="p-age">Age</label><input id="p-age" inputmode="numeric" placeholder="yrs"></div>
+       <div class="field"><label for="p-sex">Sex</label>
+         <select id="p-sex"><option value="">–</option><option>F</option><option>M</option><option>Other</option></select></div>
+       <div class="field"><label for="p-date">Date</label><input id="p-date" type="date"></div>
+     </div>
+     <div class="seg" id="p-visit"><button type="button" data-v="New">New visit</button><button type="button" data-v="Follow-up">Follow-up</button></div>
+     <div class="alg-box">
+       <div id="rx-alg-chips" class="chips"></div>
+       <div class="ac"><input id="rx-alg" autocomplete="off" placeholder="Allergies (if any)" enterkeyhint="done" aria-label="Add allergy"></div>
+     </div>
+   </section>
+
+   <section class="card" id="c-cc">
+     <h2>Chief complaints</h2>
+     <div id="cc-list" class="rows"></div>
+     <div class="ac"><input id="cc-input" autocomplete="off" placeholder="Type complaint…" enterkeyhint="done" aria-label="Add complaint"></div>
+   </section>
+
+   <section class="card" id="c-hopi">
+     <h2>History of present illness</h2>
+     <div class="phrase" data-field="hopi" data-rows="4" data-placeholder="Type or tap phrases below…"></div>
+   </section>
+
+   <details class="card" id="hist-card">
+     <summary><h2>Past, family &amp; personal history</h2></summary>
+     <label class="sub">Past medical / surgical</label>
+     <div class="phrase" data-field="past" data-rows="2"></div>
+     <label class="sub">Family</label>
+     <div class="phrase" data-field="family" data-rows="2"></div>
+     <label class="sub">Personal / social</label>
+     <div class="phrase" data-field="personal" data-rows="2"></div>
+     <label class="sub">Current medication</label>
+     <div class="phrase" data-field="prevmeds" data-rows="2"></div>
+   </details>
+
+   <section class="card" id="c-vit">
+     <h2>Vitals</h2>
+     <div class="vit-grid" id="vitals"></div>
+     <p class="muted small" id="v-bmi"></p>
+     <div class="pchips" id="vitals-more"></div>
+   </section>
+
+   <div id="exam"></div>
+  </div>
+
+  <div class="col">
+   <section class="card" id="c-dx">
+     <h2>Diagnosis</h2>
+     <div id="dx-chips" class="chips"></div>
+     <div class="ac"><input id="dx-input" autocomplete="off" placeholder="Diagnosis or ICD-10 code" enterkeyhint="done" aria-label="Add diagnosis"></div>
+   </section>
+
+   <section class="card" id="med-card">
+     <h2>℞ Medicines</h2>
+     <div id="prev-offer"></div>
+     <div id="med-list"></div>
+     <div class="ac"><input id="med-input" autocomplete="off" placeholder="Add medicine – generic or brand…" enterkeyhint="done" aria-label="Add medicine"></div>
+     <p class="muted small" id="med-db-status"></p>
+   </section>
+
+   <section class="card" id="c-proc">
+     <h2 id="proc-title">Procedures</h2>
+     <div id="proc-list"></div>
+     <div class="ac"><input id="proc-input" autocomplete="off" placeholder="Add procedure…" enterkeyhint="done" aria-label="Add procedure"></div>
+     <div class="pchips wrap-chips" id="proc-quick"></div>
+   </section>
+
+   <section class="card" id="c-ix">
+     <h2>Investigations</h2>
+     <div id="ix-chips" class="chips"></div>
+     <div class="ac"><input id="ix-input" autocomplete="off" placeholder="Type test…" enterkeyhint="done" aria-label="Add investigation"></div>
+   </section>
+
+   <section class="card" id="c-adv">
+     <h2>Advice</h2>
+     <div id="adv-chips" class="chips"></div>
+     <div class="ac"><input id="adv-input" autocomplete="off" placeholder="Type advice…" enterkeyhint="done" aria-label="Add advice"></div>
+     <div id="adv-quick"></div>
+   </section>
+
+   <section class="card" id="c-fu">
+     <h2>Follow-up</h2>
+     <div class="quick" id="fu-quick"></div>
+     <div class="row2">
+       <div class="field"><label for="fu-date">Date</label><input id="fu-date" type="date"></div>
+       <div class="field"><label for="fu-note">Note</label><input id="fu-note" placeholder="e.g. with reports"></div>
+     </div>
+   </section>
+  </div>
+  <div class="spacer"></div>
+ </main>
+ <nav class="bottombar">
+   <button class="btn ghost" id="btn-preview">Preview</button>
+   <button class="btn primary" id="btn-finish">Finish &amp; send</button>
+ </nav>
+</section>
+
+<!-- ============ VIEW ============ -->
+<section id="scr-view" class="screen">
+  <div class="paper-wrap"><article id="paper" class="paper"></article></div>
+  <nav class="bottombar no-print">
+    <button class="btn ghost" id="v-edit">Edit</button>
+    <button class="btn ghost" id="v-print">Print</button>
+    <button class="btn primary" id="v-send">Send</button>
+  </nav>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="scr-settings" class="screen no-print">
+  <div class="wrap settings">
+    <div class="card span2">
+      <h2>Speciality</h2>
+      <div class="spec-grid" id="spec-grid"></div>
+      <label class="sub">Also show these panels</label>
+      <div class="quick" id="extra-panels"></div>
+    </div>
+
+    <div class="lh-preview span2"><div id="lh-preview"></div></div>
+
+    <div class="card">
+      <h2>Doctor &amp; clinic</h2>
+      <div class="field"><label for="s-name">Doctor name</label><input id="s-name" data-s="name" placeholder="Dr. …"></div>
+      <div class="field"><label for="s-qual">Qualifications</label><input id="s-qual" data-s="qual" placeholder="MBBS, MS"></div>
+      <div class="field"><label for="s-spec">Designation</label><input id="s-spec" data-s="spec" placeholder="Consultant …"></div>
+      <div class="row2">
+        <div class="field"><label for="s-reg">Reg. no.</label><input id="s-reg" data-s="reg"></div>
+        <div class="field"><label for="s-council">Medical council</label><input id="s-council" data-s="council"></div>
+      </div>
+      <div class="field"><label for="s-clinic">Clinic name</label><input id="s-clinic" data-s="clinic"></div>
+      <div class="field"><label for="s-address">Address</label><textarea id="s-address" data-s="address" rows="2"></textarea></div>
+      <div class="field"><label for="s-timings">Timings</label><input id="s-timings" data-s="timings" placeholder="Mon–Sat 10 am – 6 pm"></div>
+      <div class="row2">
+        <div class="field"><label for="s-phone">Phone</label><input id="s-phone" data-s="phone" type="tel"></div>
+        <div class="field"><label for="s-email">Email</label><input id="s-email" data-s="email" type="email"></div>
+      </div>
+      <div class="field"><label for="s-website">Website</label><input id="s-website" data-s="website" inputmode="url"></div>
+      <div class="field"><label for="s-footer">Footer note</label><textarea id="s-footer" data-s="footer" rows="2"></textarea></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Logo &amp; signature</h2>
+        <div class="img-up">
+          <div class="img-slot" id="logo-slot"></div>
+          <div class="img-actions">
+            <label class="btn ghost sm">Upload logo<input type="file" id="logo-file" accept="image/*" hidden></label>
+            <button class="btn ghost sm" id="logo-del" type="button">Remove</button>
+          </div>
+        </div>
+        <div class="img-up">
+          <div class="img-slot sig" id="sig-slot"></div>
+          <div class="img-actions">
+            <label class="btn ghost sm">Upload signature<input type="file" id="sig-file" accept="image/*" hidden></label>
+            <button class="btn ghost sm" id="sig-del" type="button">Remove</button>
+          </div>
+        </div>
+        <p class="muted small">Sign on white paper and take a photo – the background is removed.</p>
+      </div>
+
+      <div class="card">
+        <h2>On the prescription</h2>
+        <label class="check"><input type="checkbox" data-s="printHopi"> History of present illness</label>
+        <label class="check"><input type="checkbox" data-s="printHist"> Past / family / personal history</label>
+        <label class="check"><input type="checkbox" data-s="printVitals"> Vitals</label>
+        <label class="check"><input type="checkbox" data-s="printExam"> Examination</label>
+        <div class="field" style="margin-top:8px"><label for="s-temp">Temperature unit</label>
+          <select id="s-temp" data-s="tempUnit"><option value="F">°F</option><option value="C">°C</option></select></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>FHIR server</h2>
+      <p class="muted small" style="margin:-4px 0 10px">Everything is also stored as FHIR R4. Connect a server (e.g. HAPI FHIR) to send it.</p>
+      <div class="field"><label for="s-fhir">Server base URL</label><input id="s-fhir" data-s="fhirUrl" inputmode="url" autocomplete="off" placeholder="https://your-server/fhir"></div>
+      <p class="hint-box warn small" id="fhir-pub" hidden>Public test server: only sample data is sent there, never real patients.</p>
+      <label class="check"><input type="checkbox" data-s="fhirAuto"> Send each prescription when finished</label>
+      <div class="btn-row">
+        <button class="btn ghost sm" id="fhir-test" type="button">Test connection</button>
+        <button class="btn primary sm" id="fhir-send" type="button">Send all records</button>
+      </div>
+      <button class="btn ghost block" id="fhir-hapi" type="button">Try with public HAPI server (sample data)</button>
+      <button class="btn ghost block" id="btn-fhir" type="button">⬇ Export FHIR R4 bundle</button>
+      <p class="small fhir-out" id="fhir-out" aria-live="polite"></p>
+      <p class="muted small" id="fhir-last"></p>
+    </div>
+
+    <div class="card">
+      <h2>Backup &amp; data</h2>
+      <p class="muted small" style="margin:-4px 0 6px">Data stays on this device. Back up weekly.</p>
+      <button class="btn wa block" id="btn-send-mc">Send backup to yourself on WhatsApp</button>
+      <button class="btn primary block" id="btn-export">⬇ Download backup</button>
+      <label class="btn ghost block">⬆ Import backup<input type="file" id="btn-import" accept="application/json,.json,text/plain,.txt" hidden></label>
+      <div class="btn-row">
+        <button class="btn ghost sm" id="btn-mock" type="button">Load sample data</button>
+        <button class="btn ghost sm" id="btn-unmock" type="button">Remove samples</button>
+      </div>
+      <button class="btn danger block" id="btn-wipe">Remove all data</button>
+      <p class="muted small" id="db-stats"></p>
+    </div>
+
+    <div class="card span2">
+      <h2>Learned terms</h2>
+      <p class="muted small" style="margin:-4px 0 8px">What you type is suggested first next time.</p>
+      <input id="learn-search" placeholder="Search learned terms…" autocomplete="off" aria-label="Search learned terms">
+      <div id="learn-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHEETS ============ -->
+<div id="send" class="modal no-print" hidden>
+  <div class="modal-card">
+    <div class="modal-grab"></div>
+    <h3 id="send-title">Prescription saved ✓</h3>
+    <p class="muted small" id="send-sub"></p>
+    <button class="btn wa block" id="send-pdf">Share as PDF</button>
+    <p class="muted small send-hint">WhatsApp, email or any app.</p>
+    <button class="btn ghost block" id="send-close">Done</button>
+  </div>
+</div>
+
+<div id="mc" class="modal no-print" hidden>
+  <div class="modal-card">
+    <div class="modal-grab"></div>
+    <h3>Back up to WhatsApp</h3>
+    <p class="muted small">Pick WhatsApp, then “Message yourself”. Restore later with Settings → Import backup.</p>
+    <button class="btn wa block" id="mc-share">Share backup file</button>
+    <button class="btn ghost block" id="mc-close">Later</button>
+  </div>
+</div>
+
+<div id="tooth" class="modal no-print" hidden>
+  <div class="modal-card">
+    <div class="modal-grab"></div>
+    <h3 id="tooth-title">Tooth</h3>
+    <label class="sub">Findings</label><div class="quick" id="tooth-f"></div>
+    <label class="sub">Plan</label><div class="quick" id="tooth-p"></div>
+    <button class="btn primary block" id="tooth-done" type="button">Done</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="boot-fail" style="display:none;position:fixed;inset:0;z-index:100;background:#f5f8ff;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <div style="background:#fff;border-radius:16px;padding:22px;max-width:380px;width:100%;box-shadow:0 4px 20px rgba(0,0,0,.08);text-align:center">
+    <h2 style="font-size:18px;margin:0 0 8px;color:#0f172a">The app didn't load properly</h2>
+    <p style="font-size:14px;color:#475569;margin:0 0 16px;line-height:1.45">Your patients are safe – repair only refreshes the app files.</p>
+    <button type="button" onclick="__repairApp()" style="display:block;width:100%;min-height:46px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:600;margin-bottom:8px">Repair app</button>
+    <button type="button" onclick="location.reload()" style="display:block;width:100%;min-height:46px;border:1.5px solid #e2e8f0;border-radius:12px;background:#fff;color:#0f172a;font-size:16px;font-weight:600">Try again</button>
+  </div>
+</div>
+<script>
+(function () {
+  var shown = false;
+  function fail() { if (window.__rxStarted || shown) return; shown = true; var b = document.getElementById('boot-fail'); if (b) b.style.display = 'flex'; }
+  window.addEventListener('error', function () { setTimeout(fail, 0); });
+  window.addEventListener('unhandledrejection', function () { setTimeout(fail, 0); });
+  setTimeout(fail, 10000);
+  window.__repairApp = async function () {
+    try {
+      if (navigator.serviceWorker) { var regs = await navigator.serviceWorker.getRegistrations(); for (var i = 0; i < regs.length; i++) await regs[i].unregister(); }
+      if (window.caches) { var keys = await caches.keys(); for (var j = 0; j < keys.length; j++) await caches.delete(keys[j]); }
+    } catch (e) {}
+    location.replace(location.pathname + '?repair=' + Date.now() + (location.hash || ''));
+  };
+})();
+</script>
+<script src="psych-data.js?v=1"></script>
+<script src="specs.js?v=1"></script>
+<script src="fhir.js?v=1"></script>
+<script src="samples.js?v=1"></script>
+<script src="rx.js?v=1"></script>
+</body>
+</html>
