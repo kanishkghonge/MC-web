@@ -8,10 +8,10 @@
 const params = new URL(self.location).searchParams;
 const APP_V = params.get('v') || 'dev';
 const DATA_V = params.get('d') || 'd1';
-const APP_CACHE = `mcrx-app-${APP_V}`;
-const DATA_CACHE = `mcrx-data-${DATA_V}`;
-const CORE = ['./', ...['rx.css', 'rx.js', 'psych-data.js', 'specs.js', 'fhir.js', 'samples.js'].map(f => `${f}?v=${APP_V}`),
-  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const APP_CACHE = `clinicmate-app-${APP_V}`;
+const DATA_CACHE = `clinicmate-data-${DATA_V}`;
+const CORE = ['./', ...['rx.css', 'rx.js', 'psych-data.js', 'specs.js', 'fhir.js', 'samples.js', 'install.js'].map(f => `${f}?v=${APP_V}`),
+  'manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const DATA_CORE = ['data/complaints.json', 'data/investigations.json', 'data/advice.json'];
 const EXTERNAL = [
   'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
@@ -32,7 +32,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('mcrx-') && k !== APP_CACHE && k !== DATA_CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('clinicmate-') && k !== APP_CACHE && k !== DATA_CACHE) await caches.delete(k);
     await self.clients.claim();
   })());
 });

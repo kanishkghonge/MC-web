@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "MedCortico Rx Pad",
-  "short_name": "Rx Pad",
+  "name": "ClinicMate",
+  "short_name": "ClinicMate",
   "description": "Mobile-first prescription pad and EMR for every speciality. Works offline, FHIR R4.",
   "start_url": "./#/",
   "scope": "./",

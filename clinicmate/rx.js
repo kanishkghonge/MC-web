@@ -35,7 +35,7 @@ const DB = {
   db: null,
   open() {
     return new Promise((res, rej) => {
-      const r = indexedDB.open('mcrxpad', 1);
+      const r = indexedDB.open('clinicmate', 1);
       r.onupgradeneeded = () => {
         const d = r.result;
         d.createObjectStore('terms', { keyPath: 'k' });
@@ -380,9 +380,9 @@ $('#sig-del').onclick = () => { settings.signature = ''; saveSettings(); renderL
 /* ---------------- Backup ---------------- */
 async function buildBackup() {
   await saveSettings.flush();
-  const data = { app: 'mcrxpad', v: 1, exported: new Date().toISOString() };
+  const data = { app: 'clinicmate', v: 1, exported: new Date().toISOString() };
   for (const s of STORES) data[s] = await DB.all(s);
-  const name = `rxpad-backup-${today()}.json`;
+  const name = `clinicmate-backup-${today()}.json`;
   return { data, name, blob: new Blob([JSON.stringify(data)], { type: 'application/json' }) };
 }
 function download(blob, name) {
@@ -422,7 +422,7 @@ $('#btn-import').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
     const d = JSON.parse(await f.text());
-    if (d.app !== 'mcrxpad' && d.app !== 'altrx') throw new Error('Not a prescription backup');
+    if (!['clinicmate', 'mcrxpad', 'altrx'].includes(d.app)) throw new Error('Not a prescription backup');
     if (!confirm(`Import ${d.patients?.length || 0} patients and ${d.rx?.length || 0} prescriptions? They are merged with the data on this device.`)) return;
     if (d.app === 'altrx') d.rx = (d.rx || []).map(normRx);
     for (const s of STORES) if (Array.isArray(d[s])) {
@@ -1464,12 +1464,12 @@ async function render() {
   const my = ++renderSeq;
   const prev = route; route = parse();
   if (prev.name === 'rx' && !(route.name === 'rx' && route.id === prev.id)) await leaveEditor();
-  closeSend(); $('#tooth').hidden = true;
+  closeSend(); $('#tooth').hidden = true; if (route.name !== 'home' || prev.name !== 'home') $('#guide').hidden = true;
   window.scrollTo(0, 0);
   if (my !== renderSeq) return;
   switch (route.name) {
     case 'home': { const sp = specOf(settings.mode);
-      show('scr-home', 'Rx Pad', [settings.name, settings.modeChosen ? `${sp.icon} ${sp.short || sp.label}` : ''].filter(Boolean).join(' · ')); renderHome(); renderBackupNag(); renderInstallBox(); break; }
+      show('scr-home', 'ClinicMate', [settings.name, settings.modeChosen ? `${sp.icon} ${sp.short || sp.label}` : ''].filter(Boolean).join(' · ')); renderHome(); renderBackupNag(); renderInstallBox(); break; }
     case 'new':
       show('scr-ptform', 'New patient'); openPtForm(null, route.q.get('q') || ''); break;
     case 'ptedit': {
@@ -1506,18 +1506,49 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 window.addEventListener('appinstalled', () => { installPrompt = null; renderInstallBox(); toast('Installed – open it from your home screen'); });
 async function renderInstallBox() {
   const box = $('#install-box');
-  if (isStandalone() || (!installPrompt && !isIOS()) || await DB.kvGet('installDismissed', false)) { box.hidden = true; return; }
-  box.innerHTML = installPrompt
-    ? `<span style="flex:1">Install as an app – works without internet.</span><button class="btn primary sm" type="button" data-a="install">Install</button><button class="x" type="button" data-a="no" aria-label="Dismiss">×</button>`
-    : `<span style="flex:1">Install: tap <b>Share</b> then <b>Add to Home Screen</b>. Works offline.</span><button class="x" type="button" data-a="no" aria-label="Dismiss">×</button>`;
+  if (isStandalone() || await DB.kvGet('installDismissed', false)) { box.hidden = true; return; }
+  box.innerHTML = `<span class="ib-logo"><img src="logo.svg" alt=""></span><span style="flex:1">Use ClinicMate as an app – full screen, works offline.</span>
+    <button class="btn primary sm" type="button" data-a="how">${installPrompt ? 'Install' : 'How?'}</button><button class="x" type="button" data-a="no" aria-label="Dismiss">×</button>`;
   box.hidden = false;
   box.onclick = async e => {
     const a = e.target.closest('button')?.dataset.a; if (!a) return;
-    if (a === 'install' && installPrompt) { installPrompt.prompt(); const r = await installPrompt.userChoice; installPrompt = null; if (r.outcome !== 'accepted') return renderInstallBox(); }
-    if (a === 'no') await DB.kvSet('installDismissed', true);
-    renderInstallBox();
+    if (a === 'how') { if (installPrompt) return promptInstall(); return openGuide(); }
+    if (a === 'no') { await DB.kvSet('installDismissed', true); renderInstallBox(); }
   };
 }
+async function promptInstall() {
+  if (!installPrompt) return openGuide();
+  installPrompt.prompt();
+  const r = await installPrompt.userChoice; installPrompt = null;
+  if (r.outcome === 'accepted') closeGuide(); else renderGuide();
+  renderInstallBox();
+}
+
+/* ---------------- First-open install guide (install.js draws the steps) ---------------- */
+const IG = window.INSTALLGUIDE;
+let guidePlat = null;
+function renderGuide() {
+  if (!IG) return;
+  const d = IG.detect();
+  const p = guidePlat || d.platform;
+  [...$('#guide-tabs').children].forEach(b => { b.classList.toggle('on', b.dataset.p === p); b.setAttribute('aria-selected', b.dataset.p === p); });
+  $('#guide-where').textContent = IG.where(p);
+  const note = p === d.platform ? IG.note(p, d.browser) : '';
+  $('#guide-note').innerHTML = note; $('#guide-note').hidden = !note;
+  const direct = !!installPrompt && p === d.platform;
+  $('#guide-install').hidden = !direct;
+  $('#guide-steps').innerHTML = IG.steps(p).map((s, i) => `<li class="gstep"><div class="gpic">${s.svg}</div><div class="gtxt"><span class="gnum">${i + 1}</span><span>${s.t}</span></div></li>`).join('');
+  $('#guide-steps').classList.toggle('dim', direct);
+}
+async function openGuide() { guidePlat = null; renderGuide(); $('#guide').hidden = false; await DB.kvSet('guideSeen', true); }
+function closeGuide() { $('#guide').hidden = true; }
+$('#guide-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; guidePlat = b.dataset.p; renderGuide(); });
+$('#guide-install').onclick = promptInstall;
+$('#guide-later').onclick = closeGuide;
+$('#guide-x').onclick = closeGuide;
+$('#guide').addEventListener('click', e => { if (e.target.id === 'guide') closeGuide(); });
+$('#btn-guide').onclick = openGuide;
+window.addEventListener('beforeinstallprompt', () => { if (!$('#guide').hidden) renderGuide(); });
 const DATA_V = 'd1';
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'meds-warm-done') DB.kvSet('medsOffline', DATA_V); });
@@ -1553,6 +1584,8 @@ async function loadAll() {
   history.replaceState({ d: 0 }, '', location.pathname + (location.hash || '#/'));
   await render();
   window.__rxStarted = true;
+  // First open in a browser (not yet installed): show how to add it to the home screen / desktop.
+  try { if (!isStandalone() && !(await DB.kvGet('guideSeen', false))) setTimeout(openGuide, 600); } catch {}
   const bf = document.getElementById('boot-fail'); if (bf) bf.style.display = 'none';
   try { if (FM && (await DB.kvGet('fhirV', '')) !== FHIR_V + ':' + INST) await DB.rebuildFhir(); } catch (e) { console.error('FHIR rebuild failed', e); }
 })();

@@ -1,5 +1,5 @@
-// Regenerates prescriptionpad/data/* from a local clone of MedCortico-pvt-ltd/MC-database.
-// Usage: node prescriptionpad/tools/build-data.mjs <path-to-MC-database>
+// Regenerates clinicmate/data/* from a local clone of MedCortico-pvt-ltd/MC-database.
+// Usage: node clinicmate/tools/build-data.mjs <path-to-MC-database>
 //
 //   complaints.json      cc + cc2
 //   advice.json          advice

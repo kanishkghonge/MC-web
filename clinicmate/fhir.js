@@ -18,8 +18,8 @@
    Works in the browser (window.FHIRMAP) and in Node (module.exports) for tests. */
 (function (root) {
 'use strict';
-const MAP_V = 3;
-const BASE = 'https://www.medcortico.com/prescriptionpad/fhir';
+const MAP_V = 4;
+const BASE = 'https://www.medcortico.com/clinicmate/fhir';
 const SYS = {
   ptId: BASE + '/patient-id', inst: BASE + '/install-id', rxId: BASE + '/prescription-id', reg: BASE + '/medical-registration', tag: BASE + '/tags',
   loinc: 'http://loinc.org', icd10: 'http://hl7.org/fhir/sid/icd-10', sct: 'http://snomed.info/sct', ucum: 'http://unitsofmeasure.org',

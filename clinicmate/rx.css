@@ -427,3 +427,35 @@ label.sub { margin-top: 10px; }
   .paper { box-shadow: none; max-width: none; width: 210mm; min-height: 297mm; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- Brand ---------- */
+.tb-logo { display: none; width: 36px; height: 36px; border-radius: 10px; background: #fff; place-items: center; margin-left: 4px; flex: none; }
+.tb-logo img { width: 28px; height: auto; }
+body[data-screen="scr-home"] .tb-logo { display: grid; }
+.ib-logo { width: 30px; height: 30px; border-radius: 8px; background: #fff; display: grid; place-items: center; flex: none; border: 1px solid var(--brand-line); }
+.ib-logo img { width: 22px; }
+
+/* ---------- Install guide ---------- */
+.guide { z-index: 70; }
+.guide-card { max-width: 980px; padding-top: 12px; }
+.guide-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.guide-brand > div { flex: 1; display: flex; flex-direction: column; line-height: 1.15; }
+.guide-brand b { font-size: 17px; }
+.guide-brand span { font-size: 12px; color: var(--muted); }
+.gb-logo { width: 46px; height: 46px; border-radius: 12px; background: #fff; border: 1px solid var(--brand-line); display: grid; place-items: center; flex: none; box-shadow: 0 2px 8px rgba(37,99,235,.12); }
+.gb-logo img { width: 36px; }
+.guide-card h3 { font-size: 20px; letter-spacing: -.01em; }
+.guide-sub { margin: 4px 0 12px; }
+.guide-tabs { margin-bottom: 12px; }
+.guide-tabs button { font-size: 13.5px; }
+.guide-note { background: var(--brand-soft); border: 1px solid var(--brand-line); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; margin-bottom: 12px; }
+.guide-steps { list-style: none; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 8px; margin: 0 -4px; scrollbar-width: thin; }
+.gstep { flex: 0 0 74%; scroll-snap-align: center; background: var(--bg); border: 1px solid #e3eafa; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.gpic { display: grid; place-items: center; }
+.gpic svg { width: 100%; max-height: 260px; }
+.gtxt { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.35; }
+.gnum { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.gi { display: inline-block; color: var(--brand); font-weight: 700; }
+.guide-steps.dim { opacity: .55; }
+@media (min-width: 640px) { .gstep { flex-basis: calc(33.333% - 7px); } .guide-steps { overflow: visible; } }
+@media (min-width: 700px) { .guide-card { max-height: 94vh; } }

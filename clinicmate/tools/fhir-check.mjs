@@ -1,6 +1,6 @@
 // Checks the pad's FHIR R4 output against a real HAPI FHIR server, using made-up sample records only.
 //
-//   node prescriptionpad/tools/fhir-check.mjs [server] [--post] [--bundle file.json] [--quiet]
+//   node clinicmate/tools/fhir-check.mjs [server] [--post] [--bundle file.json] [--quiet]
 //
 // server    default https://hapi.fhir.org/baseR4 (public HAPI test server)
 // --post    also send the transaction and read it back. Sample records only: every resource is
