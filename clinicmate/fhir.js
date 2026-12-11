@@ -18,10 +18,10 @@
    Works in the browser (window.FHIRMAP) and in Node (module.exports) for tests. */
 (function (root) {
 'use strict';
-const MAP_V = 4;
+const MAP_V = 5;
 const BASE = 'https://www.medcortico.com/clinicmate/fhir';
 const SYS = {
-  ptId: BASE + '/patient-id', inst: BASE + '/install-id', rxId: BASE + '/prescription-id', reg: BASE + '/medical-registration', tag: BASE + '/tags',
+  ptId: BASE + '/patient-id', inst: BASE + '/install-id', rxId: BASE + '/prescription-id', rxNo: BASE + '/prescription-number', reg: BASE + '/medical-registration', tag: BASE + '/tags',
   loinc: 'http://loinc.org', icd10: 'http://hl7.org/fhir/sid/icd-10', sct: 'http://snomed.info/sct', ucum: 'http://unitsofmeasure.org',
   obsCat: 'http://terminology.hl7.org/CodeSystem/observation-category',
   condCat: 'http://terminology.hl7.org/CodeSystem/condition-category',
@@ -68,7 +68,13 @@ function concept(text, codes) {
 const UCUM_T = { days: ['d', 'days'], weeks: ['wk', 'weeks'], months: ['mo', 'months'] };
 const duration = (n, unit) => { const v = num(n), u = UCUM_T[unit] || UCUM_T.days; return v ? { value: v, unit: u[1], system: SYS.ucum, code: u[0] } : undefined; };
 const SLOTS = { 2: ['MORN', 'NIGHT'], 3: ['MORN', 'AFT', 'NIGHT'], 4: ['MORN', 'AFT', 'EVE', 'NIGHT'] };
-const ids = inst => { const i = fid(inst || 'local'); return { dr: 'dr-' + i, org: 'org-' + i }; };
+const ids = inst => { const i = fid(inst || 'local'); return { dr: 'dr-' + i, org: 'org-' + i, loc: 'loc-' + i }; };
+// Stable id part from an item's text (FNV-1a), so removing or reordering one item never renames the others.
+const hash = s => { let h = 0x811c9dc5; for (const c of String(s ?? '').toLowerCase().replace(/\s+/g, ' ').trim()) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
+// Same text twice in one list (e.g. one medicine written twice) gets -2, -3 …
+const itemIds = (prefix, list, textOf) => { const seen = new Map(); return list.map(x => { const k = hash(textOf(x)), n = (seen.get(k) || 0) + 1; seen.set(k, n); return `${prefix}-${k}${n > 1 ? '-' + n : ''}`; }); };
+// Printed prescription number, as on the paper (RX-2026-0042).
+const rxNumber = r => r.no ? `RX-${str(r.patient?.date).slice(0, 4) || new Date(r.created || Date.now()).getFullYear()}-${String(r.no).padStart(4, '0')}` : '';
 const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 /* Obstetric dates from LMP (Naegele): EDD = LMP + 280 days; GA in completed weeks + days. */
@@ -87,6 +93,7 @@ function summary(r) {
     case 'AllergyIntolerance': return 'Allergy: ' + r.code.text;
     case 'Practitioner': return [r.name?.[0]?.text, ...(r.qualification || []).map(q => q.code.text)].filter(Boolean).join(', ');
     case 'Organization': return r.name;
+    case 'Location': return [r.name, r.availabilityExceptions].filter(Boolean).join(' — ');
     case 'Encounter': return [r.serviceType?.text, r.type?.[0]?.text || 'Visit', r.period?.start, r.status].filter(Boolean).join(', ');
     case 'Observation': return `${r.code.text}: ${qtyText(r.valueQuantity) || r.valueString || r.valueDateTime || (r.component || []).map(c => `${c.code.text} ${qtyText(c.valueQuantity) || c.valueString}`).join('; ')}`;
     case 'Condition': return `${r.category?.[0]?.text || r.category?.[0]?.coding?.[0]?.display || 'Condition'}: ${r.code.text}${r.onsetString ? ' — ' + r.onsetString : ''}`;
@@ -120,7 +127,16 @@ function settingsResources(s, ctx = {}) {
     telecom,
     address: s.address ? [{ text: str(s.address) }] : undefined
   });
-  return [practitioner, organization].map(withText);
+  // The clinic as a place: opening hours (free text) and address.
+  const location = prune({
+    resourceType: 'Location', id: I.loc, meta: meta(s), status: 'active', mode: 'instance',
+    identifier: [{ system: SYS.inst, value: fid(ctx.inst || 'local') }],
+    name: str(s.clinic) || str(s.name) || 'Clinic',
+    telecom, address: s.address ? { text: str(s.address) } : undefined,
+    availabilityExceptions: str(s.timings) || undefined,
+    managingOrganization: { reference: 'Organization/' + I.org }
+  });
+  return [practitioner, organization, location].map(withText);
 }
 
 /* ---------- patient → Patient (+ age Observation, AllergyIntolerance) ---------- */
@@ -138,10 +154,11 @@ function patientResources(p, ctx = {}) {
     managingOrganization: { reference: 'Organization/' + I.org }
   })];
   if (isNum(p.age)) out.push(ageObs(id + '-age', id, p.age, date(p.created), undefined, p, I));
-  (p.allergies || []).filter(a => str(a)).forEach((a, i) => {
+  const algs = (p.allergies || []).filter(a => str(a)), algIds = itemIds(id + '-alg', algs, a => a);
+  algs.forEach((a, i) => {
     const nka = NKA.test(str(a));
     out.push(prune({
-      resourceType: 'AllergyIntolerance', id: `${id}-alg${i}`, meta: meta(p),
+      resourceType: 'AllergyIntolerance', id: algIds[i], meta: meta(p),
       clinicalStatus: { coding: [{ system: SYS.algClin, code: 'active' }] },
       verificationStatus: { coding: [{ system: SYS.algVer, code: nka ? 'confirmed' : 'unconfirmed' }] },
       code: nka ? { coding: [{ system: SYS.sct, code: /drug/i.test(a) ? '409137002' : '716186003' }], text: str(a) } : { text: str(a) },
@@ -174,21 +191,22 @@ function rxResources(r, ctx = {}) {
 
   add({
     resourceType: 'Encounter', id: enc, meta: m,
-    identifier: [{ system: SYS.rxId, value: str(r.id) }],
+    identifier: [{ system: SYS.rxId, value: str(r.id) }, rxNumber(r) && { system: SYS.rxNo, value: rxNumber(r) }].filter(Boolean),
     status: final ? 'finished' : 'in-progress',
     class: { system: SYS.actCode, code: 'AMB', display: 'ambulatory' },
     type: P.visit ? [{ text: str(P.visit) + ' visit' }] : undefined,
     serviceType: spec ? { text: spec.label } : undefined,
     subject, participant: [{ individual: { reference: PRACT } }],
-    period: { start: when }, serviceProvider: { reference: ORG }
+    period: { start: when }, serviceProvider: { reference: ORG }, location: [{ location: { reference: 'Location/' + I.loc } }]
   });
 
   if (isNum(P.age)) add(ageObs(enc + '-age', pid, P.age, when, enc, r, I));
 
   // Chief complaints
   const cc = (r.cc || []).filter(c => str(c.t));
+  const ccIds = itemIds(enc + '-cc', cc, c => c.t);
   const ccRefs = cc.map((c, i) => add({
-    resourceType: 'Condition', id: `${enc}-cc${i}`, meta: m,
+    resourceType: 'Condition', id: ccIds[i], meta: m,
     clinicalStatus: { coding: [{ system: SYS.condClin, code: 'active' }] },
     category: [loinc('10154-3', 'Chief complaint')],
     code: concept(c.t, codes), subject, encounter,
@@ -269,14 +287,15 @@ function rxResources(r, ctx = {}) {
         const lens = ['r', 'l'].map(side => {
           const e = v[side] || {}, eye = side === 'r' ? 'right' : 'left';
           const sph = num(e.sph), cyl = num(e.cyl), axis = num(e.axis), add_ = num(e.add);
-          if (sph == null && cyl == null && add_ == null) return null;
-          return { product: { coding: [{ system: SYS.visionProduct, code: 'lens' }] }, eye, sphere: sph ?? 0, cylinder: cyl ?? undefined,
-            axis: cyl != null && axis != null ? Math.round(axis) : undefined, add: add_ ?? undefined, note: e.va ? [{ text: 'VA ' + str(e.va) }] : undefined };
+          if (sph == null && cyl == null && add_ == null && !str(e.va)) return null; // an eye with only VA is kept too
+          const notes = [str(e.va) && 'VA ' + str(e.va), str(v.pd) && `PD ${str(v.pd)} mm`, str(v.type) && 'Lens: ' + str(v.type)].filter(Boolean).map(text => ({ text }));
+          return { product: { coding: [{ system: SYS.visionProduct, code: 'lens' }] }, eye, sphere: sph ?? (cyl != null || add_ != null ? 0 : undefined), cylinder: cyl ?? undefined,
+            axis: cyl != null && axis != null ? Math.round(axis) : undefined, add: add_ ?? undefined, note: notes.length ? notes : undefined };
         }).filter(Boolean);
         if (lens.length) {
           exRefs.push(add({ resourceType: 'VisionPrescription', id: enc + '-glasses', meta: m, status: final ? 'active' : 'draft',
             created: authored || when, patient: subject, encounter, dateWritten: authored || when, prescriber: { reference: PRACT }, lensSpecification: lens }));
-          lines.push('Glasses: ' + lens.map(l => `${l.eye === 'right' ? 'R' : 'L'} ${l.sphere}${l.cylinder != null ? ' / ' + l.cylinder + ' × ' + (l.axis ?? '') : ''}${l.add != null ? ' add ' + l.add : ''}`).join('; ') + (str(v.pd) ? `; PD ${str(v.pd)} mm` : '') + (str(v.type) ? `; ${str(v.type)}` : ''));
+          lines.push('Glasses: ' + lens.map(l => `${l.eye === 'right' ? 'R' : 'L'} ${l.sphere ?? ''}${l.cylinder != null ? ' / ' + l.cylinder + ' × ' + (l.axis ?? '') : ''}${l.add != null ? ' add ' + l.add : ''}`).join('; ') + (str(v.pd) ? `; PD ${str(v.pd)} mm` : '') + (str(v.type) ? `; ${str(v.type)}` : ''));
         }
         continue;
       }
@@ -324,8 +343,9 @@ function rxResources(r, ctx = {}) {
 
   // Diagnoses
   const dx = (r.dx || []).filter(d => str(d));
+  const dxIds = itemIds(enc + '-dx', dx, d => d);
   const dxRefs = dx.map((d, i) => add({
-    resourceType: 'Condition', id: `${enc}-dx${i}`, meta: m,
+    resourceType: 'Condition', id: dxIds[i], meta: m,
     clinicalStatus: { coding: [{ system: SYS.condClin, code: 'active' }] },
     verificationStatus: { coding: [{ system: SYS.condVer, code: final ? 'confirmed' : 'provisional' }] },
     category: [{ coding: [{ system: SYS.condCat, code: 'encounter-diagnosis', display: 'Encounter Diagnosis' }] }],
@@ -335,24 +355,27 @@ function rxResources(r, ctx = {}) {
 
   // Medicines
   const meds = (r.meds || []).filter(x => str(x.name));
-  const medRefs = meds.map((x, i) => add(medRequest(x, `${enc}-med${i}`, { final, subject, encounter, authored, m, PRACT })));
+  const medIds = itemIds(enc + '-med', meds, x => x.name);
+  const medRefs = meds.map((x, i) => add(medRequest(x, medIds[i], { final, subject, encounter, authored, m, PRACT })));
   section('Medicines prescribed', loinc('57828-6', 'Prescription list'),
     meds.length ? narrUl(meds.map(x => [x.name, x.comp && `(${x.comp})`, x.freq, x.timing, x.dur && `${x.dur} ${x.unit || 'days'}`, x.instr].filter(Boolean).join(' · '))) : '', medRefs);
 
   // Procedures: done today → Procedure, advised → ServiceRequest
   const px = (r.proc || []).filter(p => str(p.t));
+  const pxIds = itemIds(enc + '-px', px, p => p.t);
   const pxRefs = px.map((p, i) => p.done
-    ? add({ resourceType: 'Procedure', id: `${enc}-px${i}`, meta: m, status: final ? 'completed' : 'in-progress', code: concept(p.t, codes), subject, encounter,
+    ? add({ resourceType: 'Procedure', id: pxIds[i], meta: m, status: final ? 'completed' : 'in-progress', code: concept(p.t, codes), subject, encounter,
         performedDateTime: when, performer: [{ actor: { reference: PRACT } }], location: undefined })
-    : add({ resourceType: 'ServiceRequest', id: `${enc}-px${i}`, meta: m, status: final ? 'active' : 'draft', intent: 'plan',
+    : add({ resourceType: 'ServiceRequest', id: pxIds[i], meta: m, status: final ? 'active' : 'draft', intent: 'plan',
         category: [{ coding: [{ system: SYS.sct, code: '387713003', display: 'Surgical procedure' }], text: 'Procedure' }],
         code: concept(p.t, codes), subject, encounter, authoredOn: authored, requester: { reference: PRACT } }));
   section('Procedures', loinc('47519-4', 'History of Procedures Document'), px.length ? narrUl(px.map(p => `${p.t} — ${p.done ? 'done' : 'advised'}`)) : '', pxRefs);
 
   // Investigations
   const ix = (r.ix || []).filter(t => str(t));
+  const ixIds = itemIds(enc + '-ix', ix, t => t);
   const ixRefs = ix.map((t, i) => add({
-    resourceType: 'ServiceRequest', id: `${enc}-ix${i}`, meta: m, status: final ? 'active' : 'draft', intent: 'order',
+    resourceType: 'ServiceRequest', id: ixIds[i], meta: m, status: final ? 'active' : 'draft', intent: 'order',
     category: [{ coding: [{ system: SYS.sct, code: '108252007', display: 'Laboratory procedure' }], text: 'Investigation' }],
     code: concept(t, codes), subject, encounter, authoredOn: authored, requester: { reference: PRACT }
   }));
@@ -375,9 +398,12 @@ function rxResources(r, ctx = {}) {
       narrUl([...adv, ...(hasFu ? [`Follow-up: ${str(fu.date)}${str(fu.note) ? ' — ' + str(fu.note) : ''}`] : [])]), [cp]);
   }
 
+  // The note printed at the foot of the prescription (Settings → Footer note).
+  if (str(ctx.footer)) section('Note', { text: 'Prescription footer note' }, narrP(ctx.footer));
+
   add({
     resourceType: 'Composition', id: enc + '-doc', meta: m,
-    identifier: { system: SYS.rxId, value: str(r.id) },
+    identifier: rxNumber(r) ? { system: SYS.rxNo, value: rxNumber(r) } : { system: SYS.rxId, value: str(r.id) },
     status: final ? 'final' : 'preliminary',
     type: loinc('11488-4', 'Consult note'),
     subject, encounter, date: authored || when, author: [{ reference: PRACT }],
@@ -438,11 +464,17 @@ function transactionBundle(resources, base = BASE) {
     entry: list.map(res => ({ fullUrl: `${base.replace(/\/$/, '')}/${keyOf(res)}`, resource: res, request: { method: 'PUT', url: keyOf(res) } }))
   };
 }
+// Things removed in the app ("Type/id" keys) → DELETE entries. Referrers (Composition, Encounter) go first.
+function deleteBundle(keys, type = 'transaction') {
+  const order = k => ['Composition', 'CarePlan', 'MedicationRequest', 'ServiceRequest', 'Procedure', 'Condition', 'VisionPrescription', 'Observation', 'AllergyIntolerance', 'Encounter', 'Patient'].indexOf(k.split('/')[0]);
+  const list = [...keys].sort((a, b) => (order(a) < 0 ? 99 : order(a)) - (order(b) < 0 ? 99 : order(b)));
+  return { resourceType: 'Bundle', type, timestamp: new Date().toISOString(), entry: list.map(url => ({ request: { method: 'DELETE', url } })) };
+}
 // Public test servers are open to anyone: only sample (mock) records may go there.
 const PUBLIC_TEST = /(^|\.)(hapi\.fhir\.org|server\.fire\.ly|r4\.smarthealthit\.org|launch\.smarthealthit\.org|test\.fhir\.org|fhir\.simplifier\.net|r4\.test\.pyrohealth\.net)$/i;
 const isPublicTest = url => { try { return PUBLIC_TEST.test(new URL(url).hostname); } catch { return false; } };
 const isMock = res => (res.meta?.tag || []).some(t => t.code === 'mock');
 
-const api = { MAP_V, BASE, settingsResources, patientResources, rxResources, transactionBundle, keyOf, obDates, isPublicTest, isMock, ids };
+const api = { MAP_V, BASE, settingsResources, patientResources, rxResources, transactionBundle, deleteBundle, keyOf, obDates, isPublicTest, isMock, ids };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FHIRMAP = api;
 })(typeof self !== 'undefined' ? self : this);

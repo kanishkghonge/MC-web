@@ -39,11 +39,16 @@ Regenerate: `node clinicmate/tools/build-data.mjs <path-to-MC-database>` then bu
 
 ## FHIR R4
 Every save also writes FHIR R4 resources in the same IndexedDB transaction (`fhir.js`, bump `MAP_V` on mapping changes):
-Patient, AllergyIntolerance, Practitioner, Organization, Encounter (with speciality), Condition (complaints + diagnoses, ICD-10 or SNOMED CT),
+Patient, AllergyIntolerance, Practitioner, Organization, Location (clinic timings), Encounter (with speciality, Rx number), Condition (complaints + diagnoses, ICD-10 or SNOMED CT),
 Observation (age; vitals with the R4 vital-sign profiles; LOINC-coded LMP, EDD, GA, gravida/para/abortions/living, fundal height, FHR; one Observation per exam panel),
 MedicationRequest (one dosage line per time of day), ServiceRequest (tests, advised procedures), Procedure (done today), VisionPrescription (glasses), CarePlan (advice + follow-up), Composition (the prescription).
 
 Ids are namespaced by a per-install id, so several devices can send to one server. Sync is a transaction Bundle of PUTs: re-sending updates, never duplicates.
+Item ids come from the item's text (not its position), so removing or reordering one never renames the others.
+Removals reach the server too: once a device has sent anything, every resource that disappears (an item removed, a record deleted, an id changed by a `MAP_V` bump) is kept as a tombstone in the `fhir` store (`gone:Type/id`) and sent as DELETE after the next send's PUTs (transaction, falling back to a batch where 404 counts as done).
+Auto-send covers a finished prescription, edits to a finished prescription (sent on leaving the editor) and patient edits.
+
+**Rule:** every field the app stores must have a FHIR place. When adding a field, panel or action, add its mapping in `fhir.js` in the same change and bump `MAP_V`.
 
 Settings → **FHIR server**: test connection, send all records, auto-send each finished prescription, export a bundle, or *Try with public HAPI server* (fresh sample data only).
 Public test servers (hapi.fhir.org and similar) only ever receive records tagged as sample data.

@@ -24,12 +24,16 @@ function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.c
 const STORES = ['terms', 'meddef', 'patients', 'rx', 'kv'];
 const FHIR_V = FM ? 'm' + FM.MAP_V : '';
 let INST = ''; // per-install id, namespaces Practitioner/Organization ids on shared FHIR servers
-const fctx = () => ({ inst: INST, specs: SP, tempUnit: settings.tempUnit });
+const fctx = () => ({ inst: INST, specs: SP, tempUnit: settings.tempUnit, footer: settings.footer });
 const fhirOf = {
   patients: v => ({ grp: 'pt:' + v.id, res: FM.patientResources(v, fctx()) }),
   rx: v => ({ grp: 'rx:' + v.id, res: FM.rxResources(normRx(v), fctx()) }),
   kv: v => v.k === 'settings' ? { grp: 'settings', res: FM.settingsResources({ ...SETTINGS_DEFAULT, ...v.v }, fctx()) } : null
 };
+// Removed resources are remembered as tombstones in the fhir store (key "gone:Type/id", grp "gone") once this
+// device has sent anything to a FHIR server, so the next send deletes them there too.
+const GONE = 'gone';
+const isGone = r => r.grp === GONE;
 const fhirGrp = { patients: k => 'pt:' + k, rx: k => 'rx:' + k };
 const DB = {
   db: null,
@@ -63,6 +67,8 @@ const DB = {
       tx.onabort = () => rej(tx.error || new Error('Storage full or unavailable'));
     });
   },
+  track: false, // true once anything was sent to a FHIR server
+  bury(fs, key, mock) { if (this.track) fs.put({ key: 'gone:' + key, grp: GONE, gone: key, mock: !!mock }); },
   mirror(tx, s, v) {
     if (!FM || !fhirOf[s]) return;
     let m;
@@ -70,13 +76,13 @@ const DB = {
     if (!m) return;
     const fs = tx.objectStore('fhir'), keep = new Set(m.res.map(FM.keyOf));
     const old = fs.index('grp').getAllKeys(m.grp);
-    old.onsuccess = () => old.result.forEach(k => { if (!keep.has(k)) fs.delete(k); });
-    m.res.forEach(resource => fs.put({ key: FM.keyOf(resource), grp: m.grp, resource }));
+    old.onsuccess = () => old.result.forEach(k => { if (!keep.has(k)) { fs.delete(k); this.bury(fs, k, v.mock); } });
+    m.res.forEach(resource => { const key = FM.keyOf(resource); fs.put({ key, grp: m.grp, resource }); fs.delete('gone:' + key); });
   },
   unmirror(tx, s, k) {
     if (!FM || !fhirGrp[s]) return;
-    const fs = tx.objectStore('fhir'), old = fs.index('grp').getAllKeys(fhirGrp[s](k));
-    old.onsuccess = () => old.result.forEach(x => fs.delete(x));
+    const fs = tx.objectStore('fhir'), old = fs.index('grp').getAll(fhirGrp[s](k));
+    old.onsuccess = () => old.result.forEach(r => { fs.delete(r.key); this.bury(fs, r.key, FM.isMock(r.resource)); });
   },
   get(s, k) { return this.req(s, 'readonly', o => o.get(k)); },
   all(s) { return this.req(s, 'readonly', o => o.getAll()).then(r => r || []); },
@@ -86,6 +92,8 @@ const DB = {
   async rebuildFhir() {
     if (!FM || !this.db) return;
     this.fhirBroken = false;
+    // What the server may hold from before (old ids, earlier tombstones): anything not rebuilt is deleted there on the next send.
+    const before = this.track ? await this.all('fhir') : [];
     await new Promise((res, rej) => {
       const tx = this.db.transaction(['fhir', 'patients', 'rx', 'kv'], 'readwrite');
       tx.objectStore('fhir').clear();
@@ -97,6 +105,11 @@ const DB = {
       }
       tx.oncomplete = res; tx.onerror = () => rej(tx.error);
     });
+    if (before.length) {
+      const now = new Set(await this.req('fhir', 'readonly', o => o.getAllKeys()));
+      const lost = before.filter(r => isGone(r) ? !now.has(r.gone) : !now.has(r.key));
+      await this.req('fhir', 'readwrite', o => lost.forEach(r => this.bury(o, isGone(r) ? r.gone : r.key, isGone(r) ? r.mock : FM.isMock(r.resource))));
+    }
     if (!this.fhirBroken) await this.kvSet('fhirV', FHIR_V + ':' + INST);
   },
   byIndex(s, idx, k) { return this.req(s, 'readonly', o => o.index(idx).getAll(k)).then(r => r || []); },
@@ -490,6 +503,7 @@ $('#btn-wipe').onclick = async () => {
   if (typed == null) return;
   if (typed.trim().toUpperCase() !== 'DELETE') { toast('Not deleted – you must type DELETE'); return; }
   for (const s of [...STORES, 'fhir']) await DB.req(s, 'readwrite', o => o.clear());
+  DB.track = false;
   await DB.kvSet('inst', INST);
   await DB.rebuildFhir();
   await loadAll(); fillSettingsForm(); renderLearned(); renderStats();
@@ -497,7 +511,8 @@ $('#btn-wipe').onclick = async () => {
 };
 
 async function renderStats() {
-  const [nRx, nPts, nF] = await Promise.all([DB.count('rx'), DB.count('patients'), DB.count('fhir')]);
+  const [nRx, nPts, nAll, nGone] = await Promise.all([DB.count('rx'), DB.count('patients'), DB.count('fhir'), DB.byIndex('fhir', 'grp', GONE).then(a => a.length)]);
+  const nF = nAll - nGone;
   const n = [...learned.values()].reduce((s, m) => s + m.size, 0);
   const lb = await DB.kvGet('lastBackup', 0);
   $('#db-stats').textContent = `${nPts} patients · ${nRx} prescriptions · ${n} learned terms · ${nF} FHIR resources. Last backup: ${lb ? new Date(lb).toLocaleString() : 'never'}`;
@@ -519,7 +534,7 @@ async function fhirReady() {
 $('#btn-fhir').onclick = async () => {
   if (!FM) { toast('FHIR unavailable – reload the app'); return; }
   await fhirReady();
-  const recs = await DB.all('fhir');
+  const recs = (await DB.all('fhir')).filter(r => !isGone(r));
   const bundle = FM.transactionBundle(recs.map(r => r.resource));
   download(new Blob([JSON.stringify(bundle, null, 1)], { type: 'application/fhir+json' }), `fhir-r4-bundle-${today()}.json`);
   toast(`FHIR bundle saved: ${recs.length} resources`);
@@ -542,6 +557,27 @@ async function fhirPost(url, resources) {
   if (bad.length) throw new Error(`${bad.length} of ${body.entry.length} not stored`);
   return body.entry.length;
 }
+// Send the tombstones as DELETEs (after the PUTs, so nothing still points at them), then forget them.
+// A transaction first; if the server rejects it (e.g. a 404 for something it never had), a batch, where
+// "not found" / "gone" count as done.
+async function fhirDeletes(url, mockOnly) {
+  const gone = (await DB.byIndex('fhir', 'grp', GONE)).filter(r => !mockOnly || r.mock);
+  if (!gone.length) return 0;
+  const done = [];
+  for (let i = 0; i < gone.length; i += 200) {
+    const part = gone.slice(i, i + 200), keys = part.map(r => r.gone);
+    const post = async type => { const res = await fetch(url, { method: 'POST', headers: H, body: JSON.stringify(FM.deleteBundle(keys, type)) }); let b = null; try { b = await res.json(); } catch {} return { ok: res.ok && b?.resourceType === 'Bundle', b }; };
+    let { ok, b } = await post('transaction');
+    if (ok) { done.push(...part); continue; }
+    ({ ok, b } = await post('batch'));
+    if (!ok) throw new Error('Server refused deletes');
+    const list = FM.deleteBundle(keys, 'batch').entry.map(e => e.request.url); // same order as sent
+    (b.entry || []).forEach((e, j) => { if (/^(20\d|404|410)/.test(e.response?.status || '')) { const r = part.find(x => x.gone === list[j]); if (r) done.push(r); } });
+  }
+  await DB.req('fhir', 'readwrite', o => done.forEach(r => o.delete(r.key)));
+  return done.length;
+}
+async function markFhirSent(n, u) { DB.track = true; await DB.kvSet('fhirSync', { t: Date.now(), n, host: new URL(u).host }); }
 // Send groups of resources in chunks that keep each record's resources together.
 async function fhirSendGroups(url, groups, onProgress) {
   let sent = 0, batch = [];
@@ -552,7 +588,7 @@ async function fhirSendGroups(url, groups, onProgress) {
 }
 async function allGroups(mockOnly) {
   const recs = await DB.all('fhir'), by = new Map();
-  for (const r of recs) { if (mockOnly && !FM.isMock(r.resource) && r.grp !== 'settings') continue; (by.get(r.grp) || by.set(r.grp, []).get(r.grp)).push(r.resource); }
+  for (const r of recs) { if (isGone(r) || (mockOnly && !FM.isMock(r.resource) && r.grp !== 'settings')) continue; (by.get(r.grp) || by.set(r.grp, []).get(r.grp)).push(r.resource); }
   const order = g => g === 'settings' ? 0 : g.startsWith('pt:') ? 1 : 2;
   return [...by.entries()].sort((a, b) => order(a[0]) - order(b[0])).map(([, v]) => v);
 }
@@ -578,8 +614,9 @@ $('#fhir-send').onclick = async () => {
   const out = $('#fhir-out'), btn = $('#fhir-send'); btn.disabled = true;
   try {
     const sent = await fhirSendGroups(u, groups, s => { out.textContent = `Sending… ${s}/${n}`; });
-    await DB.kvSet('fhirSync', { t: Date.now(), n: sent, host: new URL(u).host });
-    out.textContent = `✓ ${sent} resources stored on ${new URL(u).host}`; renderFhirState();
+    const del = await fhirDeletes(u, pub);
+    await markFhirSent(sent, u);
+    out.textContent = `✓ ${sent} resources stored on ${new URL(u).host}${del ? ` · ${del} removed` : ''}`; renderFhirState();
   } catch (e) { out.textContent = '✗ ' + e.message; }
   finally { btn.disabled = false; }
 };
@@ -597,18 +634,24 @@ $('#fhir-hapi').onclick = async () => {
   } catch (e) { out.textContent = '✗ ' + e.message; }
   finally { btn.disabled = false; }
 };
-async function autoSync(rx) {
+// Auto-send (Settings → "Send each prescription when finished"): a patient and, if given, one visit, plus
+// anything removed since the last send.
+async function autoSend(patientId, rxId, mock) {
   const u = cleanUrl(settings.fhirUrl);
-  if (!settings.fhirAuto || !u || !navigator.onLine) return;
-  if (FM.isPublicTest(u) && !rx.mock) { toast('Not sent: public test servers take sample data only'); return; }
+  if (!FM || !settings.fhirAuto || !u || !navigator.onLine) return;
+  const pub = FM.isPublicTest(u);
+  if (pub && !mock) { toast('Not sent: public test servers take sample data only'); return; }
   try {
-    // Only this visit's resources (index lookup): reading the whole FHIR store took seconds on a busy clinic's device.
+    await persist.flush();
+    // Only these records' resources (index lookup): reading the whole FHIR store took seconds on a busy clinic's device.
     const pick = async g => (await DB.byIndex('fhir', 'grp', g)).map(r => r.resource);
-    const n = await fhirSendGroups(u, [FM.isPublicTest(u) ? sampleDoctor() : await pick('settings'), await pick('pt:' + rx.patientId), await pick('rx:' + rx.id)]);
-    await DB.kvSet('fhirSync', { t: Date.now(), n, host: new URL(u).host });
+    const n = await fhirSendGroups(u, [pub ? sampleDoctor() : await pick('settings'), await pick('pt:' + patientId), ...(rxId ? [await pick('rx:' + rxId)] : [])]);
+    await fhirDeletes(u, pub);
+    await markFhirSent(n, u);
     toast('Sent to FHIR server ✓');
   } catch (e) { toast('FHIR send failed: ' + e.message, 4000); }
 }
+const autoSync = rx => autoSend(rx.patientId, rx.id, rx.mock);
 
 /* ---------------- Learned list ---------------- */
 const FIELD_NAMES = { cc: 'Complaint', dur: 'Duration', hopi: 'HOPI', past: 'Past hx', family: 'Family hx', personal: 'Personal hx', prevmeds: 'Medication hx', dx: 'Diagnosis',
@@ -720,7 +763,7 @@ $('#pf-save').onclick = async () => {
   const p = { ...(editingPt || { id: uid(), created: today(), rxCount: 0, lastVisit: '', lastDx: '', sumV: 1 }), name, phone: $('#pf-phone').value.trim(),
     age: $('#pf-age').value.trim(), sex: $('#pf-sex').value, uhid: $('#pf-uhid').value.trim(), allergies: [...pfAlg] };
   await DB.put('patients', p); await loadPatients();
-  if (editingPt) { toast('Saved'); back(); return; }
+  if (editingPt) { toast('Saved'); back(); autoSend(p.id, null, p.mock); return; }
   $('#home-search').value = ''; // the typed name/number has done its job; a stale filter invites duplicate patients
   history.replaceState({ ...(history.state || {}), d: depth }, '', '#/p/' + p.id);
   route = parse(); curPatient = p;
@@ -775,14 +818,14 @@ function normRx(r) {
 let S = blank();
 let curPatient = null;
 const curSpecId = () => (route.name === 'rx' && S.spec) || settings.mode || 'general';
-const clean = r => { const c = structuredClone(r); c.meds.forEach(m => delete m._learned); return c; };
+const clean = r => { const c = structuredClone(r); c.meds.forEach(m => delete m._learned); delete c._edited; return c; };
 const persist = debounce(async () => {
   if (!S.id) return;
   S.updated = Date.now();
   await DB.put('rx', clean(S));
   if (route.name === 'rx') $('#top-sub').textContent = (S.status === 'draft' ? 'Draft' : 'Finalised') + ' · saved ✓';
 }, 400);
-function changed() { if (route.name === 'rx') $('#top-sub').textContent = 'Saving…'; persist(); }
+function changed() { S._edited = true; if (route.name === 'rx') $('#top-sub').textContent = 'Saving…'; persist(); }
 const isEmptyRx = r => !r.cc.length && !r.hopi.trim() && !r.meds.length && !r.dx.length && !r.ix.length && !r.adv.length && !r.proc.length && !r.past.trim()
   && !r.family.trim() && !r.personal.trim() && !r.prevmeds.trim() && !Object.keys(r.exam).length && !Object.values(r.vitals).some(Boolean) && !r.fu.date && !r.prevOfferTouched;
 
@@ -807,6 +850,7 @@ async function leaveEditor() {
   if (!S.id) return;
   await persist.flush();
   if (S.status === 'draft' && isEmptyRx(S)) await DB.del('rx', S.id);
+  else if (S.status !== 'draft' && S._edited) autoSync(clean(S)); // a finished prescription changed without "Save & send"
   S = blank();
 }
 
@@ -1302,6 +1346,7 @@ function renderEditor() {
 }
 
 async function finish() {
+  S._edited = false; // finish sends it below
   S.status = 'final'; S.finalized = S.finalized || Date.now();
   if (!S.no) { S.no = (await DB.kvGet('rxSeq', 0)) + 1; await DB.kvSet('rxSeq', S.no); }
   S.cc.forEach(c => c.d && learn('dur', c.d));
@@ -1623,6 +1668,7 @@ async function loadAll() {
     await DB.open();
     INST = await DB.kvGet('inst', '');
     if (!INST) { INST = Math.random().toString(36).slice(2, 10); await DB.kvSet('inst', INST); }
+    DB.track = !!(await DB.kvGet('fhirSync', null));
     await loadAll();
     if (patients.some(p => p.sumV !== 1)) await rebuildSummaries();
   } catch { toast('Storage unavailable – data will not be saved'); }
