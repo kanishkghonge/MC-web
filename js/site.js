@@ -7,6 +7,14 @@
     var menuBtn = document.getElementById('menuBtn');
     var menu = document.getElementById('mobileMenu');
 
+    // Icon markup: inline SVG from the page's sprite when it has one, else a Font Awesome <i>
+    function icon(cls) {
+        var name = cls.split(' fa-')[1];
+        var sym = name && document.getElementById('fa-' + name);
+        if (!sym) return '<i class="' + cls + '"></i>';
+        return '<i class="ico" aria-hidden="true"><svg viewBox="' + sym.getAttribute('viewBox') + '"><use href="#fa-' + name + '"/></svg></i>';
+    }
+
     // Mobile menu
     function setMenu(open) {
         body.classList.toggle('menu-open', open);
@@ -33,7 +41,7 @@
     function onScroll() {
         if (header) header.classList.toggle('scrolled', window.scrollY > 20);
     }
-    onScroll();
+    requestAnimationFrame(onScroll);
     window.addEventListener('scroll', onScroll, { passive: true });
 
     // Waveform bars
@@ -111,14 +119,14 @@
             bars[i].classList.add('run');
             if (toast) {
                 var t = toasts[i];
-                toast.innerHTML = '<span class="ic" style="background:' + t[1] + ';color:' + t[2] + '"><i class="' + t[0] + '"></i></span>' +
+                toast.innerHTML = '<span class="ic" style="background:' + t[1] + ';color:' + t[2] + '">' + icon(t[0]) + '</span>' +
                     '<span><b>' + t[3] + '</b><small>' + t[4] + '</small></span>';
                 toast.classList.remove('pop');
                 void toast.offsetWidth;
                 toast.classList.add('pop');
             }
         }
-        show(0);
+        requestAnimationFrame(function () { show(0); });
         setInterval(function () {
             cur = (cur + 1) % scenes.length;
             show(cur);
@@ -178,7 +186,7 @@
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'reply-chip';
-            b.innerHTML = label + ' <i class="fas fa-paper-plane"></i>';
+            b.innerHTML = label + ' ' + icon('fas fa-paper-plane');
             b.addEventListener('click', function () { reply.innerHTML = ''; flushProducts(); onTap(); });
             reply.appendChild(b);
         }
