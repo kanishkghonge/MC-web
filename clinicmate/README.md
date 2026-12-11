@@ -3,7 +3,7 @@
 By MedCortico. The old link `/prescriptionpad/` redirects here.
 
 Mobile- and tablet-first prescription pad / EMR for every OPD. Live at **https://www.medcortico.com/clinicmate/**.
-Not linked from the site, `noindex`, blocked in `robots.txt`. Patient data stays on the device it was entered on (IndexedDB) unless the doctor connects a FHIR server.
+Linked from the EMR page and listed in the sitemap (only `data/` is blocked in `robots.txt`). Patient data stays on the device it was entered on (IndexedDB) unless the doctor connects a FHIR server.
 
 Generalised from the psychiatry pad (`/prescription/`, built for one psychiatrist). Its backups import here (MSE moves into the Psychiatry exam panel).
 
