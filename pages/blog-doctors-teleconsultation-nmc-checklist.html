@@ -12,11 +12,10 @@
     <meta property="og:title" content="Teleconsultation NMC Checklist for Doctors">
     <meta name="description" content="A compliance-first checklist for Indian doctors starting teleconsultations: advertising, consent, age checks, prescribing and records.">
     <link rel="shortcut icon" href="../favicon/favicon.ico">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/modern.css">
+    <!-- Fonts (self-hosted) -->
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/modern.css?v=20261212">
 
     <link rel="stylesheet" href="../css/whatsapp-widget.css">
     <script type="application/ld+json" data-seo>
@@ -77,12 +76,13 @@
 </head>
 
 <body data-wa-hint="Starting teleconsults? We&rsquo;ll check your setup 👋" data-wa-hint-delay="10000" data-wa-msg="Hi, I read your teleconsultation checklist. Can you help me set up NMC-compliant teleconsults?">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="fa-arrow-left" viewBox="0 0 448 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol><symbol id="fa-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="fa-envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol><symbol id="fa-instagram" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol><symbol id="fa-linkedin" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></symbol><symbol id="fa-paper-plane" viewBox="0 0 512 512"><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></symbol><symbol id="fa-phone" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></symbol><symbol id="fa-whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol><symbol id="fa-x-twitter" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></symbol><symbol id="fa-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol></svg>
 
     <!-- Header -->
     <header class="site-header" id="siteHeader">
         <div class="nav-pill">
             <a href="../index.html" class="brand" aria-label="MedCortico home">
-                <img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span>
+                <img class="brand-mark" src="../Photos/logo-mark.svg" alt="" width="37" height="22"><span class="brand-name">MedCortico</span>
             </a>
             <ul class="nav-list">
                 <li><a href="../index.html">Home</a></li>
@@ -91,9 +91,8 @@
                 <li><a href="contact.html">Contact Us</a></li>
             </ul>
             <div class="nav-actions">
-                <a href="https://www.instagram.com/grow.with.mc/" class="ig-btn" target="_blank" rel="noopener" aria-label="Instagram @grow.with.mc"><i class="fab fa-instagram"></i><span>@grow.with.mc</span></a>
-                <a href="contact.html" class="btn btn-dark nav-cta">Book a demo <i
-                        class="fas fa-arrow-right"></i></a>
+                <a href="https://www.instagram.com/grow.with.mc/" class="ig-btn" target="_blank" rel="noopener" aria-label="Instagram @grow.with.mc"><i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-instagram"/></svg></i><span>@grow.with.mc</span></a>
+                <a href="contact.html" class="btn btn-dark nav-cta">Book a demo <i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-arrow-right"/></svg></i></a>
                 <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"
                     aria-controls="mobileMenu">
                     <span class="burger"><span></span><span></span></span>
@@ -105,23 +104,22 @@
     <!-- Mobile menu -->
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
         <nav>
-            <a href="../index.html">Home <i class="fas fa-arrow-right"></i></a>
-            <a href="products.html">Products <i class="fas fa-arrow-right"></i></a>
-            <a href="blogs.html" class="active">Resources <i class="fas fa-arrow-right"></i></a>
-            <a href="contact.html">Contact Us <i class="fas fa-arrow-right"></i></a>
+            <a href="../index.html">Home <i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-arrow-right"/></svg></i></a>
+            <a href="products.html">Products <i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-arrow-right"/></svg></i></a>
+            <a href="blogs.html" class="active">Resources <i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-arrow-right"/></svg></i></a>
+            <a href="contact.html">Contact Us <i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-arrow-right"/></svg></i></a>
         </nav>
         <div class="menu-foot">
             <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"
-                    style="font-size:18px"></i> Chat on WhatsApp</a>
+                target="_blank" rel="noopener" class="btn btn-primary"><i class="ico"
+                    style="font-size:18px" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-whatsapp"/></svg></i> Chat on WhatsApp</a>
             <div class="socials">
                 <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener"
-                    aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    aria-label="Instagram"><i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-instagram"/></svg></i></a>
                 <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
-                    aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://x.com/medcortico" target="_blank" rel="noopener" aria-label="X (Twitter)"><i
-                        class="fab fa-x-twitter"></i></a>
-                <a href="mailto:hello@medcortico.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    aria-label="LinkedIn"><i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-linkedin"/></svg></i></a>
+                <a href="https://x.com/medcortico" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="ico" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#fa-x-twitter"/></svg></i></a>
+                <a href="mailto:hello@medcortico.com" aria-label="Email"><i class="ico" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#fa-envelope"/></svg></i></a>
             </div>
         </div>
     </div>
@@ -130,7 +128,7 @@
         <article class="post">
             <header class="post-head">
                 <div class="wrap narrow">
-                    <a href="blogs.html" class="back"><i class="fas fa-arrow-left"></i> All reads</a>
+                    <a href="blogs.html" class="back"><i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-arrow-left"/></svg></i> All reads</a>
                     <h1 class="post-title">EVERY DOCTOR Should Read This Before Starting Teleconsultations</h1>
                     <div class="post-chips"><span>Aug 31, 2026</span><span>Kanishk Ghonge</span><span>8 min read</span></div>
                 </div>
@@ -157,8 +155,8 @@
 </ul></div><p class="fine-print">This article is general educational information, not legal, regulatory or medical advice. Verify the current rules that apply to your registration, state, specialty and service model before launching teleconsultations.</p>
                 </div>
                 <div class="post-end">
-                    <a href="blogs.html" class="btn btn-outline"><i class="fas fa-arrow-left"></i> More reads</a>
-                    <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something." class="btn btn-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp" style="font-size:17px"></i> Text us</a>
+                    <a href="blogs.html" class="btn btn-outline"><i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-arrow-left"/></svg></i> More reads</a>
+                    <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something." class="btn btn-primary" target="_blank" rel="noopener"><i class="ico" style="font-size:17px" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-whatsapp"/></svg></i> Text us</a>
                 </div>
             </div>
         </article>
@@ -169,20 +167,19 @@
         <div class="wrap">
             <div class="foot-grid">
                 <div class="foot-brand">
-                    <a href="../index.html"><span class="brand foot-logo"><img class="brand-mark" src="../Photos/logo-mark.svg" alt=""><span class="brand-name">MedCortico</span></span></a>
+                    <a href="../index.html"><span class="brand foot-logo"><img class="brand-mark" src="../Photos/logo-mark.svg" alt="" width="37" height="22"><span class="brand-name">MedCortico</span></span></a>
                     <div class="socials" style="margin-top:18px">
-                        <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener" aria-label="Instagram"><i
-                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/grow.with.mc/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-instagram"/></svg></i></a>
                         <a href="https://www.linkedin.com/company/medcortico" target="_blank" rel="noopener"
-                            aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            aria-label="LinkedIn"><i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-linkedin"/></svg></i></a>
                         <a href="https://x.com/medcortico" target="_blank" rel="noopener"
-                            aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                            aria-label="X (Twitter)"><i class="ico" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#fa-x-twitter"/></svg></i></a>
                         <a href="https://wa.me/918527183292?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20something."
-                            target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-whatsapp"/></svg></i></a>
                     </div>
                 </div>
                 <div class="foot-col">
-                    <h4>Quick links</h4>
+                    <h2 class="foot-h">Quick links</h2>
                     <ul>
                         <li><a href="../index.html">Home</a></li>
                         <li><a href="products.html">Products</a></li>
@@ -194,7 +191,7 @@
                     </ul>
                 </div>
                 <div class="foot-col">
-                    <h4>Our products</h4>
+                    <h2 class="foot-h">Our products</h2>
                     <ul>
                         <li><a href="online-opd.html">Online OPD</a></li>
                         <li><a href="medical-transcription.html">Transcription</a></li>
@@ -203,9 +200,9 @@
                     </ul>
                 </div>
                 <div class="foot-col foot-contact">
-                    <h4>Contact us</h4>
-                    <a href="mailto:hello@medcortico.com"><i class="fas fa-envelope"></i> hello@medcortico.com</a>
-                    <a href="tel:+918527183292"><i class="fas fa-phone"></i> +91 8527183292</a>
+                    <h2 class="foot-h">Contact us</h2>
+                    <a href="mailto:hello@medcortico.com"><i class="ico" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#fa-envelope"/></svg></i> hello@medcortico.com</a>
+                    <a href="tel:+918527183292"><i class="ico" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#fa-phone"/></svg></i> +91 8527183292</a>
                 </div>
             </div>
             <div class="wordmark" aria-hidden="true">MedCortico</div>
@@ -215,8 +212,8 @@
         </div>
     </footer>
 
-    <script src="../js/site.js"></script>
-    <script src="../js/whatsapp-widget.js"></script>
+    <script src="../js/site.js?v=20261212"></script>
+    <script src="../js/whatsapp-widget.js?v=20261212"></script>
 </body>
 
 </html>

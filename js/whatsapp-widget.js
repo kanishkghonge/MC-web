@@ -42,7 +42,7 @@
             <div class="whatsapp-widget">
                 ${hintHTML()}
                 <button class="whatsapp-button" id="whatsapp-toggle" aria-label="Open WhatsApp Chat">
-                    <i class="fab fa-whatsapp"></i>
+                    <i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-whatsapp"/></svg></i>
                 </button>
                 
                 <div class="whatsapp-chat-box" id="whatsapp-chat">
@@ -57,7 +57,7 @@
                             </div>
                         </div>
                         <button class="whatsapp-close" id="whatsapp-close" aria-label="Close Chat">
-                            <i class="fas fa-times"></i>
+                            <i class="ico" aria-hidden="true"><svg viewBox="0 0 384 512"><use href="#fa-xmark"/></svg></i>
                         </button>
                     </div>
                     
@@ -79,7 +79,7 @@
                     <div class="whatsapp-footer">
                         <button class="whatsapp-send-button" id="whatsapp-send">
                             <span>Send Message</span>
-                            <i class="fab fa-whatsapp"></i>
+                            <i class="ico" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#fa-whatsapp"/></svg></i>
                         </button>
                     </div>
                 </div>

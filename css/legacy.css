@@ -1,7 +1,7 @@
 /* Skin for pages that still use the old layout (blogs, tools, legal).
    Loaded after style.css + modern.css so the old components pick up the new look. */
 :root {
-    --primary-color: #2f6bff;
+    --primary-color: #2560ec;
     --primary-light: #6f9bff;
     --primary-dark: #1f4fe0;
     --secondary-color: #00a6ff;

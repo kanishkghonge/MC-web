@@ -44,6 +44,29 @@
     requestAnimationFrame(onScroll);
     window.addEventListener('scroll', onScroll, { passive: true });
 
+    // YouTube: thumbnail until tapped, then the real player (no YouTube cookies or scripts on page load)
+    document.querySelectorAll('.yt-facade').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var f = document.createElement('iframe');
+            f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1';
+            f.title = btn.getAttribute('aria-label').replace(/^Play /, '');
+            f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            f.allowFullscreen = true;
+            btn.replaceWith(f);
+        });
+    });
+
+    // Third-party embeds (e.g. Google Forms) load on the visitor's first scroll/tap, not during page load
+    var lazyFrames = document.querySelectorAll('iframe[data-src]');
+    if (lazyFrames.length) {
+        var loadFrames = function () {
+            lazyFrames.forEach(function (f) { if (!f.src) f.src = f.getAttribute('data-src'); });
+            ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) { removeEventListener(e, loadFrames); });
+        };
+        ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) { addEventListener(e, loadFrames, { passive: true }); });
+        if (location.hash) loadFrames();
+    }
+
     // Waveform bars
     document.querySelectorAll('[data-wave]').forEach(function (wave) {
         var n = parseInt(wave.getAttribute('data-wave'), 10) || 22;

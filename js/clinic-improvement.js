@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Change button text temporarily and hide it from the PDF
             const originalText = downloadBtn.innerHTML;
-            downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+            downloadBtn.innerHTML = '<i class="ico fa-spin" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#fa-spinner"/></svg></i> Generating PDF...';
             downloadBtn.style.pointerEvents = 'none';
             if (downloadContainer) {
                 downloadContainer.setAttribute('data-html2canvas-ignore', 'true');
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 downloadBtn.style.pointerEvents = 'auto';
             }).catch(err => {
                 console.error("PDF generation failed", err);
-                downloadBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error generating form';
+                downloadBtn.innerHTML = '<i class="ico" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#fa-triangle-exclamation"/></svg></i> Error generating form';
                 setTimeout(() => {
                     downloadBtn.innerHTML = originalText;
                     downloadBtn.style.pointerEvents = 'auto';
