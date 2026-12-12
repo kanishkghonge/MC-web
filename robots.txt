@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /clinicmate/data/
-Disallow: /prescriptionpad/
 
 Sitemap: https://www.medcortico.com/sitemap.xml
