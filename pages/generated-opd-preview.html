@@ -1193,7 +1193,7 @@ if (linkData) history.replaceState(null, '', pageHash(document.querySelector('.p
    9. NMC TOUR (once per session)
    ===================================================================== */
 const steps = [
-  { i:'fa-wand-magic-sparkles', t:'This is your Online OPD, ' + (single ? lead.name.replace(/^Dr\.\s*/, 'Dr. ') : clinic), p:'Built from your answers. Here’s a quick look at how it works.', b:'Show me how it works' },
+  { i:'fa-wand-magic-sparkles', t:'This is your Online OPD, ' + (single ? lead.name.replace(/^Dr\.\s*/, 'Dr. ') : clinic), p:'Built from your answers. Here’s a quick look at how it works.', b:'Show me how' },
   { i:'fa-calendar-check', t:'Start with booking', p:'Patients see your fees and timings, pick a slot, and send a request. Let’s open it.', b:'Open booking', tap:'#hero-book', go:'booking' },
   { i:'fa-file-contract', t:'The consent box', p:'Before booking, the patient confirms they came on their own and were not solicited online. It keeps the flow administrative and NMC-conscious.', b:'Next', flash:true },
   { i:'fa-book-medical', t:'How patients find you', p:'Instead of saying “book now” on social media, you share a health guide. The guide educates, and your clinic details sit quietly at the end.', b:'Show the guides', go:'resources' },
